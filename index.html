@@ -196,52 +196,106 @@
 
     <!-- PHẦN 1: KIẾN TRÚC TỔNG THỂ -->
     <section>
-      <h2>1. Sơ Đồ Kiến Trúc &amp; Giao Thức Kết Nối Tổng Thể</h2>
+      <h2>1. Sơ Đồ Kiến Trúc &amp; Phân Tách Ranh Giới Tự Chủ vs Tích Hợp Ngoài</h2>
       <div class="diagram-block">
-        <div class="diagram-caption">Hình 1.1 · Kiến trúc kết nối các thành phần từ thiết bị đến hạ tầng vận hành</div>
+        <div class="diagram-caption">Hình 1.1 · Kiến trúc tổng thể: Ranh giới phần tự chủ quản lý và các dịch vụ tích hợp từ bên ngoài</div>
         <div class="mermaid">
 flowchart LR
-  subgraph T1["1. Thiết bị &amp; Người dùng"]
-    ESP["Robot ESP32-S3\n(I2S Mic/Loa · OLED · Motor/Sensor)"]
-    WEB["Trình duyệt Web\n(Dashboard · WebSerial Flasher · Admin)"]
+  subgraph IN["PHẠM VI TỰ CHỦ &amp; QUẢN LÝ (IN-HOUSE)"]
+    direction LR
+    subgraph T1["1. Thiết bị &amp; Web"]
+      ESP["Robot ESP32-S3\n(I2S · Opus · OLED · Motor)"]
+      WEB["Web Portal\n(Dashboard · Flasher · Admin)"]
+    end
+
+    subgraph T2["2. Proxy (:80/:443)"]
+      CADDY["Caddy Proxy\nHTTPS/WSS · Rate-Limit · CSRF"]
+    end
+
+    subgraph T3["3. Máy chủ Nghiệp vụ (:3001)"]
+      OTA["OTA &amp; Activation"]
+      WS["WS Gateway (Opus + VAD)"]
+      CORE["LLM Router · MCP Client\nAuth · Quota Free/VIP"]
+    end
+
+    subgraph T4["4. Lưu trữ &amp; Dự phòng"]
+      DB[("Database\nSQLite / PostgreSQL")]
+      FS[("Kho Tệp\nFirmware &amp; Theme")]
+      LOCAL_V["ASR/TTS Local (tùy chọn)\nWhisper / Piper"]
+    end
+
+    ESP -->|OTA + WSS| CADDY
+    WEB -->|HTTPS + SSE| CADDY
+    CADDY --> OTA
+    CADDY --> WS
+    CADDY --> CORE
+    OTA --> DB
+    OTA --> FS
+    WS --> CORE
+    WS -.->|Dự phòng offline| LOCAL_V
+    CORE --> DB
   end
 
-  subgraph T2["2. Cổng Proxy &amp; Bảo mật (:80 / :443)"]
-    CADDY["Reverse Proxy (Caddy)\nHTTPS / WSS · Rate-Limit · CSRF"]
+  subgraph EXT["TÍCH HỢP TỪ BÊN NGOÀI (EXTERNAL / 3RD-PARTY)"]
+    LLM_EXT["LLM Cloud\n(Gọi qua Base URL + API Key:\nGroq / Gemini / Claude / Router)"]
+    VOICE_EXT["Giọng nói Cloud (giảm tải server)\nASR Cloud + TTS Cloud"]
+    MCP_EXT["MCP Endpoint Ngoài của User\n(Home Assistant · CRM · Lịch...)"]
+    PAY_EXT["Thanh toán Tự động\n(VietQR · PayOS Webhook)"]
+    AUTH_EXT["Google OAuth 2.0 &amp;\nSMTP Mail Server"]
   end
 
-  subgraph T3["3. Máy chủ Nghiệp vụ (:3001)"]
-    OTA["OTA &amp; Activation\n/xiaozhi/ota/*"]
-    WS["WS Gateway\n/xiaozhi/v1/ (Opus + VAD)"]
-    API["REST &amp; SSE API\n/api/* · /api/fleet/events"]
-    LLM["LLM Router &amp; MCP\nGroq / Gemini / Claude / Ollama"]
-    BILL["Auth, Key AES-256-GCM\n&amp; Quota Free/VIP"]
-  end
-
-  subgraph T4["4. Giọng nói &amp; Dữ liệu"]
-    ASR["ASR Service (:8001)\nWhisper Local / Cloud"]
-    TTS["TTS Service (:8002)\nEdge-TTS + Piper Offline"]
-    DB[("Database\nSQLite WAL / PostgreSQL")]
-    FS[("Kho Tệp\nFirmware .bin &amp; Theme")]
-  end
-
-  ESP -->|HTTPS POST /xiaozhi/ota/| CADDY
-  ESP -->|WSS Opus + JSON + MCP| CADDY
-  WEB -->|HTTPS REST + SSE + USB WebSerial| CADDY
-  CADDY --> OTA
-  CADDY --> WS
-  CADDY --> API
-  WS --> ASR
-  WS --> LLM
-  WS --> TTS
-  OTA --> DB
-  OTA --> FS
-  API --> BILL
-  API --> DB
-  API --> FS
-  BILL --> DB
+  CORE -->|HTTPS Base URL + Key| LLM_EXT
+  WS -->|API Cloud ASR/TTS| VOICE_EXT
+  CORE -->|WSS JSON-RPC + Token| MCP_EXT
+  PAY_EXT -->|Webhook xác nhận VIP| CORE
+  CORE -->|OAuth PKCE / Quên MK| AUTH_EXT
         </div>
       </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Phạm vi</th>
+            <th>Thành phần</th>
+            <th>Cách thức vận hành / Tích hợp</th>
+            <th>Giá trị kiểm soát</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mình làm &amp;<br>Quản lý (In-house)</strong></td>
+            <td>
+              Web Portal (Flasher, Dashboard, Admin) · Caddy HTTPS · Server (:3001) · OTA 6 số · WS Gateway (Opus/VAD) · Database &amp; Kho <code>.bin</code>
+            </td>
+            <td>Chạy trọn gói trong hạ tầng của mình (Docker Compose / VPS), toàn quyền kiểm soát luồng dữ liệu và trạng thái thiết bị.</td>
+            <td>Làm chủ 100% dữ liệu người dùng, thiết bị, lịch sử chat, mã hóa khóa (AES-256-GCM) và logic gói Free/VIP.</td>
+          </tr>
+          <tr>
+            <td><strong>Tích hợp ngoài:<br>LLM Cloud</strong></td>
+            <td>Groq, Gemini, Claude, OpenRouter (hoặc AI Router chuẩn OpenAI)</td>
+            <td>Gọi qua <code>Base URL</code> + <code>API Key</code> (key hệ thống hoặc key riêng của user).</td>
+            <td>Không phải tự nuôi GPU chạy model lớn; dễ đổi model hoặc cấu hình chuỗi fallback.</td>
+          </tr>
+          <tr>
+            <td><strong>Tích hợp ngoài:<br>Giọng nói Cloud</strong></td>
+            <td>ASR Cloud (Groq Whisper...) &amp; TTS Cloud (Edge-TTS, ElevenLabs, FPT...)</td>
+            <td>Server gửi âm thanh/chữ lên API Cloud thay vì chạy Whisper/Piper trực tiếp trên CPU.</td>
+            <td>Giảm mạnh tải CPU/RAM cho tầng server khi nhiều robot nói cùng lúc; giữ bản local làm dự phòng.</td>
+          </tr>
+          <tr>
+            <td><strong>Tích hợp ngoài:<br>MCP của User</strong></td>
+            <td>Hệ thống ngoài do khách hàng tự gắn (Home Assistant, lịch, bán hàng...)</td>
+            <td>User nhập URL WebSocket (<code>wss://...</code>) + Token; LLM tự gọi qua JSON-RPC khi cần.</td>
+            <td>Mở rộng năng lực robot không giới hạn theo nhu cầu riêng của từng khách, kèm cơ chế chặn SSRF.</td>
+          </tr>
+          <tr>
+            <td><strong>Tích hợp ngoài:<br>Thanh toán &amp; Mail</strong></td>
+            <td>VietQR / PayOS · Google OAuth 2.0 · SMTP Server</td>
+            <td>Nhận Webhook thanh toán tự động mở VIP; xác thực OAuth và gửi email khôi phục mật khẩu.</td>
+            <td>Tự động hóa hoàn toàn khâu bán gói VIP và tự phục vụ tài khoản không cần Admin thao tác tay.</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
 
     <!-- PHẦN 2: SƠ ĐỒ LUỒNG CHI TIẾT -->
