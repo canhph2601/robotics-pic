@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robotics Mini — Tài Liệu Mô Hình &amp; Sơ Đồ Luồng Chi Tiết</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.7.0/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --soft: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #0f172a;
+      --muted: #334155;
+      --accent: #1e3a5f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f1f5f9;
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .page {
+      max-width: 1260px;
+      margin: 20px auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 28px 34px 48px;
+    }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 20px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .doc-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .doc-header h1 {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .doc-header p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .btn-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .btn-link:hover { background: #0f172a; }
+
+    section { margin-bottom: 28px; }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .diagram-block {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .diagram-caption {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .mermaid {
+      display: flex;
+      justify-content: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+      margin-bottom: 12px;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--accent);
+      text-align: left;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 8px 11px;
+      border: 1px solid var(--border-light);
+      vertical-align: top;
+      color: var(--muted);
+    }
+
+    td strong { color: var(--text); }
+
+    ul {
+      padding-left: 18px;
+      margin: 4px 0;
+    }
+    li { margin-bottom: 3px; }
+
+    @media (max-width: 1000px) {
+      .page { margin: 0; padding: 18px 16px; border: none; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .page { margin: 0; border: none; padding: 0; }
+      .btn-link { display: none; }
+      .diagram-block, table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="doc-header">
+      <div>
+        <div class="doc-kicker">KIẾN TRÚC &amp; ĐẶC TẢ HỆ THỐNG · ROBOTICS MINI</div>
+        <h1>Đề Xuất Mô Hình Sản Phẩm Robot AI (ESP32-S3)</h1>
+        <p>Phạm vi: Kiến trúc kỹ thuật · Sơ đồ luồng tương tác · Cấu hình triển khai &amp; Lộ trình mở rộng</p>
+      </div>
+      <a class="btn-link" href="prototype.html">Mở Prototype Tương Tác →</a>
+    </header>
+
+    <!-- PHẦN 1: KIẾN TRÚC TỔNG THỂ -->
+    <section>
+      <h2>1. Sơ Đồ Kiến Trúc &amp; Giao Thức Kết Nối Tổng Thể</h2>
+      <div class="diagram-block">
+        <div class="diagram-caption">Hình 1.1 · Kiến trúc kết nối các thành phần từ thiết bị đến hạ tầng vận hành</div>
+        <div class="mermaid">
+flowchart LR
+  subgraph T1["1. Thiết bị &amp; Người dùng"]
+    ESP["Robot ESP32-S3\n(I2S Mic/Loa · OLED · Motor/Sensor)"]
+    WEB["Trình duyệt Web\n(Dashboard · WebSerial Flasher · Admin)"]
+  end
+
+  subgraph T2["2. Cổng Proxy &amp; Bảo mật (:80 / :443)"]
+    CADDY["Reverse Proxy (Caddy)\nHTTPS / WSS · Rate-Limit · CSRF"]
+  end
+
+  subgraph T3["3. Máy chủ Nghiệp vụ (:3001)"]
+    OTA["OTA &amp; Activation\n/xiaozhi/ota/*"]
+    WS["WS Gateway\n/xiaozhi/v1/ (Opus + VAD)"]
+    API["REST &amp; SSE API\n/api/* · /api/fleet/events"]
+    LLM["LLM Router &amp; MCP\nGroq / Gemini / Claude / Ollama"]
+    BILL["Auth, Key AES-256-GCM\n&amp; Quota Free/VIP"]
+  end
+
+  subgraph T4["4. Giọng nói &amp; Dữ liệu"]
+    ASR["ASR Service (:8001)\nWhisper Local / Cloud"]
+    TTS["TTS Service (:8002)\nEdge-TTS + Piper Offline"]
+    DB[("Database\nSQLite WAL / PostgreSQL")]
+    FS[("Kho Tệp\nFirmware .bin &amp; Theme")]
+  end
+
+  ESP -->|HTTPS POST /xiaozhi/ota/| CADDY
+  ESP -->|WSS Opus + JSON + MCP| CADDY
+  WEB -->|HTTPS REST + SSE + USB WebSerial| CADDY
+  CADDY --> OTA
+  CADDY --> WS
+  CADDY --> API
+  WS --> ASR
+  WS --> LLM
+  WS --> TTS
+  OTA --> DB
+  OTA --> FS
+  API --> BILL
+  API --> DB
+  API --> FS
+  BILL --> DB
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 2: SƠ ĐỒ LUỒNG CHI TIẾT -->
+    <section>
+      <h2>2. Các Sơ Đồ Luồng Nghiệp Vụ &amp; Kỹ Thuật Chi Tiết</h2>
+
+      <div class="diagram-block">
+        <div class="diagram-caption">Hình 2.1 · Luồng 1: Mở hộp, cấu hình Wi-Fi, kích hoạt OTA 6 số và kết nối phiên đầu tiên</div>
+        <div class="mermaid">
+sequenceDiagram
+  actor KH as Khách hàng
+  participant AP as Robot AP (192.168.4.1)
+  participant ESP as Robot Firmware
+  participant GW as Caddy Proxy (:443)
+  participant OTA as OTA Service (:3001)
+  participant DB as Database
+  participant WEB as Web Dashboard
+
+  KH->>AP: Kết nối Wi-Fi AP của robot
+  KH->>AP: Nhập SSID, mật khẩu Wi-Fi nhà &amp; OTA URL
+  AP-->>ESP: Lưu cấu hình vào NVS &amp; khởi động lại
+
+  ESP->>GW: POST /xiaozhi/ota/ (Device-Id MAC, Board, Version)
+  GW->>OTA: Chuyển tiếp yêu cầu OTA
+  OTA->>DB: Tìm hoặc tạo bản ghi thiết bị, sinh mã 6 số (hạn 10 phút)
+  DB-->>OTA: Trả mã 6 số + challenge
+  OTA-->>ESP: JSON (websocket url, token tạm, activation code)
+  ESP-->>KH: Hiển thị / đọc to mã 6 số
+
+  KH->>WEB: Đăng nhập &amp; nhập mã 6 số tại /dashboard
+  WEB->>GW: POST /api/devices/bind (code, x-requested-with)
+  GW->>OTA: Xác thực phiên người dùng &amp; gắn owner_user_id
+  OTA->>DB: Cập nhật bound_at, lưu token_hash (SHA-256)
+  DB-->>OTA: Gắn kết thành công
+  OTA-->>WEB: HTTP 200 (trả thông tin thiết bị)
+
+  loop Mỗi 3 giây đến khi được gắn
+    ESP->>OTA: POST /xiaozhi/ota/activate
+    OTA-->>ESP: HTTP 200 OK (đã kích hoạt)
+  end
+
+  ESP->>GW: Nâng cấp WSS /xiaozhi/v1/ (Authorization Bearer token)
+  GW->>OTA: Bắt tay hello (Opus 16kHz/60ms)
+  OTA-->>ESP: Trả hello + session_id
+        </div>
+      </div>
+
+      <div class="diagram-block">
+        <div class="diagram-caption">Hình 2.2 · Luồng 2: Một lượt hội thoại giọng nói thời gian thực &amp; gọi công cụ MCP</div>
+        <div class="mermaid">
+sequenceDiagram
+  actor KH as Khách hàng
+  participant ESP as Robot ESP32-S3
+  participant WS as WS Gateway (:3001)
+  participant ASR as ASR Service (:8001)
+  participant LLM as LLM Router + MCP
+  participant TTS as TTS Service (:8002)
+  participant WEB as Web Console (SSE)
+
+  KH->>ESP: Gọi Wake-word hoặc bấm nút nói
+  ESP->>WS: Gửi JSON listen:start + các frame nhị phân Opus (16 kHz)
+  WS->>WS: Giải mã Opus -> PCM 16 kHz &amp; chạy VAD phát hiện hết câu
+  WS->>ASR: POST /transcribe (PCM audio)
+  ASR-->>WS: Trả văn bản nhận dạng (STT)
+  WS-->>ESP: Gửi JSON {type: stt, text}
+
+  WS->>LLM: Kiểm tra quota ngày + gửi System Prompt + Lịch sử + Danh sách MCP
+  alt Cần gọi công cụ điều khiển (self.* hoặc ext.*)
+    LLM-->>WS: Trả yêu cầu tool_call
+    WS->>ESP: Gửi JSON {type: mcp, method: tools/call}
+    ESP-->>WS: Trả kết quả thực thi phần cứng
+    WS->>LLM: Gửi kết quả tool để LLM tổng hợp câu trả lời
+  end
+
+  LLM-->>WS: Trả lời dạng stream từng câu (kèm nhãn emotion)
+  WS-->>ESP: Gửi JSON {type: llm, emotion}
+
+  loop Từng câu trả lời hoàn chỉnh
+    WS->>TTS: POST /synthesize (text, voice)
+    TTS-->>WS: Trả âm thanh (Edge-TTS hoặc Piper fallback)
+    WS->>WS: Chuyển đổi PCM 24 kHz &amp; nén Opus 60 ms
+    WS-->>ESP: Phát các frame nhị phân Opus theo nhịp 60 ms
+  end
+
+  WS-->>ESP: Gửi JSON {type: tts, state: stop}
+  WS-)WEB: Đẩy sự kiện hội thoại realtime qua SSE /api/fleet/events
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="diagram-block">
+          <div class="diagram-caption">Hình 2.3 · Luồng 3: Nạp Firmware/Theme qua USB &amp; Cập nhật OTA</div>
+          <div class="mermaid">
+flowchart TD
+  A["Người dùng mở /firmware hoặc /theme"] --> B["Chọn dòng mạch (board) &amp; phiên bản .bin"]
+  B --> C["Cắm USB &amp; cấp quyền WebSerial trên trình duyệt"]
+  C --> D["Tải tệp .bin từ Server (kiểm tra kích thước/SHA-256)"]
+  D --> E{"Loại gói nạp?"}
+  E -->|Merged Firmware| F["esptool-js ghi từ offset 0x0"]
+  E -->|Theme Assets| G["Đọc bảng phân vùng 0x8000, ghi vào 0x800000"]
+  F --> H["Gửi POST /api/flash-events cập nhật thống kê"]
+  G --> H
+  H --> I["Robot khởi động lại &amp; kiểm tra OTA tự động"]
+          </div>
+        </div>
+
+        <div class="diagram-block">
+          <div class="diagram-caption">Hình 2.4 · Luồng 4: Kiểm soát Gói cước (Free/VIP) &amp; Dự phòng Sự cố</div>
+          <div class="mermaid">
+flowchart TD
+  REQ["Yêu cầu hội thoại từ thiết bị"] --> CHK{"Kiểm tra gói Free / VIP"}
+  CHK -->|Còn lượt trong ngày| KEY{"Người dùng có API Key riêng?"}
+  CHK -->|Hết lượt ngày| ERR["Thông báo giới hạn &amp; gợi ý nâng cấp VIP"]
+  KEY -->|Có| DEC["Giải mã AES-256-GCM bằng SECRET_KEY"]
+  KEY -->|Không| SYS["Dùng cấu hình LLM hệ thống"]
+  DEC --> CALL["Gọi LLM chính (vd: Groq)"]
+  SYS --> CALL
+  CALL -->|Thành công| TTS_TRY["Gọi TTS chính (Edge-TTS, timeout 6s)"]
+  CALL -->|Lỗi / Quá tải| FB_LLM["Tự động chuyển LLM dự phòng (Ollama)"]
+  FB_LLM --> TTS_TRY
+  TTS_TRY -->|Thành công| OUT["Phát âm thanh Opus xuống robot"]
+  TTS_TRY -->|Timeout / Mất mạng| FB_TTS["Tự động chuyển Piper TTS Offline"]
+  FB_TTS --> OUT
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 3: QUY TRÌNH BUILD & CẤU HÌNH -->
+    <section>
+      <h2>3. Quy Trình Build &amp; Danh Mục Cấu Hình Chi Tiết (Theo 5 Giai Đoạn)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Giai đoạn</th>
+            <th>Thành phần</th>
+            <th>Công việc cần thực hiện</th>
+            <th>Thông số / Biến cần cấu hình</th>
+            <th>Tiêu chí nghiệm thu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>GĐ 1.<br>Thiết bị &amp; Giao thức nền</strong></td>
+            <td>Phần cứng ESP32-S3<br>Firmware Xiaozhi<br>Simulator</td>
+            <td>
+              <ul>
+                <li>Chốt sơ đồ chân I2S (mic/loa), I2C (OLED), LED, nút BOOT.</li>
+                <li>Fork/build firmware hỗ trợ Wi-Fi AP, OTA client, WebSocket Opus, wake-word.</li>
+                <li>Dựng bộ giả lập Python để test OTA và WS tự động.</li>
+              </ul>
+            </td>
+            <td>
+              <code>CONFIG_OTA_URL</code><br>
+              <code>partitions.csv</code> (vùng <code>0x800000</code>)<br>
+              <code>board</code> pinout config
+            </td>
+            <td>Robot nối Wi-Fi, lấy được mã 6 số từ OTA và giữ phiên WebSocket ổn định.</td>
+          </tr>
+          <tr>
+            <td><strong>GĐ 2.<br>AI Server &amp; Giọng nói</strong></td>
+            <td>Node.js Server<br>ASR Python<br>TTS Python</td>
+            <td>
+              <ul>
+                <li>Dựng OTA API (<code>/xiaozhi/ota/*</code>) và Gateway WS giải mã Opus/VAD.</li>
+                <li>Cài đặt LLM Router đa nhà cung cấp, stream theo câu.</li>
+                <li>Gộp 3 nguồn MCP (robot <code>self.*</code>, server tools, MCP ngoài).</li>
+              </ul>
+            </td>
+            <td>
+              <code>LLM_PROVIDER=groq,ollama</code><br>
+              <code>GROQ_API_KEY</code>, <code>GROQ_MODEL</code><br>
+              <code>ASR_PROVIDER=local|groq</code><br>
+              <code>TTS_PROVIDER=edge,piper</code><br>
+              <code>XIAOZHI_VAD_THRESHOLD=500</code><br>
+              <code>XIAOZHI_VAD_SILENCE_MS=800</code>
+            </td>
+            <td>Độ trễ phản hồi &lt; 2s, ngắt lời <code>abort</code> hoạt động, fallback tự động khi lỗi.</td>
+          </tr>
+          <tr>
+            <td><strong>GĐ 3.<br>Web Portal &amp; Tài khoản</strong></td>
+            <td>Web React/Vite<br>Auth &amp; DB</td>
+            <td>
+              <ul>
+                <li>Xây dựng Auth (Email + Google OAuth PKCE + Quên mật khẩu).</li>
+                <li>Phát triển Dashboard SSE, Console điều khiển, trang quản lý MCP &amp; API Key.</li>
+                <li>Tích hợp Web Flasher (esptool-js), Theme, Serial Monitor, HWTEST.</li>
+              </ul>
+            </td>
+            <td>
+              <code>SECRET_KEY</code> (64 ký tự hex)<br>
+              <code>CORS_ORIGIN</code><br>
+              <code>ALLOW_SIGNUP=true</code><br>
+              <code>GOOGLE_CLIENT_ID / SECRET</code><br>
+              SMTP / Email reset password
+            </td>
+            <td>Khách tự nạp firmware qua USB, gắn robot bằng mã 6 số, cô lập dữ liệu theo user.</td>
+          </tr>
+          <tr>
+            <td><strong>GĐ 4.<br>Robot Vật lý &amp; Thương mại</strong></td>
+            <td>Firmware mở rộng<br>Billing &amp; Admin</td>
+            <td>
+              <ul>
+                <li>Thêm MCP motor/servo, task cảm biến chống va chạm/rơi ưu tiên tại chỗ.</li>
+                <li>Bổ sung trang tay cầm điều khiển LAN (<code>:8080</code> + QR) khi mất mạng.</li>
+                <li>Tích hợp thanh toán tự động (VietQR/Webhook) mở khóa gói VIP.</li>
+              </ul>
+            </td>
+            <td>
+              <code>FREE_MAX_DEVICES=2</code><br>
+              <code>FREE_DAILY_CHATS=100</code><br>
+              <code>VIP_MAX_DEVICES=20</code><br>
+              <code>VIP_DAILY_CHATS=2000</code><br>
+              <code>ALLOW_PRIVATE_MCP=false</code><br>
+              <code>PAYMENT_WEBHOOK_SECRET</code>
+            </td>
+            <td>Cảm biến ngắt motor tức thì khi có vật cản; nâng cấp VIP tự động sau thanh toán.</td>
+          </tr>
+          <tr>
+            <td><strong>GĐ 5.<br>Đóng gói &amp; Production</strong></td>
+            <td>Docker Compose<br>Caddy &amp; VPS</td>
+            <td>
+              <ul>
+                <li>Đóng gói 4 container (<code>caddy</code>, <code>server</code>, <code>asr</code>, <code>tts</code>).</li>
+                <li>Cấu hình tên miền, chứng chỉ HTTPS/WSS Let's Encrypt.</li>
+                <li>Thiết lập lịch sao lưu DB hằng ngày và kiểm tra khôi phục.</li>
+              </ul>
+            </td>
+            <td>
+              <code>DOMAIN</code><br>
+              <code>PUBLIC_BASE_URL=https://...</code><br>
+              <code>XIAOZHI_WS_URL=wss://.../xiaozhi/v1/</code><br>
+              <code>TRUST_PROXY=1</code><br>
+              <code>RATE_LIMIT_AUTH/FLASH/OTA</code>
+            </td>
+            <td>Toàn bộ container đạt trạng thái healthy, HTTPS hợp lệ, backup chạy tự động.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PHẦN 4: KIẾN TRÚC MỞ RỘNG SAU NÀY -->
+    <section>
+      <h2>4. Định Hướng Mở Rộng Kiến Trúc Kỹ Thuật Giai Đoạn Sau</h2>
+      <div class="diagram-block">
+        <div class="diagram-caption">Hình 4.1 · Lộ trình nâng cấp hạ tầng khi tăng trưởng số lượng thiết bị đồng thời</div>
+        <div class="mermaid">
+flowchart LR
+  S1["Giai đoạn Khởi đầu\n1 VPS · Docker Compose\nSQLite WAL · VAD RMS"] -->|Tăng lượng nạp &amp; truy cập web| S2["Giai đoạn Tăng trưởng\nTách Web Flasher lên CDN tĩnh\nNâng cấp Silero VAD"]
+  S2 -->|Nhiều server xử lý song song| S3["Giai đoạn Quy mô Lớn\nPostgreSQL + Redis Pub/Sub\nCI/CD + Prometheus/Alerting"]
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Hạng mục mở rộng</th>
+            <th>Cấu hình khởi đầu</th>
+            <th>Phương án nâng cấp giai đoạn sau</th>
+            <th>Lý do kỹ thuật</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Phân phối Web &amp; Firmware</strong></td>
+            <td>Caddy phục vụ chung Web tĩnh và proxy API/WS.</td>
+            <td>Đưa Web App, tài liệu và file <code>.bin</code> lên CDN (Cloudflare Pages / R2).</td>
+            <td>Giảm tải băng thông và CPU cho máy chủ đang giữ kết nối WebSocket robot.</td>
+          </tr>
+          <tr>
+            <td><strong>Cơ sở dữ liệu</strong></td>
+            <td>SQLite (<code>better-sqlite3</code> chế độ WAL) trên 1 node.</td>
+            <td>Chuyển sang PostgreSQL (kèm Redis lưu phiên &amp; pub/sub trạng thái fleet).</td>
+            <td>Cho phép chạy nhiều container <code>server</code> song song không bị khóa ghi file DB.</td>
+          </tr>
+          <tr>
+            <td><strong>Nhận dạng ngắt câu (VAD)</strong></td>
+            <td>VAD theo ngưỡng năng lượng âm thanh (RMS).</td>
+            <td>Tích hợp mô hình Silero VAD phía server hoặc trực tiếp trên ESP32.</td>
+            <td>Tránh kích hoạt nhầm khi môi trường xung quanh có tiếng ồn hoặc TV.</td>
+          </tr>
+          <tr>
+            <td><strong>Vận hành &amp; Giám sát</strong></td>
+            <td>Build thủ công, kiểm tra log trực tiếp trên container.</td>
+            <td>CI/CD tự động build/test; thu thập log tập trung, đo độ trễ và cảnh báo downtime.</td>
+            <td>Phát hiện sớm khi dịch vụ ASR/TTS/LLM chậm hoặc gián đoạn để xử lý kịp thời.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      securityLevel: 'loose',
+      themeVariables: {
+        primaryColor: '#f8fafc',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#1e3a5f',
+        lineColor: '#334155',
+        secondaryColor: '#f1f5f9',
+        tertiaryColor: '#ffffff',
+        fontFamily: 'Be Vietnam Pro, sans-serif',
+        fontSize: '12.5px'
+      }
+    });
+  </script>
+</body>
+</html>

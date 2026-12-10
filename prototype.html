@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robotics Mini — Web Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --navy: #0f172a;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 236px;
+      background: var(--navy);
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      padding: 4px 8px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      background: var(--teal);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: left;
+      margin-bottom: 4px;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-btn.active { background: var(--teal); color: #fff; }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.05);
+    }
+    .back-link:hover { color: #fff; background: rgba(255,255,255,0.12); }
+
+    /* Main */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar h2 { font-size: 16px; font-weight: 700; }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .plan-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .plan-badge.vip { background: var(--green-soft); color: var(--green); }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 10px; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #e2e8f0; }
+    .btn-primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn-primary:hover { background: #115e59; }
+    .btn-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    input, select {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      width: 100%;
+    }
+
+    /* Device Card */
+    .dev-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: var(--soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-right: 6px;
+    }
+    .dot.off { background: #94a3b8; }
+
+    /* OLED Mockup */
+    .oled {
+      background: #020617;
+      color: #38bdf8;
+      border: 4px solid #334155;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .oled-face { font-size: 38px; margin-bottom: 6px; letter-spacing: 2px; }
+    .oled-sub { font-size: 12px; color: #94a3b8; }
+
+    /* Chat */
+    .chat-box {
+      height: 230px;
+      overflow-y: auto;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .msg.user { align-self: flex-end; background: var(--blue); color: #fff; }
+    .msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--border); }
+    .msg.tool {
+      align-self: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      padding: 4px 10px;
+    }
+
+    /* Progress */
+    .prog-track {
+      height: 12px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      transition: width 0.25s ease;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 900px) {
+      body { flex-direction: column; height: auto; }
+      .sidebar { width: 100%; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">Robotics Mini <span>DEMO</span></div>
+    <button class="nav-btn active" onclick="openTab('dash', 'Dashboard &amp; Kích Hoạt', this)">Dashboard Thiết Bị</button>
+    <button class="nav-btn" onclick="openTab('console', 'Console &amp; Điều Khiển', this)">Console &amp; Hội Thoại</button>
+    <button class="nav-btn" onclick="openTab('flash', 'Web Flasher (USB)', this)">Nạp Firmware / Theme</button>
+    <button class="nav-btn" onclick="openTab('billing', 'Gói Cước &amp; Vận Hành', this)">Gói Cước &amp; Hệ Thống</button>
+
+    <div class="sidebar-foot">
+      <a class="back-link" href="index.html">← Xem Mô Hình Tổng Thể</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <h2 id="page-title">Dashboard &amp; Kích Hoạt</h2>
+      <div class="user-chip">
+        <span>Khách hàng Demo</span>
+        <span id="top-plan" class="plan-badge">GÓI FREE</span>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dash">
+        <div class="grid-2">
+          <div>
+            <div class="card">
+              <h3>Gắn Robot Mới (Mã 6 Số OTA)</h3>
+              <div style="display:flex; gap:8px; margin-bottom:10px;">
+                <input id="bind-input" type="text" placeholder="Nhập mã 6 số trên màn hình robot..." maxlength="6" />
+                <button class="btn btn-primary" style="white-space:nowrap;" onclick="bindRobot()">Kích hoạt</button>
+              </div>
+              <button class="btn" onclick="spawnRobot()">+ Giả lập bật 1 Robot mới</button>
+              <span id="bind-msg" style="margin-left:8px; font-size:12px; color:var(--teal); font-weight:600;"></span>
+            </div>
+
+            <div class="card">
+              <h3>Danh Sách Robot Của Tôi</h3>
+              <div id="device-list"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h3>Màn Hình Robot (OLED Preview)</h3>
+              <div class="oled">
+                <div class="oled-face" id="dash-oled-face">( ^ _ ^ )</div>
+                <div id="dash-oled-text" style="font-size:14px; font-weight:700; margin-bottom:4px;">Sẵn sàng kết nối</div>
+                <div class="oled-sub" id="dash-oled-sub">Bấm "+ Giả lập bật 1 Robot mới" để lấy mã 6 số</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Cấu Hình Nhanh Thiết Bị</h3>
+              <div style="display:grid; gap:8px;">
+                <label style="font-size:12px; color:var(--muted);">Tên / Tính cách
+                  <input id="cfg-persona" value="Trợ lý thân thiện, trả lời ngắn gọn" />
+                </label>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <label style="font-size:12px; color:var(--muted);">Model AI
+                    <select id="cfg-llm">
+                      <option>Groq (qwen3.8-27b)</option>
+                      <option>Gemini 2.0 Flash</option>
+                      <option>Ollama (Offline)</option>
+                    </select>
+                  </label>
+                  <label style="font-size:12px; color:var(--muted);">Giọng đọc TTS
+                    <select id="cfg-tts">
+                      <option>Hoài My (Edge + Piper)</option>
+                      <option>Nam Minh (VI)</option>
+                      <option>Lessac (EN)</option>
+                    </select>
+                  </label>
+                </div>
+                <button class="btn btn-blue" onclick="saveCfg()">Lưu cấu hình</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CONSOLE -->
+      <section id="tab-console" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Hội Thoại &amp; Lệnh MCP</h3>
+            <div class="chat-box" id="chat-box">
+              <div class="msg bot">Xin chào! Hãy chọn lệnh nhanh hoặc nhắn tin để thử tương tác.</div>
+            </div>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <input id="chat-input" type="text" placeholder="Nhập câu hỏi hoặc lệnh..." onkeydown="if(event.key==='Enter') sendChat()" />
+              <button class="btn btn-primary" onclick="sendChat()">Gửi</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn" onclick="quickAsk('Thời tiết hôm nay thế nào?')">Thời tiết?</button>
+              <button class="btn" onclick="quickAsk('Bật đèn LED màu xanh')">Bật LED xanh</button>
+              <button class="btn" onclick="quickAsk('Đi thẳng 2 giây')">Đi thẳng 2s</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Trạng Thái Phần Cứng Trực Tiếp</h3>
+            <div class="oled" style="margin-bottom:12px;">
+              <div class="oled-face" id="con-face">( • ᴗ • )</div>
+              <div id="con-state" style="font-size:14px; font-weight:700;">IDLE</div>
+              <div class="oled-sub" id="con-sub">LED: Tắt · Motor: Dừng</div>
+            </div>
+            <div style="font-size:12.5px; color:var(--muted);">
+              <strong>Công cụ đang bật:</strong> <code>self.light.set_rgb</code>, <code>self.motion.move</code>, <code>server.get_weather</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: WEB FLASHER -->
+      <section id="tab-flash" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Nạp Firmware / Theme Qua USB (WebSerial)</h3>
+            <div style="display:grid; gap:10px; margin-bottom:12px;">
+              <label style="font-size:12px; color:var(--muted);">Chọn dòng mạch
+                <select id="fl-board">
+                  <option>ESP32-S3 N16R8 (bread-compact-wifi)</option>
+                  <option>ESP32-S3 Box3</option>
+                </select>
+              </label>
+              <label style="font-size:12px; color:var(--muted);">Chọn gói nạp
+                <select id="fl-pkg">
+                  <option>Firmware Xiaozhi v1.6.2 (Merged .bin)</option>
+                  <option>Theme Biểu Cảm 0x800000 (.bin)</option>
+                </select>
+              </label>
+            </div>
+            <button class="btn btn-primary" onclick="startFlash()">Kết nối USB &amp; Nạp ngay</button>
+            <div class="prog-track"><div class="prog-fill" id="fl-prog"></div></div>
+            <div id="fl-status" style="font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted);">
+              Sẵn sàng. Chọn mạch và bấm Nạp.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Lịch Sử Nạp Gần Đây</h3>
+            <div id="fl-history" style="font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted);">
+              Chưa có lượt nạp nào trong phiên này.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BILLING & OPS -->
+      <section id="tab-billing" class="hidden">
+        <div class="grid-3">
+          <div class="card">
+            <h3>Gói Dịch Vụ</h3>
+            <p style="color:var(--muted); margin-bottom:10px;">Chuyển đổi để xem hạn mức áp dụng cho tài khoản.</p>
+            <div style="display:flex; gap:8px; margin-bottom:12px;">
+              <button class="btn" onclick="switchPlan('free')">Gói Free</button>
+              <button class="btn btn-primary" onclick="switchPlan('vip')">Nâng cấp VIP</button>
+            </div>
+            <div id="plan-detail" style="font-size:13px;">
+              <div>Thiết bị: <strong id="q-dev">1 / 2</strong></div>
+              <div>MCP Endpoint: <strong id="q-mcp">1 / 1</strong></div>
+              <div>Lượt chat/ngày: <strong id="q-chat">18 / 100</strong></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Dự Phòng Tự Động (Failover)</h3>
+            <p style="color:var(--muted); margin-bottom:10px;">Kiểm thử cơ chế không gián đoạn khi dịch vụ gặp lỗi.</p>
+            <div style="display:grid; gap:8px;">
+              <button class="btn" onclick="testFailover('llm')">Giả lập lỗi Groq → Ollama</button>
+              <button class="btn" onclick="testFailover('tts')">Giả lập mạng chậm → Piper Offline</button>
+            </div>
+            <div id="fail-msg" style="margin-top:10px; font-size:12.5px; color:var(--teal); font-weight:600;"></div>
+          </div>
+
+          <div class="card">
+            <h3>Trạng Thái Hạ Tầng</h3>
+            <div style="display:grid; gap:6px; font-family:'JetBrains Mono', monospace; font-size:12px;">
+              <div><span class="dot"></span>caddy (:443) — Healthy</div>
+              <div><span class="dot"></span>server (:3001) — Healthy</div>
+              <div><span class="dot"></span>asr (:8001) — Healthy</div>
+              <div><span class="dot"></span>tts (:8002) — Healthy</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    const devices = [
+      { id: 1, name: 'Robot Bàn Làm Việc', mac: '7C:DF:A1:88:12:04', online: true }
+    ];
+    let pendingCode = '';
+
+    function openTab(id, title, btn) {
+      document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + id).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('page-title').innerHTML = title;
+    }
+
+    function renderDevices() {
+      document.getElementById('device-list').innerHTML = devices.map(d => `
+        <div class="dev-card">
+          <div>
+            <strong><span class="dot ${d.online ? '' : 'off'}"></span>${d.name}</strong>
+            <div style="font-size:11.5px; color:var(--muted); font-family:'JetBrains Mono', monospace;">${d.mac}</div>
+          </div>
+          <span style="font-size:11.5px; font-weight:700; color:${d.online ? 'var(--green)' : 'var(--muted)'};">
+            ${d.online ? 'ONLINE' : 'OFFLINE'}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function spawnRobot() {
+      pendingCode = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('dash-oled-face').textContent = '( o _ o )';
+      document.getElementById('dash-oled-text').textContent = 'MÃ KÍCH HOẠT: ' + pendingCode;
+      document.getElementById('dash-oled-sub').textContent = 'Nhập mã này vào ô bên trái để gắn thiết bị';
+      document.getElementById('bind-input').value = pendingCode;
+      document.getElementById('bind-msg').textContent = '';
+    }
+
+    function bindRobot() {
+      const code = document.getElementById('bind-input').value.trim();
+      if (code.length !== 6) {
+        document.getElementById('bind-msg').textContent = 'Vui lòng nhập đủ 6 số.';
+        return;
+      }
+      devices.unshift({
+        id: devices.length + 1,
+        name: 'Robot Mới #' + (devices.length + 1),
+        mac: '7C:DF:A1:' + code.slice(0,2) + ':' + code.slice(2,4) + ':' + code.slice(4,6),
+        online: true
+      });
+      renderDevices();
+      document.getElementById('bind-input').value = '';
+      document.getElementById('bind-msg').textContent = 'Đã gắn thành công!';
+      document.getElementById('dash-oled-face').textContent = '( ^ ᴗ ^ )';
+      document.getElementById('dash-oled-text').textContent = 'ĐÃ KẾT NỐI!';
+      document.getElementById('dash-oled-sub').textContent = 'WebSocket /xiaozhi/v1/ đang hoạt động';
+    }
+
+    function saveCfg() {
+      const btn = event.target;
+      btn.textContent = 'Đã lưu cấu hình!';
+      setTimeout(() => btn.textContent = 'Lưu cấu hình', 1500);
+    }
+
+    function appendMsg(cls, text) {
+      const box = document.getElementById('chat-box');
+      const div = document.createElement('div');
+      div.className = 'msg ' + cls;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function quickAsk(txt) {
+      document.getElementById('chat-input').value = txt;
+      sendChat();
+    }
+
+    function sendChat() {
+      const inp = document.getElementById('chat-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      appendMsg('user', txt);
+
+      const face = document.getElementById('con-face');
+      const st = document.getElementById('con-state');
+      const sub = document.getElementById('con-sub');
+      face.textContent = '( ◔ ‿ ◔ )';
+      st.textContent = 'THINKING...';
+
+      setTimeout(() => {
+        const lower = txt.toLowerCase();
+        if (lower.includes('đèn') || lower.includes('led')) {
+          appendMsg('tool', 'MCP: self.light.set_rgb(0, 180, 255)');
+          appendMsg('bot', 'Đã bật đèn LED sang màu xanh dương.');
+          face.textContent = '( ★ ‿ ★ )';
+          st.textContent = 'SPEAKING';
+          sub.textContent = 'LED: Xanh dương · Motor: Dừng';
+        } else if (lower.includes('đi') || lower.includes('thẳng')) {
+          appendMsg('tool', 'MCP: self.motion.move(forward, 2000ms)');
+          appendMsg('bot', 'Robot đã đi thẳng 2 giây và dừng an toàn.');
+          face.textContent = '( > ᴗ < )';
+          st.textContent = 'MOVING';
+          sub.textContent = 'LED: Tắt · Motor: Tiến 2s';
+        } else if (lower.includes('thời tiết')) {
+          appendMsg('tool', 'MCP: server.get_weather("Hanoi")');
+          appendMsg('bot', 'Hôm nay trời mát mẻ, khoảng 24°C và ít mây.');
+          face.textContent = '( ^ ᴗ ^ )';
+          st.textContent = 'SPEAKING';
+          sub.textContent = 'LED: Tắt · Motor: Dừng';
+        } else {
+          appendMsg('bot', 'Mình đã nhận được: "' + txt + '". Bạn cần hỗ trợ gì thêm?');
+          face.textContent = '( ^ ᴗ ^ )';
+          st.textContent = 'SPEAKING';
+        }
+        setTimeout(() => { st.textContent = 'IDLE'; face.textContent = '( • ᴗ • )'; }, 1600);
+      }, 450);
+    }
+
+    function startFlash() {
+      const prog = document.getElementById('fl-prog');
+      const st = document.getElementById('fl-status');
+      const pkg = document.getElementById('fl-pkg').value;
+      const steps = [
+        [15, 'Đang kết nối cổng USB Serial...'],
+        [40, 'Đã đồng bộ ESP32-S3 Bootloader...'],
+        [75, 'Đang ghi dữ liệu vào Flash...'],
+        [100, 'Nạp thành công 100%! Đang khởi động lại mạch.']
+      ];
+      let i = 0;
+      prog.style.width = '0%';
+      const timer = setInterval(() => {
+        prog.style.width = steps[i][0] + '%';
+        st.textContent = steps[i][1];
+        i++;
+        if (i >= steps.length) {
+          clearInterval(timer);
+          const hist = document.getElementById('fl-history');
+          hist.innerHTML = `<div>[OK] ${pkg} — ${new Date().toLocaleTimeString()}</div>` +
+            (hist.textContent.includes('Chưa có') ? '' : hist.innerHTML);
+        }
+      }, 450);
+    }
+
+    function switchPlan(plan) {
+      const badge = document.getElementById('top-plan');
+      if (plan === 'vip') {
+        badge.textContent = 'GÓI VIP';
+        badge.classList.add('vip');
+        document.getElementById('q-dev').textContent = '1 / 20';
+        document.getElementById('q-mcp').textContent = '1 / 10';
+        document.getElementById('q-chat').textContent = '18 / 2.000';
+      } else {
+        badge.textContent = 'GÓI FREE';
+        badge.classList.remove('vip');
+        document.getElementById('q-dev').textContent = '1 / 2';
+        document.getElementById('q-mcp').textContent = '1 / 1';
+        document.getElementById('q-chat').textContent = '18 / 100';
+      }
+    }
+
+    function testFailover(kind) {
+      const el = document.getElementById('fail-msg');
+      el.textContent = kind === 'llm'
+        ? 'Groq lỗi -> Tự động chuyển sang Ollama cục bộ (0 gián đoạn).'
+        : 'Edge-TTS chậm -> Tự động phát bằng Piper Offline.';
+    }
+
+    renderDevices();
+  </script>
+</body>
+</html>
