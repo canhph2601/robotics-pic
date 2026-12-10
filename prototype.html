@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robotics Mini — Web Prototype</title>
+  <title>Robotics Mini — User Portal Prototype</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -13,6 +13,7 @@
       --surface: #ffffff;
       --soft: #f8fafc;
       --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --text: #0f172a;
       --muted: #64748b;
       --navy: #0f172a;
@@ -24,7 +25,9 @@
       --amber-soft: #fef3c7;
       --green: #16a34a;
       --green-soft: #dcfce7;
-      --radius: 12px;
+      --rose: #dc2626;
+      --rose-soft: #fee2e2;
+      --radius: 10px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,24 +40,33 @@
       display: flex;
     }
 
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: var(--soft);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
     /* Sidebar */
     .sidebar {
-      width: 236px;
+      width: 244px;
       background: var(--navy);
       color: #e2e8f0;
       display: flex;
       flex-direction: column;
-      padding: 18px 14px;
+      padding: 16px 12px;
       flex-shrink: 0;
     }
 
     .brand {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #ffffff;
       padding: 4px 8px 14px;
       border-bottom: 1px solid rgba(255,255,255,0.12);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -70,7 +82,7 @@
     .nav-btn {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
       width: 100%;
       border: none;
       background: transparent;
@@ -79,7 +91,7 @@
       font-size: 13px;
       font-weight: 600;
       padding: 10px 12px;
-      border-radius: 9px;
+      border-radius: 8px;
       cursor: pointer;
       text-align: left;
       margin-bottom: 4px;
@@ -91,19 +103,24 @@
       margin-top: auto;
       padding-top: 12px;
       border-top: 1px solid rgba(255,255,255,0.12);
+      display: grid;
+      gap: 6px;
     }
-    .back-link {
+    .foot-link {
       display: block;
       text-align: center;
-      color: #94a3b8;
+      color: #cbd5e1;
       text-decoration: none;
       font-size: 12px;
       font-weight: 600;
       padding: 8px;
       border-radius: 8px;
-      background: rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.06);
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
     }
-    .back-link:hover { color: #fff; background: rgba(255,255,255,0.12); }
+    .foot-link:hover { color: #fff; background: rgba(255,255,255,0.14); }
 
     /* Main */
     .main {
@@ -120,6 +137,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
     .topbar h2 { font-size: 16px; font-weight: 700; }
 
@@ -146,7 +164,7 @@
       padding: 20px 24px;
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 
     .card {
@@ -156,44 +174,52 @@
       padding: 16px 18px;
       margin-bottom: 16px;
     }
-    .card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 10px; }
+    .card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 10px; color: var(--navy); }
 
     .btn {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--soft);
       color: var(--text);
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 8px;
+      padding: 8px 13px;
+      border-radius: 7px;
       cursor: pointer;
     }
     .btn:hover { background: #e2e8f0; }
     .btn-primary { background: var(--teal); color: #fff; border-color: var(--teal); }
     .btn-primary:hover { background: #115e59; }
     .btn-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-danger { background: var(--rose-soft); color: var(--rose); border-color: #fecaca; }
 
-    input, select {
+    input, select, textarea {
       font-family: inherit;
       font-size: 13px;
-      padding: 8px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
       background: #fff;
       width: 100%;
     }
+    label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+    label input, label select, label textarea { margin-top: 4px; font-weight: 400; color: var(--text); }
 
     /* Device Card */
     .dev-card {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
+      border-radius: 9px;
+      padding: 11px 13px;
       background: var(--soft);
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .dev-card.selected {
+      border-color: var(--teal);
+      background: #f0fdfa;
     }
     .dot {
       display: inline-block;
@@ -208,22 +234,22 @@
     .oled {
       background: #020617;
       color: #38bdf8;
-      border: 4px solid #334155;
-      border-radius: 14px;
-      padding: 18px;
+      border: 3px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
       text-align: center;
       font-family: 'JetBrains Mono', monospace;
     }
-    .oled-face { font-size: 38px; margin-bottom: 6px; letter-spacing: 2px; }
-    .oled-sub { font-size: 12px; color: #94a3b8; }
+    .oled-face { font-size: 34px; margin-bottom: 6px; letter-spacing: 2px; }
+    .oled-sub { font-size: 11.5px; color: #94a3b8; }
 
     /* Chat */
     .chat-box {
-      height: 230px;
+      height: 250px;
       overflow-y: auto;
       background: var(--soft);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 9px;
       padding: 12px;
       margin-bottom: 10px;
       display: flex;
@@ -233,7 +259,7 @@
     .msg {
       max-width: 82%;
       padding: 8px 12px;
-      border-radius: 10px;
+      border-radius: 9px;
       font-size: 13px;
     }
     .msg.user { align-self: flex-end; background: var(--blue); color: #fff; }
@@ -247,14 +273,14 @@
       padding: 4px 10px;
     }
 
-    /* Progress */
+    /* Progress & Bars */
     .prog-track {
-      height: 12px;
+      height: 10px;
       background: var(--soft);
       border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
-      margin: 10px 0;
+      margin: 8px 0;
     }
     .prog-fill {
       height: 100%;
@@ -263,9 +289,51 @@
       transition: width 0.25s ease;
     }
 
-    .hidden { display: none; }
+    .terminal {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 12px;
+      border-radius: 9px;
+      height: 190px;
+      overflow-y: auto;
+      line-height: 1.5;
+    }
 
-    @media (max-width: 900px) {
+    /* Modal Auth / VietQR */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      width: 100%;
+      max-width: 420px;
+    }
+    .modal h3 { font-size: 17px; margin-bottom: 12px; color: var(--navy); }
+
+    .qr-box {
+      border: 1px dashed var(--border-strong);
+      background: var(--soft);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
       body { flex-direction: column; height: auto; }
       .sidebar { width: 100%; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
@@ -276,23 +344,25 @@
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
-    <div class="brand">Robotics Mini <span>DEMO</span></div>
-    <button class="nav-btn active" onclick="openTab('dash', 'Dashboard &amp; Kích Hoạt', this)">Dashboard Thiết Bị</button>
-    <button class="nav-btn" onclick="openTab('console', 'Console &amp; Điều Khiển', this)">Console &amp; Hội Thoại</button>
-    <button class="nav-btn" onclick="openTab('flash', 'Web Flasher (USB)', this)">Nạp Firmware / Theme</button>
-    <button class="nav-btn" onclick="openTab('billing', 'Gói Cước &amp; Vận Hành', this)">Gói Cước &amp; Hệ Thống</button>
+    <div class="brand">Robotics Mini <span>USER</span></div>
+    <button class="nav-btn active" onclick="openTab('dash', 'Dashboard &amp; Thiết Bị', this)">1. Dashboard Thiết Bị</button>
+    <button class="nav-btn" onclick="openTab('console', 'Console &amp; Hội Thoại', this)">2. Console &amp; Điều Khiển</button>
+    <button class="nav-btn" onclick="openTab('mcp', 'MCP Endpoint &amp; API Key', this)">3. MCP &amp; API Key Riêng</button>
+    <button class="nav-btn" onclick="openTab('flash', 'Web Flasher &amp; Serial', this)">4. Nạp Mạch &amp; Serial</button>
+    <button class="nav-btn" onclick="openTab('account', 'Tài Khoản &amp; Gói VIP', this)">5. Tài Khoản &amp; Gói VIP</button>
 
     <div class="sidebar-foot">
-      <a class="back-link" href="index.html">← Xem Mô Hình Tổng Thể</a>
+      <button class="foot-link" onclick="openAuthModal('login')">Đăng xuất / Test Auth (SMTP)</button>
+      <a class="foot-link" href="index.html">← Quay lại Mô Hình Tổng Thể</a>
     </div>
   </aside>
 
   <!-- MAIN -->
   <div class="main">
     <header class="topbar">
-      <h2 id="page-title">Dashboard &amp; Kích Hoạt</h2>
+      <h2 id="page-title">Dashboard &amp; Thiết Bị</h2>
       <div class="user-chip">
-        <span>Khách hàng Demo</span>
+        <span id="user-display">Nguyễn Văn A (user@robotics.vn)</span>
         <span id="top-plan" class="plan-badge">GÓI FREE</span>
       </div>
     </header>
@@ -304,7 +374,7 @@
         <div class="grid-2">
           <div>
             <div class="card">
-              <h3>Gắn Robot Mới (Mã 6 Số OTA)</h3>
+              <h3>Thêm Robot Mới (Mã 6 Số OTA)</h3>
               <div style="display:flex; gap:8px; margin-bottom:10px;">
                 <input id="bind-input" type="text" placeholder="Nhập mã 6 số trên màn hình robot..." maxlength="6" />
                 <button class="btn btn-primary" style="white-space:nowrap;" onclick="bindRobot()">Kích hoạt</button>
@@ -314,7 +384,7 @@
             </div>
 
             <div class="card">
-              <h3>Danh Sách Robot Của Tôi</h3>
+              <h3>Danh Sách Robot Của Tôi (<span id="dev-count">1</span>)</h3>
               <div id="device-list"></div>
             </div>
           </div>
@@ -324,35 +394,43 @@
               <h3>Màn Hình Robot (OLED Preview)</h3>
               <div class="oled">
                 <div class="oled-face" id="dash-oled-face">( ^ _ ^ )</div>
-                <div id="dash-oled-text" style="font-size:14px; font-weight:700; margin-bottom:4px;">Sẵn sàng kết nối</div>
-                <div class="oled-sub" id="dash-oled-sub">Bấm "+ Giả lập bật 1 Robot mới" để lấy mã 6 số</div>
+                <div id="dash-oled-text" style="font-size:14px; font-weight:700; margin-bottom:4px;">Robot Bàn Làm Việc</div>
+                <div class="oled-sub" id="dash-oled-sub">Trực tuyến · Firmware v1.6.2</div>
               </div>
             </div>
 
             <div class="card">
-              <h3>Cấu Hình Nhanh Thiết Bị</h3>
-              <div style="display:grid; gap:8px;">
-                <label style="font-size:12px; color:var(--muted);">Tên / Tính cách
-                  <input id="cfg-persona" value="Trợ lý thân thiện, trả lời ngắn gọn" />
+              <h3>Cấu Hình Robot Đang Chọn: <span id="cfg-dev-name" style="color:var(--teal);">Robot Bàn Làm Việc</span></h3>
+              <label>Tính cách (System Prompt)
+                <textarea id="cfg-persona" rows="2">Trợ lý thân thiện, trả lời ngắn gọn bằng tiếng Việt.</textarea>
+              </label>
+              <div class="grid-2" style="gap:8px;">
+                <label>Model AI
+                  <select id="cfg-llm">
+                    <option value="groq">Groq (qwen3.8-27b)</option>
+                    <option value="gemini">Gemini 2.0 Flash</option>
+                    <option value="ollama">Ollama (Offline)</option>
+                  </select>
                 </label>
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                  <label style="font-size:12px; color:var(--muted);">Model AI
-                    <select id="cfg-llm">
-                      <option>Groq (qwen3.8-27b)</option>
-                      <option>Gemini 2.0 Flash</option>
-                      <option>Ollama (Offline)</option>
-                    </select>
-                  </label>
-                  <label style="font-size:12px; color:var(--muted);">Giọng đọc TTS
-                    <select id="cfg-tts">
-                      <option>Hoài My (Edge + Piper)</option>
-                      <option>Nam Minh (VI)</option>
-                      <option>Lessac (EN)</option>
-                    </select>
-                  </label>
-                </div>
-                <button class="btn btn-blue" onclick="saveCfg()">Lưu cấu hình</button>
+                <label>Giọng đọc TTS
+                  <select id="cfg-tts">
+                    <option value="hoaimy">Hoài My (Edge + Piper)</option>
+                    <option value="namminh">Nam Minh (VI)</option>
+                    <option value="lessac">Lessac (EN)</option>
+                  </select>
+                </label>
               </div>
+              <label style="display:flex; align-items:center; gap:8px; margin-top:4px; cursor:pointer;">
+                <input id="cfg-ota" type="checkbox" checked style="width:auto;" />
+                <span>Tự động cập nhật Firmware qua OTA khi khởi động</span>
+              </label>
+              <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                <button class="btn btn-blue" onclick="saveCfg(this)">Lưu cấu hình</button>
+                <button class="btn" onclick="sendSysCmd('alert')">Gửi thông báo (Alert)</button>
+                <button class="btn" onclick="sendSysCmd('reboot')">Khởi động lại (Reboot)</button>
+                <button class="btn btn-danger" onclick="deleteSelectedDevice()">Xóa thiết bị</button>
+              </div>
+              <div id="cfg-msg" style="margin-top:8px; font-size:12px; color:var(--teal); font-weight:600;"></div>
             </div>
           </div>
         </div>
@@ -362,54 +440,93 @@
       <section id="tab-console" class="hidden">
         <div class="grid-2">
           <div class="card">
-            <h3>Hội Thoại &amp; Lệnh MCP</h3>
+            <h3>Hội Thoại &amp; Gọi Công Cụ MCP</h3>
             <div class="chat-box" id="chat-box">
-              <div class="msg bot">Xin chào! Hãy chọn lệnh nhanh hoặc nhắn tin để thử tương tác.</div>
+              <div class="msg bot">Xin chào Nguyễn Văn A! Mình là Robot Bàn Làm Việc. Bạn cần giúp gì?</div>
             </div>
             <div style="display:flex; gap:8px; margin-bottom:10px;">
-              <input id="chat-input" type="text" placeholder="Nhập câu hỏi hoặc lệnh..." onkeydown="if(event.key==='Enter') sendChat()" />
+              <input id="chat-input" type="text" placeholder="Nhập câu hỏi hoặc lệnh điều khiển..." onkeydown="if(event.key==='Enter') sendChat()" />
               <button class="btn btn-primary" onclick="sendChat()">Gửi</button>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
               <button class="btn" onclick="quickAsk('Thời tiết hôm nay thế nào?')">Thời tiết?</button>
               <button class="btn" onclick="quickAsk('Bật đèn LED màu xanh')">Bật LED xanh</button>
               <button class="btn" onclick="quickAsk('Đi thẳng 2 giây')">Đi thẳng 2s</button>
+              <button class="btn" onclick="quickAsk('Bật máy lạnh phòng khách')">Gọi MCP Ngoài</button>
             </div>
           </div>
 
           <div class="card">
-            <h3>Trạng Thái Phần Cứng Trực Tiếp</h3>
+            <h3>Trạng Thái Phần Cứng &amp; Phiên Thời Gian Thực</h3>
             <div class="oled" style="margin-bottom:12px;">
               <div class="oled-face" id="con-face">( • ᴗ • )</div>
               <div id="con-state" style="font-size:14px; font-weight:700;">IDLE</div>
-              <div class="oled-sub" id="con-sub">LED: Tắt · Motor: Dừng</div>
+              <div class="oled-sub" id="con-sub">LED: Tắt · Motor: Dừng · VAD: Sẵn sàng</div>
             </div>
-            <div style="font-size:12.5px; color:var(--muted);">
-              <strong>Công cụ đang bật:</strong> <code>self.light.set_rgb</code>, <code>self.motion.move</code>, <code>server.get_weather</code>
+            <div style="font-size:12.5px; color:var(--muted); display:grid; gap:6px;">
+              <div><strong>Công cụ Robot (<code>self.*</code>):</strong> <code>set_rgb</code>, <code>move</code>, <code>set_volume</code></div>
+              <div><strong>Công cụ Server (<code>server.*</code>):</strong> <code>get_time</code>, <code>get_weather</code></div>
+              <div><strong>Lượt chat hôm nay:</strong> <span id="con-quota">18 / 100</span></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 3: WEB FLASHER -->
+      <!-- TAB 3: MCP & API KEY -->
+      <section id="tab-mcp" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h3>MCP Endpoint Ngoài (Của Tôi)</h3>
+            <div style="display:grid; gap:6px; margin-bottom:10px;">
+              <input id="mcp-name" placeholder="Tên (vd: Home Assistant)" value="Nhà Thông Minh" />
+              <input id="mcp-url" placeholder="WebSocket URL (wss://...)" value="wss://ha.example.com/mcp" />
+              <input id="mcp-token" type="password" placeholder="Bearer Token (mã hóa AES-256-GCM)" value="ha-secret-token" />
+            </div>
+            <div style="display:flex; gap:8px; margin-bottom:12px;">
+              <button class="btn btn-primary" onclick="addMcp()">Thêm Endpoint</button>
+              <button class="btn" onclick="testMcpSsrf()">Test thử chặn SSRF (localhost)</button>
+            </div>
+            <div id="mcp-msg" style="font-size:12px; margin-bottom:8px; font-weight:600;"></div>
+            <div id="mcp-list"></div>
+          </div>
+
+          <div class="card">
+            <h3>API Key LLM Riêng (Mã Hóa AES-256-GCM)</h3>
+            <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Khi nhập key riêng, robot của bạn sẽ ưu tiên dùng key này thay vì key dùng chung.</p>
+            <label>Nhà cung cấp
+              <select id="key-prov">
+                <option value="groq">Groq</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="claude">Anthropic Claude</option>
+                <option value="openrouter">OpenRouter</option>
+              </select>
+            </label>
+            <label>API Key
+              <input id="key-val" type="password" placeholder="Dán API key (vd: gsk_...)" />
+            </label>
+            <button class="btn btn-blue" onclick="saveApiKey()">Lưu &amp; Mã hóa Key</button>
+            <div id="key-list" style="margin-top:12px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: WEB FLASHER & SERIAL -->
       <section id="tab-flash" class="hidden">
         <div class="grid-2">
           <div class="card">
-            <h3>Nạp Firmware / Theme Qua USB (WebSerial)</h3>
-            <div style="display:grid; gap:10px; margin-bottom:12px;">
-              <label style="font-size:12px; color:var(--muted);">Chọn dòng mạch
-                <select id="fl-board">
-                  <option>ESP32-S3 N16R8 (bread-compact-wifi)</option>
-                  <option>ESP32-S3 Box3</option>
-                </select>
-              </label>
-              <label style="font-size:12px; color:var(--muted);">Chọn gói nạp
-                <select id="fl-pkg">
-                  <option>Firmware Xiaozhi v1.6.2 (Merged .bin)</option>
-                  <option>Theme Biểu Cảm 0x800000 (.bin)</option>
-                </select>
-              </label>
-            </div>
+            <h3>Web Flasher Qua USB (WebSerial)</h3>
+            <label>Chọn dòng mạch (Board)
+              <select id="fl-board">
+                <option>ESP32-S3 N16R8 (bread-compact-wifi)</option>
+                <option>ESP32-S3 Box3</option>
+              </select>
+            </label>
+            <label>Chọn tệp nạp
+              <select id="fl-pkg">
+                <option>Firmware Xiaozhi v1.6.2 (Merged .bin · offset 0x0)</option>
+                <option>Theme Biểu Cảm Mặc Định (offset 0x800000)</option>
+              </select>
+            </label>
             <button class="btn btn-primary" onclick="startFlash()">Kết nối USB &amp; Nạp ngay</button>
             <div class="prog-track"><div class="prog-fill" id="fl-prog"></div></div>
             <div id="fl-status" style="font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted);">
@@ -418,49 +535,48 @@
           </div>
 
           <div class="card">
-            <h3>Lịch Sử Nạp Gần Đây</h3>
-            <div id="fl-history" style="font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted);">
-              Chưa có lượt nạp nào trong phiên này.
+            <h3>Serial &amp; Kiểm Tra Phần Cứng (HWTEST)</h3>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <button class="btn" onclick="loadLog('xiaozhi')">Xem Xiaozhi Log</button>
+              <button class="btn" onclick="loadLog('hwtest')">Xem HWTEST Phần Cứng</button>
+            </div>
+            <div class="terminal" id="serial-term">
+              [Serial 115200] Bấm nút phía trên để đọc log mẫu từ mạch ESP32-S3...
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 4: BILLING & OPS -->
-      <section id="tab-billing" class="hidden">
-        <div class="grid-3">
+      <!-- TAB 5: ACCOUNT & VIP -->
+      <section id="tab-account" class="hidden">
+        <div class="grid-2">
           <div class="card">
-            <h3>Gói Dịch Vụ</h3>
-            <p style="color:var(--muted); margin-bottom:10px;">Chuyển đổi để xem hạn mức áp dụng cho tài khoản.</p>
-            <div style="display:flex; gap:8px; margin-bottom:12px;">
-              <button class="btn" onclick="switchPlan('free')">Gói Free</button>
-              <button class="btn btn-primary" onclick="switchPlan('vip')">Nâng cấp VIP</button>
-            </div>
-            <div id="plan-detail" style="font-size:13px;">
-              <div>Thiết bị: <strong id="q-dev">1 / 2</strong></div>
+            <h3>Gói Dịch Vụ &amp; Nâng Cấp Tự Động (VietQR)</h3>
+            <div style="display:grid; gap:6px; margin-bottom:12px; font-size:13px;">
+              <div>Gói hiện tại: <strong id="acc-plan-name">FREE</strong></div>
+              <div>Số thiết bị: <strong id="q-dev">1 / 2</strong></div>
               <div>MCP Endpoint: <strong id="q-mcp">1 / 1</strong></div>
-              <div>Lượt chat/ngày: <strong id="q-chat">18 / 100</strong></div>
+              <div>Lượt chat hôm nay: <strong id="q-chat">18 / 100</strong></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="openQrModal()">Nâng cấp VIP qua VietQR (99.000đ/tháng)</button>
+              <button class="btn" onclick="downgradeFree()">Chuyển lại gói Free</button>
             </div>
           </div>
 
           <div class="card">
-            <h3>Dự Phòng Tự Động (Failover)</h3>
-            <p style="color:var(--muted); margin-bottom:10px;">Kiểm thử cơ chế không gián đoạn khi dịch vụ gặp lỗi.</p>
-            <div style="display:grid; gap:8px;">
-              <button class="btn" onclick="testFailover('llm')">Giả lập lỗi Groq → Ollama</button>
-              <button class="btn" onclick="testFailover('tts')">Giả lập mạng chậm → Piper Offline</button>
-            </div>
-            <div id="fail-msg" style="margin-top:10px; font-size:12.5px; color:var(--teal); font-weight:600;"></div>
-          </div>
-
-          <div class="card">
-            <h3>Trạng Thái Hạ Tầng</h3>
-            <div style="display:grid; gap:6px; font-family:'JetBrains Mono', monospace; font-size:12px;">
-              <div><span class="dot"></span>caddy (:443) — Healthy</div>
-              <div><span class="dot"></span>server (:3001) — Healthy</div>
-              <div><span class="dot"></span>asr (:8001) — Healthy</div>
-              <div><span class="dot"></span>tts (:8002) — Healthy</div>
-            </div>
+            <h3>Thông Tin Tài Khoản &amp; Đổi Mật Khẩu</h3>
+            <label>Email đăng nhập
+              <input value="user@robotics.vn" disabled />
+            </label>
+            <label>Mật khẩu hiện tại
+              <input id="pw-old" type="password" placeholder="••••••" />
+            </label>
+            <label>Mật khẩu mới
+              <input id="pw-new" type="password" placeholder="Ít nhất 8 ký tự" />
+            </label>
+            <button class="btn btn-blue" onclick="changePass()">Cập nhật mật khẩu</button>
+            <div id="pw-msg" style="margin-top:8px; font-size:12px; color:var(--teal); font-weight:600;"></div>
           </div>
         </div>
       </section>
@@ -468,11 +584,84 @@
     </div>
   </div>
 
+  <!-- MODAL: AUTH (LOGIN / SIGNUP / FORGOT SMTP) -->
+  <div id="auth-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 id="auth-title">Đăng Nhập Tài Khoản</h3>
+      <div id="auth-login-view">
+        <label>Email <input id="auth-email" value="user@robotics.vn" /></label>
+        <label>Mật khẩu <input id="auth-pass" type="password" value="12345678" /></label>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="closeAuthModal('Đăng nhập thành công!')">Đăng nhập</button>
+          <button class="btn" onclick="closeAuthModal('Đăng nhập Google OAuth PKCE thành công!')">Google OAuth</button>
+          <button class="btn" onclick="switchAuthView('forgot')">Quên mật khẩu (SMTP)?</button>
+        </div>
+      </div>
+
+      <div id="auth-forgot-view" class="hidden">
+        <label>Nhập Email đã đăng ký
+          <input id="forgot-email" value="user@robotics.vn" />
+        </label>
+        <button class="btn btn-primary" onclick="sendResetMail()">Gửi link đặt lại qua SMTP</button>
+        <div id="forgot-log" style="margin-top:10px; font-size:12px; color:var(--teal);"></div>
+        <div id="reset-step" class="hidden" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+          <label>Mật khẩu mới <input id="reset-new-pw" type="password" value="matkhaumoi123" /></label>
+          <button class="btn btn-blue" onclick="closeAuthModal('Đặt lại mật khẩu thành công! Đã đăng nhập.')">Xác nhận đổi mật khẩu</button>
+        </div>
+      </div>
+
+      <div style="margin-top:14px; text-align:right;">
+        <button class="btn" onclick="closeAuthModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VIETQR PAYMENT -->
+  <div id="qr-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3>Thanh Toán Nâng Cấp VIP (VietQR)</h3>
+      <p style="font-size:12.5px; color:var(--muted);">Quét mã bằng app ngân hàng. Hệ thống tự động kích hoạt VIP ngay khi nhận Webhook.</p>
+      <div class="qr-box">
+        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="120" fill="#ffffff" stroke="#cbd5e1"/>
+          <rect x="10" y="10" width="30" height="30" fill="none" stroke="#0f172a" stroke-width="5"/>
+          <rect x="20" y="20" width="10" height="10" fill="#0f172a"/>
+          <rect x="80" y="10" width="30" height="30" fill="none" stroke="#0f172a" stroke-width="5"/>
+          <rect x="90" y="20" width="10" height="10" fill="#0f172a"/>
+          <rect x="10" y="80" width="30" height="30" fill="none" stroke="#0f172a" stroke-width="5"/>
+          <rect x="20" y="90" width="10" height="10" fill="#0f172a"/>
+          <rect x="52" y="16" width="16" height="16" fill="#0f172a"/>
+          <rect x="52" y="48" width="18" height="18" fill="#0f766e"/>
+          <rect x="16" y="54" width="22" height="12" fill="#0f172a"/>
+          <rect x="80" y="54" width="24" height="14" fill="#0f172a"/>
+          <rect x="54" y="82" width="14" height="24" fill="#0f172a"/>
+          <rect x="82" y="84" width="22" height="20" fill="#0f172a"/>
+        </svg>
+        <div style="font-family:'JetBrains Mono', monospace; font-size:12px; margin-top:8px;">
+          Số tiền: <strong>99.000 VNĐ</strong><br>
+          Nội dung: <strong>RM-VIP-USER01</strong>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:space-between;">
+        <button class="btn btn-primary" onclick="simulateWebhookPaid()">Giả lập Webhook Đã Thanh Toán</button>
+        <button class="btn" onclick="document.getElementById('qr-modal').classList.add('hidden')">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const devices = [
-      { id: 1, name: 'Robot Bàn Làm Việc', mac: '7C:DF:A1:88:12:04', online: true }
+    let plan = 'free';
+    let chatsToday = 18;
+    let selectedDeviceId = 1;
+    let devices = [
+      { id: 1, name: 'Robot Bàn Làm Việc', mac: '7C:DF:A1:88:12:04', online: true, persona: 'Trợ lý thân thiện, trả lời ngắn gọn bằng tiếng Việt.', llm: 'groq', tts: 'hoaimy', ota: true }
     ];
-    let pendingCode = '';
+    let mcps = [
+      { id: 1, name: 'Nhà Thông Minh', url: 'wss://ha.example.com/mcp', status: 'connected', enabled: true }
+    ];
+    let apiKeys = [
+      { provider: 'groq', last4: 'RqgKm' }
+    ];
 
     function openTab(id, title, btn) {
       document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.add('hidden'));
@@ -482,55 +671,117 @@
       document.getElementById('page-title').innerHTML = title;
     }
 
+    function maxLimits() {
+      return plan === 'vip'
+        ? { dev: 20, mcp: 10, chat: 2000 }
+        : { dev: 2, mcp: 1, chat: 100 };
+    }
+
+    function updateQuotaUI() {
+      const lim = maxLimits();
+      document.getElementById('q-dev').textContent = `${devices.length} / ${lim.dev}`;
+      document.getElementById('q-mcp').textContent = `${mcps.length} / ${lim.mcp}`;
+      document.getElementById('q-chat').textContent = `${chatsToday} / ${lim.chat}`;
+      document.getElementById('con-quota').textContent = `${chatsToday} / ${lim.chat}`;
+      document.getElementById('dev-count').textContent = devices.length;
+    }
+
     function renderDevices() {
-      document.getElementById('device-list').innerHTML = devices.map(d => `
-        <div class="dev-card">
+      const list = document.getElementById('device-list');
+      list.innerHTML = devices.map(d => `
+        <div class="dev-card ${d.id === selectedDeviceId ? 'selected' : ''}" onclick="selectDevice(${d.id})">
           <div>
             <strong><span class="dot ${d.online ? '' : 'off'}"></span>${d.name}</strong>
             <div style="font-size:11.5px; color:var(--muted); font-family:'JetBrains Mono', monospace;">${d.mac}</div>
           </div>
-          <span style="font-size:11.5px; font-weight:700; color:${d.online ? 'var(--green)' : 'var(--muted)'};">
+          <span style="font-size:11px; font-weight:700; color:${d.online ? 'var(--green)' : 'var(--muted)'};">
             ${d.online ? 'ONLINE' : 'OFFLINE'}
           </span>
         </div>
       `).join('');
+      updateQuotaUI();
+    }
+
+    function selectDevice(id) {
+      selectedDeviceId = id;
+      const d = devices.find(x => x.id === id);
+      if (!d) return;
+      document.getElementById('cfg-dev-name').textContent = d.name;
+      document.getElementById('cfg-persona').value = d.persona;
+      document.getElementById('cfg-llm').value = d.llm;
+      document.getElementById('cfg-tts').value = d.tts;
+      document.getElementById('cfg-ota').checked = d.ota;
+      document.getElementById('dash-oled-face').textContent = d.online ? '( ^ _ ^ )' : '( - _ - )';
+      document.getElementById('dash-oled-text').textContent = d.name;
+      document.getElementById('dash-oled-sub').textContent = d.online ? 'Trực tuyến · Firmware v1.6.2' : 'Đang ngoại tuyến';
+      renderDevices();
     }
 
     function spawnRobot() {
-      pendingCode = String(Math.floor(100000 + Math.random() * 900000));
+      const code = String(Math.floor(100000 + Math.random() * 900000));
       document.getElementById('dash-oled-face').textContent = '( o _ o )';
-      document.getElementById('dash-oled-text').textContent = 'MÃ KÍCH HOẠT: ' + pendingCode;
-      document.getElementById('dash-oled-sub').textContent = 'Nhập mã này vào ô bên trái để gắn thiết bị';
-      document.getElementById('bind-input').value = pendingCode;
+      document.getElementById('dash-oled-text').textContent = 'MÃ KÍCH HOẠT: ' + code;
+      document.getElementById('dash-oled-sub').textContent = 'Nhập mã này vào ô bên trái (hạn 10 phút)';
+      document.getElementById('bind-input').value = code;
       document.getElementById('bind-msg').textContent = '';
     }
 
     function bindRobot() {
+      const lim = maxLimits();
+      if (devices.length >= lim.dev) {
+        document.getElementById('bind-msg').textContent = `Đã đạt giới hạn ${lim.dev} thiết bị của gói ${plan.toUpperCase()}!`;
+        return;
+      }
       const code = document.getElementById('bind-input').value.trim();
       if (code.length !== 6) {
         document.getElementById('bind-msg').textContent = 'Vui lòng nhập đủ 6 số.';
         return;
       }
-      devices.unshift({
-        id: devices.length + 1,
-        name: 'Robot Mới #' + (devices.length + 1),
+      const newDev = {
+        id: Date.now(),
+        name: 'Robot #' + (devices.length + 1),
         mac: '7C:DF:A1:' + code.slice(0,2) + ':' + code.slice(2,4) + ':' + code.slice(4,6),
-        online: true
-      });
-      renderDevices();
+        online: true,
+        persona: 'Trợ lý thân thiện, trả lời ngắn gọn.',
+        llm: 'groq',
+        tts: 'hoaimy',
+        ota: true
+      };
+      devices.unshift(newDev);
       document.getElementById('bind-input').value = '';
-      document.getElementById('bind-msg').textContent = 'Đã gắn thành công!';
-      document.getElementById('dash-oled-face').textContent = '( ^ ᴗ ^ )';
-      document.getElementById('dash-oled-text').textContent = 'ĐÃ KẾT NỐI!';
-      document.getElementById('dash-oled-sub').textContent = 'WebSocket /xiaozhi/v1/ đang hoạt động';
+      document.getElementById('bind-msg').textContent = 'Kích hoạt thành công!';
+      selectDevice(newDev.id);
     }
 
-    function saveCfg() {
-      const btn = event.target;
-      btn.textContent = 'Đã lưu cấu hình!';
-      setTimeout(() => btn.textContent = 'Lưu cấu hình', 1500);
+    function saveCfg(btn) {
+      const d = devices.find(x => x.id === selectedDeviceId);
+      if (!d) return;
+      d.persona = document.getElementById('cfg-persona').value;
+      d.llm = document.getElementById('cfg-llm').value;
+      d.tts = document.getElementById('cfg-tts').value;
+      d.ota = document.getElementById('cfg-ota').checked;
+      document.getElementById('cfg-msg').textContent = 'Đã lưu cấu hình thiết bị.';
+      setTimeout(() => document.getElementById('cfg-msg').textContent = '', 2000);
     }
 
+    function sendSysCmd(cmd) {
+      const d = devices.find(x => x.id === selectedDeviceId);
+      if (!d) return;
+      document.getElementById('cfg-msg').textContent = cmd === 'reboot'
+        ? `Đã gửi lệnh reboot tới ${d.name}.`
+        : `Đã gửi thông báo hiển thị lên màn hình ${d.name}.`;
+    }
+
+    function deleteSelectedDevice() {
+      if (devices.length <= 1) {
+        document.getElementById('cfg-msg').textContent = 'Giữ lại ít nhất 1 thiết bị để demo.';
+        return;
+      }
+      devices = devices.filter(x => x.id !== selectedDeviceId);
+      selectDevice(devices[0].id);
+    }
+
+    // Console
     function appendMsg(cls, text) {
       const box = document.getElementById('chat-box');
       const div = document.createElement('div');
@@ -546,10 +797,17 @@
     }
 
     function sendChat() {
+      const lim = maxLimits();
+      if (chatsToday >= lim.chat) {
+        appendMsg('bot', `Bạn đã đạt giới hạn ${lim.chat} lượt/ngày. Vui lòng nâng cấp VIP.`);
+        return;
+      }
       const inp = document.getElementById('chat-input');
       const txt = inp.value.trim();
       if (!txt) return;
       inp.value = '';
+      chatsToday++;
+      updateQuotaUI();
       appendMsg('user', txt);
 
       const face = document.getElementById('con-face');
@@ -572,71 +830,195 @@
           face.textContent = '( > ᴗ < )';
           st.textContent = 'MOVING';
           sub.textContent = 'LED: Tắt · Motor: Tiến 2s';
+        } else if (lower.includes('máy lạnh') || lower.includes('mcp')) {
+          appendMsg('tool', 'MCP: ext.nha_thong_minh.climate_on()');
+          appendMsg('bot', 'Đã bật điều hòa phòng khách thông qua MCP Endpoint của bạn.');
+          face.textContent = '( ^ ᴗ ^ )';
+          st.textContent = 'SPEAKING';
         } else if (lower.includes('thời tiết')) {
           appendMsg('tool', 'MCP: server.get_weather("Hanoi")');
           appendMsg('bot', 'Hôm nay trời mát mẻ, khoảng 24°C và ít mây.');
           face.textContent = '( ^ ᴗ ^ )';
           st.textContent = 'SPEAKING';
-          sub.textContent = 'LED: Tắt · Motor: Dừng';
         } else {
-          appendMsg('bot', 'Mình đã nhận được: "' + txt + '". Bạn cần hỗ trợ gì thêm?');
+          appendMsg('bot', 'Mình đã ghi nhận: "' + txt + '".');
           face.textContent = '( ^ ᴗ ^ )';
           st.textContent = 'SPEAKING';
         }
-        setTimeout(() => { st.textContent = 'IDLE'; face.textContent = '( • ᴗ • )'; }, 1600);
-      }, 450);
+        setTimeout(() => { st.textContent = 'IDLE'; face.textContent = '( • ᴗ • )'; }, 1400);
+      }, 380);
     }
 
+    // MCP & API Keys
+    function renderMcp() {
+      document.getElementById('mcp-list').innerHTML = mcps.map(m => `
+        <div class="dev-card">
+          <div>
+            <strong><span class="dot ${m.enabled ? '' : 'off'}"></span>${m.name}</strong>
+            <div style="font-size:11.5px; color:var(--muted); font-family:'JetBrains Mono', monospace;">${m.url}</div>
+          </div>
+          <button class="btn" onclick="toggleMcp(${m.id})">${m.enabled ? 'Tắt' : 'Bật'}</button>
+        </div>
+      `).join('');
+      updateQuotaUI();
+    }
+
+    function addMcp() {
+      const lim = maxLimits();
+      if (mcps.length >= lim.mcp) {
+        document.getElementById('mcp-msg').style.color = 'var(--rose)';
+        document.getElementById('mcp-msg').textContent = `Gói ${plan.toUpperCase()} chỉ hỗ trợ tối đa ${lim.mcp} MCP Endpoint. Hãy nâng cấp VIP.`;
+        return;
+      }
+      const name = document.getElementById('mcp-name').value.trim();
+      const url = document.getElementById('mcp-url').value.trim();
+      if (/localhost|127\.0\.0\.1|192\.168\.|10\./i.test(url)) {
+        document.getElementById('mcp-msg').style.color = 'var(--rose)';
+        document.getElementById('mcp-msg').textContent = 'Bị chặn bởi chính sách chống SSRF (không cho phép kết nối IP nội bộ).';
+        return;
+      }
+      mcps.push({ id: Date.now(), name: name || 'MCP Mới', url, enabled: true });
+      document.getElementById('mcp-msg').style.color = 'var(--teal)';
+      document.getElementById('mcp-msg').textContent = 'Đã lưu & mã hóa token MCP.';
+      renderMcp();
+    }
+
+    function testMcpSsrf() {
+      document.getElementById('mcp-url').value = 'ws://192.168.1.10:8080/mcp';
+      addMcp();
+    }
+
+    function toggleMcp(id) {
+      const m = mcps.find(x => x.id === id);
+      if (m) m.enabled = !m.enabled;
+      renderMcp();
+    }
+
+    function renderKeys() {
+      document.getElementById('key-list').innerHTML = apiKeys.map(k => `
+        <div class="dev-card">
+          <div>
+            <strong>${k.provider.toUpperCase()}</strong>
+            <span style="font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted); margin-left:8px;">••••${k.last4} (AES-256-GCM)</span>
+          </div>
+          <button class="btn btn-danger" onclick="removeKey('${k.provider}')">Xóa</button>
+        </div>
+      `).join('');
+    }
+
+    function saveApiKey() {
+      const prov = document.getElementById('key-prov').value;
+      const val = document.getElementById('key-val').value.trim();
+      if (val.length < 6) return;
+      apiKeys = apiKeys.filter(k => k.provider !== prov);
+      apiKeys.push({ provider: prov, last4: val.slice(-5) });
+      document.getElementById('key-val').value = '';
+      renderKeys();
+    }
+
+    function removeKey(prov) {
+      apiKeys = apiKeys.filter(k => k.provider !== prov);
+      renderKeys();
+    }
+
+    // Flash & Serial
     function startFlash() {
       const prog = document.getElementById('fl-prog');
       const st = document.getElementById('fl-status');
-      const pkg = document.getElementById('fl-pkg').value;
       const steps = [
-        [15, 'Đang kết nối cổng USB Serial...'],
-        [40, 'Đã đồng bộ ESP32-S3 Bootloader...'],
-        [75, 'Đang ghi dữ liệu vào Flash...'],
-        [100, 'Nạp thành công 100%! Đang khởi động lại mạch.']
+        [20, 'Đang mở cổng WebSerial USB...'],
+        [50, 'Đã đồng bộ Bootloader ESP32-S3...'],
+        [85, 'Đang nạp dữ liệu vào Flash...'],
+        [100, 'Hoàn tất 100%! Đã ghi nhận lượt nạp thống kê.']
       ];
       let i = 0;
       prog.style.width = '0%';
-      const timer = setInterval(() => {
+      const t = setInterval(() => {
         prog.style.width = steps[i][0] + '%';
         st.textContent = steps[i][1];
         i++;
-        if (i >= steps.length) {
-          clearInterval(timer);
-          const hist = document.getElementById('fl-history');
-          hist.innerHTML = `<div>[OK] ${pkg} — ${new Date().toLocaleTimeString()}</div>` +
-            (hist.textContent.includes('Chưa có') ? '' : hist.innerHTML);
-        }
-      }, 450);
+        if (i >= steps.length) clearInterval(t);
+      }, 400);
     }
 
-    function switchPlan(plan) {
-      const badge = document.getElementById('top-plan');
-      if (plan === 'vip') {
-        badge.textContent = 'GÓI VIP';
-        badge.classList.add('vip');
-        document.getElementById('q-dev').textContent = '1 / 20';
-        document.getElementById('q-mcp').textContent = '1 / 10';
-        document.getElementById('q-chat').textContent = '18 / 2.000';
+    function loadLog(kind) {
+      const term = document.getElementById('serial-term');
+      if (kind === 'xiaozhi') {
+        term.innerHTML =
+          `I (120) boot: ESP-IDF v5.3.2<br>` +
+          `I (450) wifi: connected, RSSI=-51dBm<br>` +
+          `I (820) OTA: POST /xiaozhi/ota/ -> OK<br>` +
+          `I (1500) WS: Connected wss://.../xiaozhi/v1/<br>` +
+          `I (3200) Application: >> Xin chao robot<br>` +
+          `I (4100) Application: &lt;&lt; Chao ban, minh giup gi duoc?`;
       } else {
-        badge.textContent = 'GÓI FREE';
-        badge.classList.remove('vip');
-        document.getElementById('q-dev').textContent = '1 / 2';
-        document.getElementById('q-mcp').textContent = '1 / 1';
-        document.getElementById('q-chat').textContent = '18 / 100';
+        term.innerHTML =
+          `<span style="color:#4ade80;">[OK]</span> psram: 8MB detected (octal SPI)<br>` +
+          `<span style="color:#4ade80;">[OK]</span> mic: INMP441 I2S RMS=1140<br>` +
+          `<span style="color:#4ade80;">[OK]</span> speaker: MAX98357A tone 440Hz<br>` +
+          `<span style="color:#f87171;">[FAIL]</span> display: SSD1306 I2C NACK at 0x3C<br>` +
+          `<span style="color:#4ade80;">[OK]</span> led: WS2812B GPIO48`;
       }
     }
 
-    function testFailover(kind) {
-      const el = document.getElementById('fail-msg');
-      el.textContent = kind === 'llm'
-        ? 'Groq lỗi -> Tự động chuyển sang Ollama cục bộ (0 gián đoạn).'
-        : 'Edge-TTS chậm -> Tự động phát bằng Piper Offline.';
+    // Account & Billing
+    function openQrModal() {
+      document.getElementById('qr-modal').classList.remove('hidden');
+    }
+
+    function simulateWebhookPaid() {
+      plan = 'vip';
+      document.getElementById('qr-modal').classList.add('hidden');
+      const badge = document.getElementById('top-plan');
+      badge.textContent = 'GÓI VIP';
+      badge.classList.add('vip');
+      document.getElementById('acc-plan-name').textContent = 'VIP (Đã thanh toán qua VietQR Webhook)';
+      updateQuotaUI();
+    }
+
+    function downgradeFree() {
+      plan = 'free';
+      const badge = document.getElementById('top-plan');
+      badge.textContent = 'GÓI FREE';
+      badge.classList.remove('vip');
+      document.getElementById('acc-plan-name').textContent = 'FREE';
+      updateQuotaUI();
+    }
+
+    function changePass() {
+      document.getElementById('pw-msg').textContent = 'Đã cập nhật mật khẩu mới thành công.';
+      document.getElementById('pw-old').value = '';
+      document.getElementById('pw-new').value = '';
+    }
+
+    // Auth Modal
+    function openAuthModal(view) {
+      document.getElementById('auth-modal').classList.remove('hidden');
+      switchAuthView(view);
+    }
+
+    function switchAuthView(view) {
+      document.getElementById('auth-login-view').classList.toggle('hidden', view !== 'login');
+      document.getElementById('auth-forgot-view').classList.toggle('hidden', view !== 'forgot');
+      document.getElementById('auth-title').textContent = view === 'forgot'
+        ? 'Khôi Phục Mật Khẩu (SMTP)'
+        : 'Đăng Nhập Tài Khoản';
+    }
+
+    function sendResetMail() {
+      const email = document.getElementById('forgot-email').value;
+      document.getElementById('forgot-log').textContent = `Đã gửi liên kết đặt lại mật khẩu tới ${email} qua SMTP (hiệu lực 15 phút).`;
+      document.getElementById('reset-step').classList.remove('hidden');
+    }
+
+    function closeAuthModal(msg) {
+      document.getElementById('auth-modal').classList.add('hidden');
+      if (msg) alert(msg);
     }
 
     renderDevices();
+    renderMcp();
+    renderKeys();
   </script>
 </body>
 </html>

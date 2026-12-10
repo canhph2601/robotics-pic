@@ -368,6 +368,52 @@ flowchart TD
           </div>
         </div>
       </div>
+
+      <div class="grid-2">
+        <div class="diagram-block">
+          <div class="diagram-caption">Hình 2.5 · Luồng 5: Thanh toán tự động VietQR / Webhook nâng cấp gói VIP</div>
+          <div class="mermaid">
+sequenceDiagram
+  actor KH as Khách hàng
+  participant WEB as Web Account
+  participant API as Server (:3001)
+  participant PAY as Cổng VietQR / Ngân hàng
+  participant DB as Database
+
+  KH->>WEB: Chọn nâng cấp gói VIP (Tháng/Năm)
+  WEB->>API: POST /api/billing/checkout
+  API->>DB: Tạo đơn hàng pending (mã RM-VIP-xxx)
+  API-->>WEB: Trả mã QR thanh toán + nội dung CK
+  KH->>PAY: Quét VietQR &amp; chuyển khoản
+  PAY->>API: POST /api/billing/webhook (kèm chữ ký PAYMENT_WEBHOOK_SECRET)
+  API->>API: Xác thực chữ ký &amp; đối chiếu số tiền
+  API->>DB: Cập nhật subscriptions (plan=vip, expires_at)
+  API-)WEB: Đẩy thông báo nâng cấp thành công (SSE)
+          </div>
+        </div>
+
+        <div class="diagram-block">
+          <div class="diagram-caption">Hình 2.6 · Luồng 6: Khôi phục mật khẩu qua Email (SMTP)</div>
+          <div class="mermaid">
+sequenceDiagram
+  actor KH as Khách hàng
+  participant WEB as Web Login
+  participant API as Auth API (:3001)
+  participant DB as Database
+  participant SMTP as SMTP Mail Server
+
+  KH->>WEB: Bấm Quên mật khẩu &amp; nhập Email
+  WEB->>API: POST /api/auth/forgot-password
+  API->>DB: Sinh token ngẫu nhiên (băm SHA-256, hạn 15 phút)
+  API->>SMTP: Gửi liên kết đặt lại mật khẩu
+  SMTP-->>KH: Nhận email chứa link /reset-password?token=...
+  KH->>WEB: Mở link &amp; nhập mật khẩu mới
+  WEB->>API: POST /api/auth/reset-password (token, newPassword)
+  API->>DB: Kiểm tra hạn token, cập nhật password_hash &amp; hủy phiên cũ
+  API-->>WEB: HTTP 200 OK (chuyển về đăng nhập)
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- PHẦN 3: QUY TRÌNH BUILD & CẤU HÌNH -->
