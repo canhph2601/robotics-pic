@@ -484,7 +484,6 @@
             </div>
             <div style="display:flex; gap:8px; margin-bottom:12px;">
               <button class="btn btn-primary" onclick="addMcp()">Thêm Endpoint</button>
-              <button class="btn" onclick="testMcpSsrf()">Test thử chặn SSRF (localhost)</button>
             </div>
             <div id="mcp-msg" style="font-size:12px; margin-bottom:8px; font-weight:600;"></div>
             <div id="mcp-list"></div>
@@ -881,11 +880,6 @@
       document.getElementById('mcp-msg').style.color = 'var(--teal)';
       document.getElementById('mcp-msg').textContent = 'Đã lưu & mã hóa token MCP.';
       renderMcp();
-    }
-
-    function testMcpSsrf() {
-      document.getElementById('mcp-url').value = 'ws://192.168.1.10:8080/mcp';
-      addMcp();
     }
 
     function toggleMcp(id) {
