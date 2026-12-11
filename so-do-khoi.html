@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robotics Mini — Sơ Đồ Khối Phân Tầng Chi Tiết</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --navy: #1e3a5f;
+
+      /* Green (In-house) */
+      --g-outer-bg: #f0fdf4;
+      --g-outer-bd: #15803d;
+      --g-mid-bg: #dcfce7;
+      --g-mid-bd: #16a34a;
+      --g-in-bg: #ffffff;
+      --g-in-bd: #22c55e;
+      --g-text: #14532d;
+      --g-sub: #166534;
+
+      /* Red (External) */
+      --r-outer-bg: #fef2f2;
+      --r-outer-bd: #b91c1c;
+      --r-mid-bg: #fee2e2;
+      --r-mid-bd: #dc2626;
+      --r-in-bg: #ffffff;
+      --r-in-bd: #ef4444;
+      --r-text: #7f1d1d;
+      --r-sub: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 22px 48px;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .topbar h1 { font-size: 20px; font-weight: 800; color: var(--navy); }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+    }
+    .nav-a:hover { background: #e2e8f0; }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .leg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    .dot-g { width: 14px; height: 14px; border-radius: 4px; background: #16a34a; }
+    .dot-r { width: 14px; height: 14px; border-radius: 4px; background: #dc2626; }
+
+    /* Main Split */
+    .canvas {
+      display: grid;
+      grid-template-columns: 2.1fr 90px 1fr;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    /* GREEN PYRAMID (Nested Hierarchy: narrow top -> wide base) */
+    .pyramid-wrap {
+      background: var(--g-outer-bg);
+      border: 2.5px solid var(--g-outer-bd);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .zone-head-g {
+      width: 100%;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--g-text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1.5px dashed #86efac;
+      padding-bottom: 6px;
+    }
+
+    /* Pyramid Tiers */
+    .tier {
+      background: var(--g-mid-bg);
+      border: 2px solid var(--g-mid-bd);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .t-w1 { width: 68%; }
+    .t-w2 { width: 80%; }
+    .t-w3 { width: 92%; }
+    .t-w4 { width: 100%; }
+
+    .tier-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--g-text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tier-title span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      background: #ffffff;
+      border: 1px solid #86efac;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .sub-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sub-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sub-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+    .box-g {
+      background: var(--g-in-bg);
+      border: 1.5px solid var(--g-in-bd);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .box-g strong {
+      display: block;
+      font-size: 12px;
+      color: var(--g-text);
+      margin-bottom: 4px;
+    }
+
+    .leaf-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .leaf-g {
+      font-size: 11px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: var(--g-sub);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .down-arrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--g-outer-bd);
+      line-height: 1;
+    }
+
+    /* MIDDLE CONNECTOR COLUMN */
+    .mid-links {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      padding: 40px 6px;
+    }
+    .link-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 6px;
+      border-radius: 6px;
+      text-align: center;
+      width: 82px;
+    }
+
+    /* RED EXTERNAL ZONE */
+    .ext-wrap {
+      background: var(--r-outer-bg);
+      border: 2.5px solid var(--r-outer-bd);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .zone-head-r {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--r-text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1.5px dashed #fca5a5;
+      padding-bottom: 6px;
+    }
+
+    .ext-group {
+      background: var(--r-mid-bg);
+      border: 2px solid var(--r-mid-bd);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    .ext-group-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--r-text);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .ext-group-title span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      background: #ffffff;
+      border: 1px solid #fca5a5;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .box-r {
+      background: var(--r-in-bg);
+      border: 1.5px solid var(--r-in-bd);
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-top: 6px;
+    }
+    .box-r strong { display: block; font-size: 11.5px; color: var(--r-text); margin-bottom: 3px; }
+    .leaf-r {
+      font-size: 11px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--r-sub);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 1100px) {
+      .canvas { grid-template-columns: 1fr; gap: 14px; }
+      .t-w1, .t-w2, .t-w3, .t-w4 { width: 100%; }
+      .sub-grid-2, .sub-grid-3, .sub-grid-4 { grid-template-columns: 1fr; }
+      .mid-links { flex-direction: row; flex-wrap: wrap; padding: 6px; gap: 8px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="topbar">
+      <h1>Sơ Đồ Khối Phân Tầng Chi Tiết — Tự Chủ (Xanh) vs Tích Hợp Ngoài (Đỏ)</h1>
+      <div class="nav-links">
+        <a class="nav-a" href="index.html">← Mô Hình &amp; Sơ Đồ Luồng</a>
+        <a class="nav-a" href="prototype.html">Mở Prototype User →</a>
+      </div>
+    </header>
+
+    <div class="legend">
+      <div class="leg-pill"><span class="dot-g"></span> Khối Xanh Lá: Hệ thống mình làm, lưu trữ &amp; trực tiếp quản lý</div>
+      <div class="leg-pill"><span class="dot-r"></span> Khối Đỏ: Dịch vụ bên ngoài gọi qua API / Base URL / Webhook / WebSocket</div>
+    </div>
+
+    <div class="canvas">
+
+      <!-- GREEN PYRAMID -->
+      <div class="pyramid-wrap">
+        <div class="zone-head-g">
+          <span>PHẠM VI TỰ CHỦ &amp; QUẢN LÝ (CÁI LỚN BAO CÁI NHỎ)</span>
+          <span>Docker / VPS</span>
+        </div>
+
+        <!-- TIER 1 (TOP) -->
+        <div class="tier t-w1">
+          <div class="tier-title">
+            TẦNG 1 · KÊNH TƯƠNG TÁC &amp; THIẾT BỊ
+            <span>Người dùng &amp; Phần cứng</span>
+          </div>
+          <div class="sub-grid-2">
+            <div class="box-g">
+              <strong>Robot ESP32-S3 (Firmware)</strong>
+              <div class="leaf-list">
+                <span class="leaf-g">Wi-Fi AP</span>
+                <span class="leaf-g">OTA Client</span>
+                <span class="leaf-g">WS Opus</span>
+                <span class="leaf-g">Wake-word</span>
+                <span class="leaf-g">MCP self.*</span>
+              </div>
+            </div>
+            <div class="box-g">
+              <strong>Web Portal (React + Vite)</strong>
+              <div class="leaf-list">
+                <span class="leaf-g">Web Flasher USB</span>
+                <span class="leaf-g">Theme 0x800000</span>
+                <span class="leaf-g">Serial / HWTEST</span>
+                <span class="leaf-g">Dashboard SSE</span>
+                <span class="leaf-g">Console</span>
+                <span class="leaf-g">Admin</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="down-arrow">▼ HTTPS · WSS · SSE ▼</div>
+
+        <!-- TIER 2 -->
+        <div class="tier t-w2">
+          <div class="tier-title">
+            TẦNG 2 · CỔNG PROXY &amp; BẢO MẬT BIÊN
+            <span>Caddy :80 / :443</span>
+          </div>
+          <div class="sub-grid-3">
+            <div class="box-g">
+              <strong>Chứng Chỉ &amp; Tệp Tĩnh</strong>
+              <div class="leaf-list">
+                <span class="leaf-g">Auto HTTPS/WSS</span>
+                <span class="leaf-g">Phục vụ Web SPA</span>
+              </div>
+            </div>
+            <div class="box-g">
+              <strong>Định Tuyến Lưu Lượng</strong>
+              <div class="leaf-list">
+                <span class="leaf-g">/api/*</span>
+                <span class="leaf-g">/xiaozhi/*</span>
+                <span class="leaf-g">/ws</span>
+                <span class="leaf-g">/firmwares</span>
+              </div>
+            </div>
+            <div class="box-g">
+              <strong>Lớp Bảo Vệ</strong>
+              <div class="leaf-list">
+                <span class="leaf-g">Rate-Limit</span>
+                <span class="leaf-g">CSRF Header</span>
+                <span class="leaf-g">Security Headers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="down-arrow">▼ Internal Proxy :3001 ▼</div>
+
+        <!-- TIER 3 -->
+        <div class="tier t-w3">
+          <div class="tier-title">
+            TẦNG 3 · MÁY CHỦ NGHIỆP VỤ TRUNG TÂM
+            <span>Node.js / Express :3001</span>
+          </div>
+          <div class="sub-grid-2">
+            <div class="box-g">
+              <strong>Khối OTA &amp; Quản Lý Thiết Bị</strong>
+              <div class="leaf-list">
+                <span class="leaf-g">Cấp mã 6 số</span>
+                <span class="leaf-g">Gắn owner_user_id</span>
+                <span class="leaf-g">Token SHA-256</span>
+                <span class="leaf-g">Check version .bin</span>
+                <span class="leaf-g">Fleet SSE</span>
+              </div>
+            </div>
+            <div class="box-g">
+              <strong>Khối Gateway Hội Thoại</strong>
+              <div class="leaf-list">
+                <span class="leaf-g">WS /xiaozhi/v1/</span>
+                <span class="leaf-g">Opus ⇄ PCM</span>
+                <span class="leaf-g">VAD ngắt câu</span>
+                <span class="leaf-g">Nhịp phát 60 ms</span>
+                <span class="leaf-g">Ngắt lời abort</span>
+              </div>
+            </div>
+            <div class="box-g">
+              <strong>Khối Điều Phối AI &amp; MCP</strong>
+              <div class="leaf-list">
+                <span class="leaf-g">LLM Router</span>
+                <span class="leaf-g">Stream từng câu</span>
+                <span class="leaf-g">Fallback chuỗi</span>
+                <span class="leaf-g">MCP 3 nguồn</span>
+                <span class="leaf-g">Chặn SSRF</span>
+              </div>
+            </div>
+            <div class="box-g">
+              <strong>Khối Tài Khoản &amp; Thương Mại</strong>
+              <div class="leaf-list">
+                <span class="leaf-g">Cookie HttpOnly</span>
+                <span class="leaf-g">Mã hóa AES-256-GCM</span>
+                <span class="leaf-g">Quota Free/VIP</span>
+                <span class="leaf-g">Đổi mật khẩu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="down-arrow">▼ Lưu trữ bền vững &amp; Dự phòng ▼</div>
+
+        <!-- TIER 4 (BASE) -->
+        <div class="tier t-w4">
+          <div class="tier-title">
+            TẦNG 4 · NỀN TẢNG DỮ LIỆU, TỆP TIN &amp; DỰ PHÒNG LOCAL
+            <span>Base Infrastructure</span>
+          </div>
+          <div class="sub-grid-4">
+            <div class="box-g">
+              <strong>Cơ Sở Dữ Liệu</strong>
+              <div class="leaf-list">
+                <span class="leaf-g">SQLite WAL (18 bảng)</span>
+                <span class="leaf-g">PostgreSQL (Scale)</span>
+              </div>
+            </div>
+            <div class="box-g">
+              <strong>Kho Tệp Nhị Phân</strong>
+              <div class="leaf-list">
+                <span class="leaf-g">firmwares/*.bin</span>
+                <span class="leaf-g">themes/*.bin</span>
+                <span class="leaf-g">SHA-256</span>
+              </div>
+            </div>
+            <div class="box-g">
+              <strong>Giọng Nói Local</strong>
+              <div class="leaf-list">
+                <span class="leaf-g">ASR Whisper :8001</span>
+                <span class="leaf-g">TTS Piper :8002</span>
+              </div>
+            </div>
+            <div class="box-g">
+              <strong>Sao Lưu &amp; Giám Sát</strong>
+              <div class="leaf-list">
+                <span class="leaf-g">backup.sh (14 bản)</span>
+                <span class="leaf-g">error_logs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONNECTOR COLUMN -->
+      <div class="mid-links">
+        <div class="link-tag">Base URL<br>+ API Key<br>──▶</div>
+        <div class="link-tag">Audio / Text<br>Cloud API<br>──▶</div>
+        <div class="link-tag">WSS<br>JSON-RPC<br>◀──▶</div>
+        <div class="link-tag">Webhook<br>Xác nhận<br>◀──</div>
+        <div class="link-tag">OAuth 2.0<br>/ SMTP<br>◀──▶</div>
+      </div>
+
+      <!-- RED EXTERNAL ZONE -->
+      <div class="ext-wrap">
+        <div class="zone-head-r">TÍCH HỢP BÊN NGOÀI (EXTERNAL)</div>
+
+        <div class="ext-group">
+          <div class="ext-group-title">
+            1. Khối LLM Cloud
+            <span>Base URL + Key</span>
+          </div>
+          <div class="box-r">
+            <strong>Nhà cung cấp mô hình ngôn ngữ</strong>
+            <div class="leaf-list">
+              <span class="leaf-r">Groq</span>
+              <span class="leaf-r">Gemini</span>
+              <span class="leaf-r">Claude</span>
+              <span class="leaf-r">OpenRouter</span>
+              <span class="leaf-r">Key riêng của User</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ext-group">
+          <div class="ext-group-title">
+            2. Khối Giọng Nói Cloud
+            <span>Giảm tải Server</span>
+          </div>
+          <div class="box-r">
+            <strong>Xử lý âm thanh không tốn CPU VPS</strong>
+            <div class="leaf-list">
+              <span class="leaf-r">ASR: Groq Whisper</span>
+              <span class="leaf-r">TTS: Edge-TTS</span>
+              <span class="leaf-r">TTS Cloud (ElevenLabs/FPT)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ext-group">
+          <div class="ext-group-title">
+            3. MCP Endpoint Ngoài (User tự gắn)
+            <span>WSS</span>
+          </div>
+          <div class="box-r">
+            <strong>Công cụ mở rộng do khách tự kết nối</strong>
+            <div class="leaf-list">
+              <span class="leaf-r">Home Assistant</span>
+              <span class="leaf-r">Lịch / Nhắc việc</span>
+              <span class="leaf-r">CRM / Bán hàng</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ext-group">
+          <div class="ext-group-title">
+            4. Cổng Thanh Toán Tự Động
+            <span>Webhook</span>
+          </div>
+          <div class="box-r">
+            <strong>Tự động mở khóa gói VIP</strong>
+            <div class="leaf-list">
+              <span class="leaf-r">VietQR</span>
+              <span class="leaf-r">PayOS</span>
+              <span class="leaf-r">Xác thực chữ ký</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ext-group">
+          <div class="ext-group-title">
+            5. Xác Thực &amp; Gửi Mail
+            <span>OAuth / SMTP</span>
+          </div>
+          <div class="box-r">
+            <strong>Dịch vụ định danh &amp; thông báo</strong>
+            <div class="leaf-list">
+              <span class="leaf-r">Google OAuth 2.0</span>
+              <span class="leaf-r">SMTP Quên mật khẩu</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
