@@ -255,192 +255,192 @@
   <!-- TẦNG 1 -->
   <div class="tier tier-g">
     <div class="tier-head">
-      <span class="tier-title">Tầng 1 · Thiết Bị &amp; Kênh Tương Tác Người Dùng</span>
-      <span class="tier-tag">Điểm khởi phát yêu cầu</span>
+      <span class="tier-title">Tầng 1 · Thiết Bị &amp; Giao Diện Người Dùng</span>
+      <span class="tier-tag">Nơi người dùng &amp; robot gửi yêu cầu</span>
     </div>
     <div class="grid-2">
       <div class="box g">
         <strong>1A. Thiết bị Robot (ESP32-S3)</strong>
-        <span>Wi-Fi AP cấu hình · OTA Client · Audio Opus 16/24 kHz · Wake-word · Màn hình OLED/Theme · Thực thi lệnh phần cứng.</span>
-        <span class="call-hint">Gọi xuống Tầng 2 qua HTTPS (OTA) &amp; WSS (Hội thoại)</span>
+        <span>Cài đặt Wi-Fi qua điện thoại · Thu âm &amp; phát loa · Gọi bằng từ khóa · Hiển thị màn hình &amp; thực hiện lệnh điều khiển.</span>
+        <span class="call-hint">Gửi yêu cầu kích hoạt &amp; âm thanh xuống Tầng 2</span>
       </div>
       <div class="box g">
-        <strong>1B. Cổng Web Portal (React + Vite)</strong>
-        <span>Web Flasher USB (<code>esptool-js</code>) · Nạp Theme <code>0x800000</code> · Serial &amp; HWTEST · Dashboard SSE · Console · Tài khoản &amp; Admin.</span>
-        <span class="call-hint">Gọi xuống Tầng 2 qua HTTPS REST &amp; SSE</span>
+        <strong>1B. Cổng Web (Trình duyệt)</strong>
+        <span>Nạp phần mềm cho mạch qua USB · Xem nhật ký &amp; kiểm tra linh kiện · Quản lý robot trực tuyến · Nhắn tin thử nghiệm · Trang quản trị.</span>
+        <span class="call-hint">Gửi thao tác quản lý xuống Tầng 2</span>
       </div>
     </div>
   </div>
 
   <div class="flow-arrow">
-    <span class="arrow-pill">▼ ① HTTPS POST /xiaozhi/ota/</span>
-    <span class="arrow-pill">⇅ ② WSS /xiaozhi/v1/ (Opus + MCP)</span>
-    <span class="arrow-pill">⇅ ③ HTTPS /api/* &amp; SSE /api/fleet/events</span>
+    <span class="arrow-pill">▼ ① Robot hỏi kích hoạt &amp; cập nhật phần mềm</span>
+    <span class="arrow-pill">⇅ ② Truyền giọng nói &amp; lệnh điều khiển hai chiều</span>
+    <span class="arrow-pill">⇅ ③ Thao tác trên Web &amp; cập nhật trạng thái tức thời</span>
   </div>
 
   <!-- TẦNG 2 -->
   <div class="tier tier-g">
     <div class="tier-head">
-      <span class="tier-title">Tầng 2 · Cổng Proxy &amp; Bảo Mật Biên (Caddy)</span>
-      <span class="tier-tag">:80 / :443 HTTPS &amp; WSS</span>
+      <span class="tier-title">Tầng 2 · Cổng Tiếp Nhận &amp; Bảo Vệ Truy Cập</span>
+      <span class="tier-tag">Cửa ngõ an toàn của toàn hệ thống</span>
     </div>
     <div class="grid-3">
       <div class="box g">
-        <strong>2A. Chứng chỉ SSL &amp; Web Tĩnh</strong>
-        <span>Tự cấp HTTPS/WSS (Let's Encrypt / nội bộ) và trả giao diện Web SPA cho trình duyệt.</span>
+        <strong>2A. Mã Hóa Đường Truyền &amp; Mở Web</strong>
+        <span>Tự động cấp chứng chỉ bảo mật (HTTPS) và gửi giao diện Web về trình duyệt người dùng.</span>
       </div>
       <div class="box g">
-        <strong>2B. Định tuyến Backend</strong>
-        <span>Chuyển tiếp <code>/api/*</code>, <code>/xiaozhi/*</code>, <code>/ws</code> vào máy chủ nghiệp vụ ở Tầng 3.</span>
+        <strong>2B. Điều Hướng Yêu Cầu</strong>
+        <span>Phân loại và chuyển đúng từng loại yêu cầu (kích hoạt robot, hội thoại, quản lý web) vào bộ xử lý bên trong.</span>
       </div>
       <div class="box g">
-        <strong>2C. Lớp Bảo vệ Biên</strong>
-        <span>Rate-Limit (Auth / Flash / OTA), kiểm tra CSRF <code>x-requested-with</code>, ẩn thông tin Server.</span>
+        <strong>2C. Chặn Tấn Công &amp; Spam</strong>
+        <span>Giới hạn số lần gửi yêu cầu liên tục, ngăn giả mạo thao tác và kiểm tra tính hợp lệ trước khi cho vào hệ thống.</span>
       </div>
     </div>
   </div>
 
   <div class="flow-arrow">
-    <span class="arrow-pill">⇅ ④ Internal Proxy → Node.js :3001</span>
+    <span class="arrow-pill">⇅ ④ Chuyển yêu cầu hợp lệ vào Bộ xử lý trung tâm</span>
   </div>
 
   <!-- TẦNG 3 -->
   <div class="tier tier-g">
     <div class="tier-head">
-      <span class="tier-title">Tầng 3 · Máy Chủ Điều Phối Nghiệp Vụ (Node.js / TS :3001)</span>
-      <span class="tier-tag">Trung tâm xử lý &amp; điều hướng</span>
+      <span class="tier-title">Tầng 3 · Bộ Xử Lý Nghiệp Vụ Trung Tâm</span>
+      <span class="tier-tag">Điều phối toàn bộ hoạt động</span>
     </div>
     <div class="grid-4">
       <div class="box g">
-        <strong>3A. OTA &amp; Kích hoạt</strong>
-        <span>Cấp mã 6 số, gắn thiết bị vào user, cấp token SHA-256, kiểm tra bản cập nhật <code>.bin</code>.</span>
-        <span class="call-hint">Đọc/Ghi DB + Redis + MinIO</span>
+        <strong>3A. Kích Hoạt &amp; Cập Nhật Từ Xa</strong>
+        <span>Cấp mã 6 số để gắn robot vào tài khoản, cấp khóa kết nối riêng và kiểm tra bản phần mềm mới.</span>
+        <span class="call-hint">Lưu thông tin vào Tầng 4</span>
       </div>
       <div class="box g">
-        <strong>3B. WS Gateway &amp; Audio</strong>
-        <span>Giữ kết nối <code>/xiaozhi/v1/</code>, giải mã Opus ⇄ PCM, VAD ngắt câu, phát TTS nhịp 60 ms.</span>
-        <span class="call-hint">Gọi ASR/TTS Cloud hoặc Local</span>
+        <strong>3B. Xử Lý Âm Thanh &amp; Hội Thoại</strong>
+        <span>Giữ kết nối nói chuyện hai chiều với robot, nhận biết khi người nói dứt câu và phát giọng trả lời mượt mà.</span>
+        <span class="call-hint">Gọi dịch vụ Giọng nói (Tầng 4 / Tầng 5)</span>
       </div>
       <div class="box g">
-        <strong>3C. AI &amp; MCP Router</strong>
-        <span>Chuỗi fallback LLM, stream từng câu, gộp MCP (Robot + Server + Ngoài), chặn SSRF.</span>
-        <span class="call-hint">Gọi LLM Cloud &amp; MCP Ngoài</span>
+        <strong>3C. Điều Phối AI &amp; Công Cụ</strong>
+        <span>Gửi câu hỏi tới mô hình AI, tự chuyển phương án dự phòng khi lỗi và gọi công cụ trên robot hoặc dịch vụ ngoài.</span>
+        <span class="call-hint">Gọi AI &amp; Công cụ ngoài (Tầng 5)</span>
       </div>
       <div class="box g">
-        <strong>3D. Tài khoản &amp; Gói VIP</strong>
-        <span>Cookie <code>HttpOnly</code>, mã hóa Key <code>AES-256-GCM</code>, kiểm soát quota Free/VIP, nhận Webhook.</span>
-        <span class="call-hint">Nhận VietQR/PayOS · Gọi OAuth/SMTP</span>
+        <strong>3D. Tài Khoản &amp; Gói Dịch Vụ</strong>
+        <span>Quản lý đăng nhập, mã hóa an toàn khóa API của khách, kiểm soát hạn mức Free/VIP và nhận báo cáo thanh toán.</span>
+        <span class="call-hint">Nhận VietQR/PayOS · Gọi OAuth/Email</span>
       </div>
     </div>
   </div>
 
   <div class="flow-arrow">
-    <span class="arrow-pill">⇅ ⑤ Lưu trữ bền vững, Cache &amp; Dự phòng nội bộ (Tầng 4)</span>
-    <span class="arrow-pill ext">⇄ ⑥ Gọi API / Webhook / WSS ra dịch vụ bên ngoài (Tầng 5)</span>
+    <span class="arrow-pill">⇅ ⑤ Lưu trữ dữ liệu, tệp tin &amp; chạy dự phòng nội bộ (Tầng 4)</span>
+    <span class="arrow-pill ext">⇄ ⑥ Kết nối tới các dịch vụ bên ngoài (Tầng 5)</span>
   </div>
 
   <!-- TẦNG 4 -->
   <div class="tier tier-g">
     <div class="tier-head">
-      <span class="tier-title">Tầng 4 · Lưu Trữ Dữ Liệu, Kho Tệp MinIO, Cache &amp; Dự Phòng Nội Bộ</span>
-      <span class="tier-tag">PostgreSQL · MinIO · Redis · Local Fallback</span>
+      <span class="tier-title">Tầng 4 · Lưu Trữ Dữ Liệu, Kho Tệp &amp; Dự Phòng Nội Bộ</span>
+      <span class="tier-tag">PostgreSQL · MinIO · Redis · Giọng nói dự phòng</span>
     </div>
     <div class="grid-4">
       <div class="box g">
-        <strong>4A. Database (PostgreSQL / SQLite)</strong>
-        <span>Lưu tài khoản, thiết bị, hội thoại, metadata firmware, bảng giá &amp; giao dịch VIP.</span>
+        <strong>4A. Cơ Sở Dữ Liệu (PostgreSQL)</strong>
+        <span>Lưu trữ bền vững thông tin tài khoản, danh sách robot, lịch sử trò chuyện, thông số firmware và giao dịch VIP.</span>
       </div>
       <div class="box g">
-        <strong>4B. MinIO (S3 Object Storage)</strong>
-        <span>Lưu file <code>firmwares/*.bin</code>, <code>themes/*.bin</code>, bản sao lưu DB; cấp Presigned URL cho tải thẳng.</span>
+        <strong>4B. Kho Lưu Trữ Tệp (MinIO)</strong>
+        <span>Chứa toàn bộ file cài đặt robot (<code>.bin</code>), giao diện màn hình và bản sao lưu; cho phép tải thẳng không làm nặng máy chủ chính.</span>
       </div>
       <div class="box g">
-        <strong>4C. Redis (Cache &amp; Pub/Sub)</strong>
-        <span>TTL mã 6 số (10p), Rate-Limit phân tán, Session, Pub/Sub SSE &amp; hàng đợi gửi mail SMTP.</span>
+        <strong>4C. Bộ Nhớ Đệm Nhanh (Redis)</strong>
+        <span>Giữ mã kích hoạt 6 số (tự hủy sau 10 phút), đồng bộ trạng thái online tức thời và xếp hàng gửi email.</span>
       </div>
       <div class="box g">
-        <strong>4D. ASR/TTS Local &amp; Giám sát</strong>
-        <span><code>Whisper :8001</code> &amp; <code>Piper :8002</code> (dự phòng offline), sao lưu định kỳ lên MinIO, healthcheck.</span>
+        <strong>4D. Giọng Nói Dự Phòng &amp; Sao Lưu</strong>
+        <span>Bộ nghe/đọc tiếng Việt chạy sẵn trên máy chủ (dùng khi mất mạng hoặc dịch vụ ngoài lỗi), kèm sao lưu tự động lên MinIO.</span>
       </div>
     </div>
   </div>
 
   <div class="flow-arrow">
-    <span class="arrow-pill ext">▼ 3C ──▶ LLM Cloud (Base URL + Key)</span>
-    <span class="arrow-pill ext">▼ 3B ──▶ ASR / TTS Cloud</span>
-    <span class="arrow-pill ext">⇅ 3C ◀──▶ MCP Ngoài (WSS)</span>
-    <span class="arrow-pill ext">▲ 3D ◀── VietQR / PayOS Webhook</span>
-    <span class="arrow-pill ext">⇅ 3D/4B ◀──▶ OAuth · SMTP · CDN</span>
+    <span class="arrow-pill ext">▼ 3C ──▶ Gọi AI thông minh (qua link &amp; khóa API)</span>
+    <span class="arrow-pill ext">▼ 3B ──▶ Gọi dịch vụ Nghe / Đọc trên Cloud</span>
+    <span class="arrow-pill ext">⇅ 3C ◀──▶ Kết nối thiết bị / phần mềm riêng của khách</span>
+    <span class="arrow-pill ext">▲ 3D ◀── Cổng thanh toán báo đã nhận tiền</span>
+    <span class="arrow-pill ext">⇅ 3D/4B ◀──▶ Google · Email · Mạng phân phối tệp</span>
   </div>
 
   <!-- TẦNG 5 -->
   <div class="tier tier-r">
     <div class="tier-head">
-      <span class="tier-title">Tầng 5 · Các Dịch Vụ Tích Hợp Bên Ngoài (External / 3rd-Party)</span>
-      <span class="tier-tag">Gọi ra ngoài qua Internet</span>
+      <span class="tier-title">Tầng 5 · Các Dịch Vụ Tích Hợp Bên Ngoài</span>
+      <span class="tier-tag">Kết nối qua Internet</span>
     </div>
     <div class="grid-5">
       <div class="box r">
-        <strong>5A. LLM Cloud</strong>
-        <span>Groq, Gemini, Claude, OpenRouter gọi qua <code>Base URL</code> + <code>API Key</code> (key hệ thống hoặc key riêng).</span>
-        <span class="call-hint">3C gọi → trả stream text</span>
+        <strong>5A. Trí Tuệ Nhân Tạo (LLM Cloud)</strong>
+        <span>Groq, Gemini, Claude, OpenRouter gọi qua đường dẫn (Base URL) và khóa API của hệ thống hoặc của riêng khách hàng.</span>
+        <span class="call-hint">3C gửi câu hỏi → nhận câu trả lời</span>
       </div>
       <div class="box r">
-        <strong>5B. Giọng Nói Cloud</strong>
-        <span>Groq Whisper (ASR) &amp; Edge-TTS / ElevenLabs (TTS) giúp giảm tải CPU/RAM máy chủ.</span>
-        <span class="call-hint">3B gọi → nhận text / audio</span>
+        <strong>5B. Giọng Nói Trên Cloud</strong>
+        <span>Dịch vụ chuyển giọng nói thành chữ và đọc văn bản trên Cloud để giảm tải tối đa cho máy chủ của mình.</span>
+        <span class="call-hint">3B gửi âm thanh / chữ → nhận kết quả</span>
       </div>
       <div class="box r">
-        <strong>5C. MCP Endpoint Ngoài</strong>
-        <span>User tự gắn URL WebSocket (Home Assistant, CRM, Lịch...) để LLM tự gọi công cụ.</span>
-        <span class="call-hint">3C gọi WSS JSON-RPC</span>
+        <strong>5C. Công Cụ Riêng Của Khách (MCP)</strong>
+        <span>Khách tự gắn hệ thống bên ngoài của họ (Nhà thông minh, phần mềm bán hàng, lịch...) để robot tự động điều khiển.</span>
+        <span class="call-hint">3C gửi lệnh thực thi theo yêu cầu AI</span>
       </div>
       <div class="box r">
         <strong>5D. Thanh Toán Tự Động</strong>
-        <span>VietQR / PayOS xử lý giao dịch và bắn Webhook có chữ ký xác thực về server.</span>
-        <span class="call-hint">Gọi vào 3D mở gói VIP</span>
+        <span>VietQR / PayOS tiếp nhận chuyển khoản và tự động gửi thông báo về máy chủ để mở khóa gói VIP ngay lập tức.</span>
+        <span class="call-hint">Báo về 3D khi khách chuyển khoản xong</span>
       </div>
       <div class="box r">
-        <strong>5E. OAuth · SMTP · CDN</strong>
-        <span>Google OAuth 2.0 (đăng nhập), SMTP (quên mật khẩu), Cloudflare CDN (cache <code>.bin</code> từ MinIO).</span>
-        <span class="call-hint">Kết nối với 3D &amp; 4B</span>
+        <strong>5E. Đăng Nhập · Email · Tải Nhanh</strong>
+        <span>Đăng nhập nhanh bằng Google, gửi email khôi phục mật khẩu, và mạng phân phối (CDN) giúp tải file cập nhật từ MinIO nhanh hơn.</span>
+        <span class="call-hint">Hỗ trợ 3D và 4B</span>
       </div>
     </div>
   </div>
 
   <!-- FLOW STRIPS -->
-  <div class="sec-h">Tóm Tắt Hướng Gọi Theo 3 Luồng Chính</div>
+  <div class="sec-h">Tóm Tắt Hướng Đi Của 3 Luồng Chính</div>
 
   <div class="pipe-card">
-    <div class="pipe-title">Luồng 1 · Hội thoại Giọng nói &amp; Điều khiển (Tầng 1 → 2 → 3 → Tầng 5 → Ngược lên Tầng 1)</div>
+    <div class="pipe-title">Luồng 1 · Nói chuyện &amp; Điều khiển (Tầng 1 → 2 → 3 → Tầng 5 → Quay lại Tầng 1)</div>
     <div class="pipe-row">
-      <div class="p-node g"><b>1. ROBOT (1A)</b>Gửi Opus 16kHz xuống Caddy (2B).</div>
-      <div class="p-node g"><b>2. GATEWAY (3B)</b>Giải mã PCM, VAD ngắt câu.</div>
-      <div class="p-node r"><b>3. ASR/LLM CLOUD (5A,5B)</b>Nhận dạng chữ &amp; suy luận AI.</div>
-      <div class="p-node r"><b>4. MCP NGOÀI (5C)</b>Nếu cần, gọi Home Assistant/CRM.</div>
-      <div class="p-node g"><b>5. PHÁT LOA (3B → 1A)</b>TTS → Opus 60ms lên Robot &amp; SSE Web.</div>
+      <div class="p-node g"><b>1. ROBOT (1A)</b>Thu giọng nói gửi qua Cổng tiếp nhận (2B).</div>
+      <div class="p-node g"><b>2. XỬ LÝ ÂM (3B)</b>Nhận biết dứt câu, gửi đi đổi thành chữ.</div>
+      <div class="p-node r"><b>3. AI CLOUD (5A,5B)</b>Hiểu ý người nói và tạo câu trả lời.</div>
+      <div class="p-node r"><b>4. CÔNG CỤ NGOÀI (5C)</b>Nếu là lệnh, gọi sang Nhà thông minh/CRM.</div>
+      <div class="p-node g"><b>5. PHÁT LOA (3B → 1A)</b>Đọc thành tiếng phát ra robot &amp; hiện lên Web.</div>
     </div>
   </div>
 
   <div class="pipe-card">
-    <div class="pipe-title">Luồng 2 · Lưu trữ MinIO, Nạp Firmware &amp; OTA (Không đi qua Node.js khi tải tệp)</div>
+    <div class="pipe-title">Luồng 2 · Lưu trữ trên MinIO, Nạp phần mềm &amp; Cập nhật từ xa</div>
     <div class="pipe-row">
-      <div class="p-node g"><b>1. ADMIN (1B)</b>Tải file .bin qua Caddy (2B) vào 3A.</div>
-      <div class="p-node g"><b>2. MINIO + DB (4A,4B)</b>Lưu .bin vào MinIO, SHA-256 vào DB.</div>
-      <div class="p-node g"><b>3. PRESIGNED URL (3A)</b>Server trả link tải trực tiếp từ MinIO.</div>
-      <div class="p-node g"><b>4. ROBOT / WEB (1A,1B)</b>Tải thẳng .bin từ MinIO (hoặc CDN 5E).</div>
-      <div class="p-node g"><b>5. KÍCH HOẠT (3A,4C)</b>Cấp mã 6 số lưu Redis (TTL 10p).</div>
+      <div class="p-node g"><b>1. QUẢN TRỊ (1B)</b>Tải bản cập nhật lên qua Web.</div>
+      <div class="p-node g"><b>2. MINIO + DB (4A,4B)</b>Lưu file vào MinIO, lưu thông số vào DB.</div>
+      <div class="p-node g"><b>3. CẤP LINK TẢI (3A)</b>Máy chủ cấp đường dẫn tải trực tiếp từ MinIO.</div>
+      <div class="p-node g"><b>4. ROBOT / WEB (1A,1B)</b>Tải thẳng file từ MinIO (không qua 3A).</div>
+      <div class="p-node g"><b>5. KÍCH HOẠT (3A,4C)</b>Cấp mã 6 số lưu ở Redis (hết hạn sau 10 phút).</div>
     </div>
   </div>
 
   <div class="pipe-card">
-    <div class="pipe-title">Luồng 3 · Thanh toán VIP &amp; Quên mật khẩu SMTP</div>
+    <div class="pipe-title">Luồng 3 · Thanh toán gói VIP &amp; Quên mật khẩu</div>
     <div class="pipe-row">
-      <div class="p-node g"><b>1. KHÁCH HÀNG (1B)</b>Bấm nâng VIP hoặc Quên mật khẩu.</div>
-      <div class="p-node g"><b>2. SERVER (3D,4C)</b>Tạo mã đơn VietQR hoặc token vào Redis.</div>
-      <div class="p-node r"><b>3. BÊN NGOÀI (5D,5E)</b>VietQR thu tiền hoặc SMTP gửi mail.</div>
-      <div class="p-node g"><b>4. XÁC THỰC (3D)</b>Server kiểm tra Webhook / token email.</div>
-      <div class="p-node g"><b>5. CẬP NHẬT (4A,1B)</b>Ghi DB &amp; đẩy thông báo SSE lên Web.</div>
+      <div class="p-node g"><b>1. KHÁCH HÀNG (1B)</b>Bấm nâng cấp VIP hoặc Quên mật khẩu.</div>
+      <div class="p-node g"><b>2. MÁY CHỦ (3D,4C)</b>Tạo mã QR thanh toán hoặc mã đặt lại mật khẩu.</div>
+      <div class="p-node r"><b>3. BÊN NGOÀI (5D,5E)</b>VietQR thu tiền hoặc hệ thống Email gửi thư.</div>
+      <div class="p-node g"><b>4. XÁC NHẬN (3D)</b>Máy chủ kiểm tra tính hợp lệ của thông báo.</div>
+      <div class="p-node g"><b>5. HOÀN TẤT (4A,1B)</b>Mở khóa quyền lợi VIP &amp; cập nhật lên Web.</div>
     </div>
   </div>
 
