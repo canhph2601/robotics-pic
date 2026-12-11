@@ -221,10 +221,11 @@ flowchart LR
       CORE["LLM Router · MCP Client\nAuth · Quota Free/VIP"]
     end
 
-    subgraph T4["4. Lưu trữ &amp; Dự phòng"]
-      DB[("Database\nSQLite / PostgreSQL")]
-      FS[("Kho Tệp\nFirmware &amp; Theme")]
-      LOCAL_V["ASR/TTS Local (tùy chọn)\nWhisper / Piper"]
+    subgraph T4["4. Lưu trữ, Cache &amp; Dự phòng"]
+      DB[("Database\nPostgreSQL / SQLite")]
+      FS[("MinIO S3 Storage\nFirmware .bin · Theme · Backup")]
+      REDIS[("Redis\nCache · TTL 6 số · Pub/Sub SSE")]
+      LOCAL_V["ASR/TTS Local (dự phòng)\nWhisper / Piper"]
     end
 
     ESP -->|OTA + WSS| CADDY
@@ -234,9 +235,11 @@ flowchart LR
     CADDY --> CORE
     OTA --> DB
     OTA --> FS
+    OTA --> REDIS
     WS --> CORE
     WS -.->|Dự phòng offline| LOCAL_V
     CORE --> DB
+    CORE --> REDIS
   end
 
   subgraph EXT["TÍCH HỢP TỪ BÊN NGOÀI (EXTERNAL / 3RD-PARTY)"]

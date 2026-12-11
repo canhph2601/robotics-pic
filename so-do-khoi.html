@@ -359,28 +359,28 @@
         </div>
       </div>
 
-      <!-- BLOCK 4: STORAGE & LOCAL FALLBACK -->
+      <!-- BLOCK 4: STORAGE, CACHE & LOCAL FALLBACK -->
       <div class="group-g">
         <div class="group-head">
-          <strong>4. Lưu Trữ Dữ Liệu, Kho Tệp &amp; Dự Phòng Cục Bộ</strong>
-          <span class="badge-g">Storage &amp; Backup</span>
+          <strong>4. Tầng Dữ Liệu, Kho Tệp MinIO, Cache &amp; Dự Phòng</strong>
+          <span class="badge-g">PostgreSQL · MinIO · Redis</span>
         </div>
         <div class="sub-4">
           <div class="item-g">
-            <b>Cơ sở dữ liệu</b>
-            <span><code>SQLite WAL</code> (<code>robot.db</code>) lưu thiết bị, user, chat; nâng lên <code>PostgreSQL</code> khi scale.</span>
+            <b>Database (PostgreSQL / SQLite)</b>
+            <span>Lưu tài khoản, thiết bị, hội thoại, metadata firmware, giao dịch VIP.</span>
           </div>
           <div class="item-g">
-            <b>Kho Firmware &amp; Theme</b>
-            <span>Lưu file <code>.bin</code> trên ổ đĩa tại <code>FIRMWARE_DIR</code> (<code>data/firmwares/</code>) &amp; <code>THEME_DIR</code> kèm <code>SHA-256</code>.</span>
+            <b>MinIO (S3 Object Storage)</b>
+            <span>Lưu <code>firmwares/*.bin</code>, <code>themes/*.bin</code>, bản sao lưu DB; cấp Presigned URL tải thẳng không qua Node.js.</span>
           </div>
           <div class="item-g">
-            <b>ASR / TTS Dự phòng</b>
-            <span><code>Whisper :8001</code> &amp; <code>Piper :8002</code> chạy cục bộ khi cloud lỗi hoặc mất mạng.</span>
+            <b>Redis (Cache &amp; Pub/Sub)</b>
+            <span>TTL mã 6 số (10p), Rate-Limit phân tán, Session, Pub/Sub SSE &amp; hàng đợi gửi mail SMTP.</span>
           </div>
           <div class="item-g">
-            <b>Sao lưu &amp; Giám sát</b>
-            <span><code>backup.sh</code> giữ 14 bản DB, <code>error_logs</code>, healthcheck container.</span>
+            <b>Dự phòng &amp; Giám sát</b>
+            <span><code>Whisper :8001</code> &amp; <code>Piper :8002</code> (offline fallback), sao lưu lên MinIO, healthcheck &amp; alert.</span>
           </div>
         </div>
       </div>
@@ -460,13 +460,13 @@
   </div>
 
   <div class="pipe-card">
-    <div class="pipe-title">Luồng B · Lưu trữ, Nạp Firmware &amp; Cập nhật OTA</div>
+    <div class="pipe-title">Luồng B · Lưu trữ MinIO, Nạp Firmware &amp; Cập nhật OTA (Không qua Node.js)</div>
     <div class="pipe-row">
       <div class="p-node g"><b>1. TẢI LÊN (XANH)</b>Admin tải file .bin qua Web Portal.</div>
-      <div class="p-node g"><b>2. LƯU TRỮ (XANH)</b>Lưu tệp tại <code>FIRMWARE_DIR</code> + SHA-256 vào DB.</div>
-      <div class="p-node g"><b>3. NẠP USB (XANH)</b>Khách nạp trực tiếp qua Web Flasher.</div>
-      <div class="p-node g"><b>4. OTA CHECK (XANH)</b>Robot hỏi OTA khi bật máy để nhận bản mới.</div>
-      <div class="p-node r"><b>5. MỞ RỘNG (ĐỎ)</b>Phân phối tệp <code>.bin</code> qua S3/R2 + CDN khi tải lớn.</div>
+      <div class="p-node g"><b>2. MINIO S3 (XANH)</b>Lưu tệp vào bucket MinIO + SHA-256 vào DB.</div>
+      <div class="p-node g"><b>3. PRESIGNED URL (XANH)</b>Server cấp link tải trực tiếp từ MinIO.</div>
+      <div class="p-node g"><b>4. NẠP / OTA (XANH)</b>Web Flasher hoặc Robot tải thẳng .bin từ MinIO.</div>
+      <div class="p-node r"><b>5. CDN ĐỆM (ĐỎ)</b>Cloudflare CDN cache file .bin khi lưu lượng lớn.</div>
     </div>
   </div>
 
