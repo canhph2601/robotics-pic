@@ -242,7 +242,8 @@ flowchart LR
     CORE --> REDIS
   end
 
-  subgraph EXT["TÍCH HỢP TỪ BÊN NGOÀI (EXTERNAL / 3RD-PARTY)"]
+  subgraph EXT["TÍCH HỢP &amp; TÁCH NGOÀI (EXTERNAL / SEPARATED)"]
+    FW_EXT["Firmware Xiaozhi (MIT)\n(78/xiaozhi-esp32 · Repo riêng)"]
     LLM_EXT["LLM Cloud\n(Gọi qua Base URL + API Key:\nGroq / Gemini / Claude / Router)"]
     VOICE_EXT["Giọng nói Cloud (giảm tải server)\nASR Cloud + TTS Cloud"]
     MCP_EXT["MCP Endpoint Ngoài của User\n(Home Assistant · CRM · Lịch...)"]
@@ -250,11 +251,16 @@ flowchart LR
     AUTH_EXT["Google OAuth 2.0 &amp;\nSMTP Mail Server"]
   end
 
+  FW_EXT -.->|Build ra .bin| FS
+  FW_EXT -->|Nạp lên mạch| ESP
   CORE -->|HTTPS Base URL + Key| LLM_EXT
   WS -->|API Cloud ASR/TTS| VOICE_EXT
   CORE -->|WSS JSON-RPC + Token| MCP_EXT
   PAY_EXT -->|Webhook xác nhận VIP| CORE
   CORE -->|OAuth PKCE / Quên MK| AUTH_EXT
+
+  style IN fill:#f0fdf4,stroke:#16a34a,stroke-width:2px
+  style EXT fill:#fef2f2,stroke:#dc2626,stroke-width:2px
         </div>
       </div>
 
