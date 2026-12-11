@@ -331,12 +331,98 @@
       margin: 12px 0;
     }
 
+    /* Block Diagram Tab */
+    .block-legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .swatch-green { width: 14px; height: 14px; border-radius: 4px; background: #16a34a; display: inline-block; }
+    .swatch-red { width: 14px; height: 14px; border-radius: 4px; background: #dc2626; display: inline-block; }
+
+    .block-board {
+      display: grid;
+      grid-template-columns: 1.5fr auto 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .zone-green {
+      background: #f0fdf4;
+      border: 2px solid #16a34a;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .zone-red {
+      background: #fef2f2;
+      border: 2px solid #dc2626;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .zone-title-green {
+      font-size: 13px;
+      font-weight: 800;
+      color: #15803d;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+    .zone-title-red {
+      font-size: 13px;
+      font-weight: 800;
+      color: #b91c1c;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+    .blk-stack { display: grid; gap: 10px; }
+    .blk-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .blk-green {
+      background: #dcfce7;
+      border: 1.5px solid #16a34a;
+      border-radius: 9px;
+      padding: 11px 13px;
+    }
+    .blk-green strong { display: block; color: #14532d; font-size: 13.5px; margin-bottom: 2px; }
+    .blk-green span { font-size: 12px; color: #166534; }
+    .blk-red {
+      background: #fee2e2;
+      border: 1.5px solid #dc2626;
+      border-radius: 9px;
+      padding: 11px 13px;
+    }
+    .blk-red strong { display: block; color: #7f1d1d; font-size: 13.5px; margin-bottom: 2px; }
+    .blk-red span { font-size: 12px; color: #991b1b; }
+    .blk-connector {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
     .hidden { display: none !important; }
 
     @media (max-width: 960px) {
       body { flex-direction: column; height: auto; }
       .sidebar { width: 100%; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .block-board, .blk-row-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -350,6 +436,7 @@
     <button class="nav-btn" onclick="openTab('mcp', 'MCP Endpoint &amp; API Key', this)">3. MCP &amp; API Key Riêng</button>
     <button class="nav-btn" onclick="openTab('flash', 'Web Flasher &amp; Serial', this)">4. Nạp Mạch &amp; Serial</button>
     <button class="nav-btn" onclick="openTab('account', 'Tài Khoản &amp; Gói VIP', this)">5. Tài Khoản &amp; Gói VIP</button>
+    <button class="nav-btn" onclick="openTab('blocks', 'Sơ Đồ Khối Hệ Thống', this)">6. Sơ Đồ Khối Hệ Thống</button>
 
     <div class="sidebar-foot">
       <button class="foot-link" onclick="openAuthModal('login')">Đăng xuất / Test Auth (SMTP)</button>
@@ -576,6 +663,91 @@
             </label>
             <button class="btn btn-blue" onclick="changePass()">Cập nhật mật khẩu</button>
             <div id="pw-msg" style="margin-top:8px; font-size:12px; color:var(--teal); font-weight:600;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: BLOCK DIAGRAM -->
+      <section id="tab-blocks" class="hidden">
+        <div class="card">
+          <h3>Sơ Đồ Khối Phân Tách Ranh Giới Hệ Thống</h3>
+          <div class="block-legend">
+            <div class="legend-item"><span class="swatch-green"></span> Khối mình làm &amp; quản lý (In-house)</div>
+            <div class="legend-item"><span class="swatch-red"></span> Khối gọi / tích hợp ra bên ngoài (External)</div>
+          </div>
+
+          <div class="block-board">
+            <!-- GREEN ZONE -->
+            <div class="zone-green">
+              <div class="zone-title-green">Phần Mình Quản Lý &amp; Vận Hành</div>
+              <div class="blk-stack">
+                <div class="blk-row-2">
+                  <div class="blk-green">
+                    <strong>1. Robot ESP32-S3</strong>
+                    <span>Firmware Xiaozhi · Mic/Loa · OLED · Motor</span>
+                  </div>
+                  <div class="blk-green">
+                    <strong>2. Web Portal</strong>
+                    <span>Web Flasher USB · Dashboard · Console · Admin</span>
+                  </div>
+                </div>
+
+                <div class="blk-green" style="text-align:center;">
+                  <strong>3. Cổng Proxy &amp; Bảo Mật (Caddy :80 / :443)</strong>
+                  <span>HTTPS / WSS · Chống CSRF/SSRF · Giới hạn tốc độ (Rate-Limit)</span>
+                </div>
+
+                <div class="blk-green">
+                  <strong>4. Máy Chủ Nghiệp Vụ (Node.js :3001)</strong>
+                  <span>OTA 6 số · WebSocket Gateway (Opus/VAD) · LLM Router &amp; MCP Client · Gói Free/VIP</span>
+                </div>
+
+                <div class="blk-row-2">
+                  <div class="blk-green">
+                    <strong>5. Cơ Sở Dữ Liệu &amp; Kho Tệp</strong>
+                    <span>SQLite / PostgreSQL · Firmware .bin · Theme · Key AES-256</span>
+                  </div>
+                  <div class="blk-green">
+                    <strong>6. Giọng Nói Dự Phòng Local</strong>
+                    <span>Whisper Local (:8001) · Piper Offline (:8002)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONNECTOR -->
+            <div class="blk-connector">
+              <span>API / Base URL</span>
+              <span style="font-size:20px;">⇄</span>
+              <span>Webhook / WSS</span>
+            </div>
+
+            <!-- RED ZONE -->
+            <div class="zone-red">
+              <div class="zone-title-red">Phần Gọi / Tích Hợp Ra Ngoài</div>
+              <div class="blk-stack">
+                <div class="blk-red">
+                  <strong>LLM Cloud</strong>
+                  <span>Gọi qua Base URL + API Key (Groq, Gemini, Claude, Router...)</span>
+                </div>
+                <div class="blk-red">
+                  <strong>Giọng Nói Cloud (Giảm Tải Server)</strong>
+                  <span>ASR Cloud (Groq Whisper...) &amp; TTS Cloud (Edge-TTS, ElevenLabs...)</span>
+                </div>
+                <div class="blk-red">
+                  <strong>MCP Endpoint Ngoài Của User</strong>
+                  <span>User tự gắn URL WebSocket (Home Assistant, CRM, Lịch...)</span>
+                </div>
+                <div class="blk-red">
+                  <strong>Thanh Toán Tự Động</strong>
+                  <span>VietQR / PayOS gửi Webhook xác nhận nâng cấp gói VIP</span>
+                </div>
+                <div class="blk-red">
+                  <strong>Xác Thực &amp; Email</strong>
+                  <span>Google OAuth 2.0 (Đăng nhập) · SMTP Server (Quên mật khẩu)</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
