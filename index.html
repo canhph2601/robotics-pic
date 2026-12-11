@@ -267,44 +267,41 @@ flowchart LR
       <table>
         <thead>
           <tr>
-            <th>Phạm vi</th>
+            <th>Nhóm</th>
             <th>Thành phần</th>
-            <th>Cách thức vận hành / Tích hợp</th>
-            <th>Giá trị kiểm soát</th>
+            <th>Vai trò &amp; Cách kết nối</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Mình làm &amp;<br>Quản lý (In-house)</strong></td>
-            <td>
-              Web Portal (Flasher, Dashboard, Admin) · Caddy HTTPS · Server (:3001) · OTA 6 số · WS Gateway (Opus/VAD) · Database &amp; Kho <code>.bin</code>
-            </td>
-            <td>Chạy trọn gói trong hạ tầng của mình (Docker Compose / VPS), toàn quyền kiểm soát luồng dữ liệu và trạng thái thiết bị.</td>
-            <td>Làm chủ 100% dữ liệu người dùng, thiết bị, lịch sử chat, mã hóa khóa (AES-256-GCM) và logic gói Free/VIP.</td>
+            <td><strong>Hệ thống nội bộ</strong></td>
+            <td>Web Portal · Caddy · Server (<code>:3001</code>) · Database · MinIO · Redis · ASR/TTS dự phòng</td>
+            <td>Chạy trên hạ tầng của mình (Docker / VPS); xử lý kích hoạt OTA, hội thoại WebSocket, lưu trữ file <code>.bin</code> trên MinIO, cache Redis, tài khoản và gói Free/VIP.</td>
           </tr>
           <tr>
-            <td><strong>Tích hợp ngoài:<br>LLM Cloud</strong></td>
-            <td>Groq, Gemini, Claude, OpenRouter (hoặc AI Router chuẩn OpenAI)</td>
-            <td>Gọi qua <code>Base URL</code> + <code>API Key</code> (key hệ thống hoặc key riêng của user).</td>
-            <td>Không phải tự nuôi GPU chạy model lớn; dễ đổi model hoặc cấu hình chuỗi fallback.</td>
+            <td><strong>Firmware tách riêng</strong></td>
+            <td>Xiaozhi (<code>78/xiaozhi-esp32</code>)</td>
+            <td>Tách thành repo riêng cho ESP32-S3; khi build xuất file <code>.bin</code> đưa vào MinIO để nạp qua USB hoặc cập nhật OTA.</td>
           </tr>
           <tr>
-            <td><strong>Tích hợp ngoài:<br>Giọng nói Cloud</strong></td>
-            <td>ASR Cloud (Groq Whisper...) &amp; TTS Cloud (Edge-TTS, ElevenLabs, FPT...)</td>
-            <td>Server gửi âm thanh/chữ lên API Cloud thay vì chạy Whisper/Piper trực tiếp trên CPU.</td>
-            <td>Giảm mạnh tải CPU/RAM cho tầng server khi nhiều robot nói cùng lúc; giữ bản local làm dự phòng.</td>
+            <td><strong>LLM Cloud</strong></td>
+            <td>Groq, Gemini, Claude, OpenRouter</td>
+            <td>Gọi qua <code>Base URL</code> + <code>API Key</code> (dùng key hệ thống hoặc key riêng của người dùng), hỗ trợ chuyển dự phòng khi lỗi.</td>
           </tr>
           <tr>
-            <td><strong>Tích hợp ngoài:<br>MCP của User</strong></td>
-            <td>Hệ thống ngoài do khách hàng tự gắn (Home Assistant, lịch, bán hàng...)</td>
-            <td>User nhập URL WebSocket (<code>wss://...</code>) + Token; LLM tự gọi qua JSON-RPC khi cần.</td>
-            <td>Mở rộng năng lực robot không giới hạn theo nhu cầu riêng của từng khách, kèm cơ chế chặn SSRF.</td>
+            <td><strong>Giọng nói Cloud</strong></td>
+            <td>ASR Cloud (Groq Whisper) · TTS Cloud (Edge-TTS, ElevenLabs...)</td>
+            <td>Đẩy phần nhận dạng và đọc văn bản lên Cloud để giảm tải CPU/RAM cho server; giữ Whisper/Piper nội bộ làm dự phòng khi mất mạng.</td>
           </tr>
           <tr>
-            <td><strong>Tích hợp ngoài:<br>Thanh toán &amp; Mail</strong></td>
-            <td>VietQR / PayOS · Google OAuth 2.0 · SMTP Server</td>
-            <td>Nhận Webhook thanh toán tự động mở VIP; xác thực OAuth và gửi email khôi phục mật khẩu.</td>
-            <td>Tự động hóa hoàn toàn khâu bán gói VIP và tự phục vụ tài khoản không cần Admin thao tác tay.</td>
+            <td><strong>MCP ngoài của User</strong></td>
+            <td>Home Assistant, CRM, lịch...</td>
+            <td>Người dùng nhập URL WebSocket (<code>wss://...</code>) + Token trên web để AI gọi trực tiếp qua JSON-RPC (có chặn IP nội bộ).</td>
+          </tr>
+          <tr>
+            <td><strong>Thanh toán &amp; Mail</strong></td>
+            <td>VietQR / PayOS · Google OAuth · SMTP</td>
+            <td>Nhận Webhook thanh toán để mở khóa gói VIP; xác thực Google và gửi email đặt lại mật khẩu.</td>
           </tr>
         </tbody>
       </table>
