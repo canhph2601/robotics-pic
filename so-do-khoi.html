@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kiến Trúc Khối Sản Phẩm — Robotics Mini</title>
+  <title>Sơ Đồ Khối Theo Tầng — Robotics Mini</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -16,7 +16,7 @@
       --muted: #475569;
       --navy: #1e3a5f;
 
-      /* Green: Managed In-house */
+      /* Green: In-house */
       --g-bg: #f0fdf4;
       --g-bd: #16a34a;
       --g-soft: #dcfce7;
@@ -39,7 +39,7 @@
       font-size: 13px;
       line-height: 1.45;
       padding: 22px 26px 48px;
-      max-width: 1400px;
+      max-width: 1280px;
       margin: 0 auto;
     }
 
@@ -59,7 +59,7 @@
       gap: 12px;
       padding-bottom: 12px;
       border-bottom: 2px solid var(--navy);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
     h1 { font-size: 20px; font-weight: 800; color: var(--navy); }
@@ -80,7 +80,7 @@
     .legend {
       display: flex;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
     .leg-pill {
@@ -98,140 +98,117 @@
     .sw-g { background: var(--g-bd); }
     .sw-r { background: var(--r-bd); }
 
-    /* Main Architecture Canvas: Left (In-house) | Center (Protocols) | Right (External) */
-    .arch-grid {
-      display: grid;
-      grid-template-columns: 1.85fr 110px 1fr;
-      gap: 0;
-      align-items: stretch;
-      margin-bottom: 26px;
+    /* Top-to-Bottom Layers */
+    .tier {
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
     }
+    .tier-g { background: var(--g-bg); border-color: var(--g-bd); }
+    .tier-r { background: var(--r-bg); border-color: var(--r-bd); }
 
-    .panel-green {
-      background: var(--g-bg);
-      border: 2px solid var(--g-bd);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .panel-red {
-      background: var(--r-bg);
-      border: 2px solid var(--r-bd);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .panel-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .panel-green .panel-title { color: var(--g-dark); border-bottom: 1.5px dashed #86efac; }
-    .panel-red .panel-title { color: var(--r-dark); border-bottom: 1.5px dashed #fca5a5; }
-
-    /* Nested Blocks */
-    .group-g {
-      background: var(--surface);
-      border: 1.5px solid var(--g-bd);
-      border-radius: 10px;
-      padding: 11px 13px;
-    }
-    .group-head {
+    .tier-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .group-head strong { font-size: 13.5px; color: var(--g-dark); }
-    .badge-g {
+    .tier-g .tier-head { border-bottom: 1.5px dashed #86efac; }
+    .tier-r .tier-head { border-bottom: 1.5px dashed #fca5a5; }
+
+    .tier-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tier-g .tier-title { color: var(--g-dark); }
+    .tier-r .tier-title { color: var(--r-dark); }
+
+    .tier-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .tier-g .tier-tag { background: var(--g-soft); color: var(--g-mid); }
+    .tier-r .tier-tag { background: var(--r-soft); color: var(--r-mid); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+
+    .box {
+      background: var(--surface);
+      border-radius: 9px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+    }
+    .box.g { border-color: var(--g-bd); }
+    .box.r { border-color: var(--r-bd); }
+
+    .box strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .box.g strong { color: var(--g-dark); }
+    .box.r strong { color: var(--r-dark); }
+
+    .box span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .call-hint {
+      margin-top: 6px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 10.5px;
       font-weight: 700;
-      background: var(--g-soft);
-      color: var(--g-mid);
-      padding: 2px 8px;
-      border-radius: 999px;
+      padding: 3px 6px;
+      border-radius: 5px;
+      display: inline-block;
     }
+    .box.g .call-hint { background: var(--g-soft); color: var(--g-mid); }
+    .box.r .call-hint { background: var(--r-soft); color: var(--r-mid); }
 
-    .sub-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .sub-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .sub-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-
-    .item-g {
-      background: #f8fafc;
-      border: 1px solid #bbf7d0;
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-    .item-g b { display: block; font-size: 12px; color: var(--g-dark); margin-bottom: 3px; }
-    .item-g span { font-size: 11.5px; color: var(--muted); display: block; }
-
-    /* Red External Blocks */
-    .group-r {
-      background: var(--surface);
-      border: 1.5px solid var(--r-bd);
-      border-radius: 10px;
-      padding: 10px 12px;
-      flex: 1;
+    /* Vertical Flow Arrows between Tiers */
+    .flow-arrow {
       display: flex;
-      flex-direction: column;
       justify-content: center;
-    }
-    .group-r-head {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 5px;
+      gap: 18px;
+      padding: 8px 0;
+      flex-wrap: wrap;
     }
-    .group-r-head strong { font-size: 13px; color: var(--r-dark); }
-    .badge-r {
+    .arrow-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-      background: var(--r-soft);
-      color: var(--r-mid);
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-    .group-r p { font-size: 12px; color: var(--muted); }
-
-    /* Center Protocol Bridge */
-    .bridge {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
-      align-items: center;
-      padding: 36px 6px;
-    }
-    .bridge-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--navy);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 6px;
-      text-align: center;
-      width: 96px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .arrow-pill.ext {
+      color: var(--r-dark);
+      border-color: #fca5a5;
+      background: #fff5f5;
     }
 
-    /* Visual Pipelines */
+    /* Flow Summary */
     .sec-h {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--navy);
-      margin-bottom: 10px;
+      margin: 24px 0 10px;
       padding-bottom: 5px;
       border-bottom: 1px solid var(--border);
     }
@@ -241,243 +218,229 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .pipe-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
-    .pipe-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-    }
-    .p-node {
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12px;
-    }
+    .pipe-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .p-node { border-radius: 8px; padding: 8px 10px; font-size: 12px; }
     .p-node.g { background: var(--g-bg); border: 1px solid #86efac; color: var(--g-dark); }
     .p-node.r { background: var(--r-bg); border: 1px solid #fca5a5; color: var(--r-dark); }
     .p-node b { display: block; font-size: 11px; margin-bottom: 2px; font-family: 'JetBrains Mono', monospace; }
 
-    @media (max-width: 1120px) {
-      .arch-grid, .sub-2, .sub-3, .sub-4, .pipe-row { grid-template-columns: 1fr; }
-      .bridge { flex-direction: row; flex-wrap: wrap; padding: 10px 0; gap: 8px; }
+    @media (max-width: 1050px) {
+      .grid-2, .grid-3, .grid-4, .grid-5, .pipe-row { grid-template-columns: 1fr; }
     }
     @media print {
       body { background: #fff; padding: 0; }
       .nav-links { display: none; }
-      .panel-green, .panel-red, .pipe-card { break-inside: avoid; }
+      .tier, .pipe-card { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
 
   <div class="topbar">
-    <h1>Kiến Trúc Khối Sản Phẩm — Phần Tự Chủ (Xanh) &amp; Tích Hợp Ngoài (Đỏ)</h1>
+    <h1>Sơ Đồ Khối Theo Tầng (Từ Trên Xuống Dưới) — Robotics Mini</h1>
     <div class="nav-links">
-      <a class="nav-a" href="index.html">← Mô Hình &amp; Sơ Đồ Luồng</a>
+      <a class="nav-a" href="index.html">← Mô Hình &amp; Luồng</a>
       <a class="nav-a" href="prototype.html">Prototype User →</a>
     </div>
   </div>
 
   <div class="legend">
-    <div class="leg-pill"><span class="swatch sw-g"></span> Khối Xanh Lá: Hệ thống mình tự xây dựng, lưu trữ &amp; vận hành</div>
-    <div class="leg-pill"><span class="swatch sw-r"></span> Khối Đỏ: Dịch vụ bên ngoài gọi qua Base URL / API Key / Webhook / WSS</div>
+    <div class="leg-pill"><span class="swatch sw-g"></span> Khối Xanh Lá: Hệ thống mình làm, lưu trữ &amp; trực tiếp quản lý</div>
+    <div class="leg-pill"><span class="swatch sw-r"></span> Khối Đỏ: Dịch vụ bên ngoài gọi qua API / Base URL / Webhook / WSS</div>
   </div>
 
-  <div class="arch-grid">
-
-    <!-- LEFT: GREEN IN-HOUSE ARCHITECTURE -->
-    <div class="panel-green">
-      <div class="panel-title">
-        <span>Hệ Thống Tự Chủ &amp; Quản Lý (In-House)</span>
-        <span>Docker Compose / VPS</span>
+  <!-- TẦNG 1 -->
+  <div class="tier tier-g">
+    <div class="tier-head">
+      <span class="tier-title">Tầng 1 · Thiết Bị &amp; Kênh Tương Tác Người Dùng</span>
+      <span class="tier-tag">Điểm khởi phát yêu cầu</span>
+    </div>
+    <div class="grid-2">
+      <div class="box g">
+        <strong>1A. Thiết bị Robot (ESP32-S3)</strong>
+        <span>Wi-Fi AP cấu hình · OTA Client · Audio Opus 16/24 kHz · Wake-word · Màn hình OLED/Theme · Thực thi lệnh phần cứng.</span>
+        <span class="call-hint">Gọi xuống Tầng 2 qua HTTPS (OTA) &amp; WSS (Hội thoại)</span>
       </div>
-
-      <!-- BLOCK 1: ENDPOINTS -->
-      <div class="group-g">
-        <div class="group-head">
-          <strong>1. Đầu Cuối Thiết Bị &amp; Cổng Web Người Dùng</strong>
-          <span class="badge-g">Tương tác trực tiếp</span>
-        </div>
-        <div class="sub-2">
-          <div class="item-g">
-            <b>Thiết bị Robot (ESP32-S3)</b>
-            <span>Wi-Fi AP cấu hình · OTA Client · Audio Opus 16/24 kHz · Wake-word · Màn hình &amp; Theme · Thực thi lệnh phần cứng.</span>
-          </div>
-          <div class="item-g">
-            <b>Web Portal (React + Vite)</b>
-            <span>Web Flasher USB (<code>esptool-js</code>) · Nạp Theme <code>0x800000</code> · Serial &amp; HWTEST · Dashboard SSE · Console · Trang Admin.</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- BLOCK 2: EDGE GATEWAY -->
-      <div class="group-g">
-        <div class="group-head">
-          <strong>2. Cổng Proxy &amp; Bảo Mật Biên (Caddy)</strong>
-          <span class="badge-g">:80 / :443 HTTPS &amp; WSS</span>
-        </div>
-        <div class="sub-3">
-          <div class="item-g">
-            <b>SSL/TLS &amp; Web Tĩnh</b>
-            <span>Tự cấp chứng chỉ HTTPS/WSS và phân phối giao diện Web SPA.</span>
-          </div>
-          <div class="item-g">
-            <b>Định tuyến Backend</b>
-            <span>Chuyển <code>/api/*</code>, <code>/xiaozhi/*</code>, <code>/ws</code>, <code>/firmwares/*</code> vào cổng <code>3001</code>.</span>
-          </div>
-          <div class="item-g">
-            <b>Chống tấn công biên</b>
-            <span>Rate-Limit (Auth/Flash/OTA), kiểm tra CSRF <code>x-requested-with</code>.</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- BLOCK 3: CORE BUSINESS SERVER -->
-      <div class="group-g">
-        <div class="group-head">
-          <strong>3. Máy Chủ Điều Phối Nghiệp Vụ (Node.js / TS)</strong>
-          <span class="badge-g">:3001 Core Server</span>
-        </div>
-        <div class="sub-4">
-          <div class="item-g">
-            <b>OTA &amp; Kích hoạt</b>
-            <span>Cấp mã 6 số (10p), gắn chủ sở hữu, token SHA-256, check bản <code>.bin</code> mới.</span>
-          </div>
-          <div class="item-g">
-            <b>WS &amp; Audio VAD</b>
-            <span>Kênh <code>/xiaozhi/v1/</code>, giải mã Opus ⇄ PCM, VAD ngắt câu, phát nhịp 60 ms.</span>
-          </div>
-          <div class="item-g">
-            <b>AI &amp; MCP Router</b>
-            <span>Chuỗi fallback LLM, stream từng câu, gộp MCP (Robot + Server + Ngoài), chống SSRF.</span>
-          </div>
-          <div class="item-g">
-            <b>Tài khoản &amp; Gói cước</b>
-            <span>Cookie <code>HttpOnly</code>, mã hóa Key <code>AES-256-GCM</code>, quota Free/VIP, Webhook.</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- BLOCK 4: STORAGE, CACHE & LOCAL FALLBACK -->
-      <div class="group-g">
-        <div class="group-head">
-          <strong>4. Tầng Dữ Liệu, Kho Tệp MinIO, Cache &amp; Dự Phòng</strong>
-          <span class="badge-g">PostgreSQL · MinIO · Redis</span>
-        </div>
-        <div class="sub-4">
-          <div class="item-g">
-            <b>Database (PostgreSQL / SQLite)</b>
-            <span>Lưu tài khoản, thiết bị, hội thoại, metadata firmware, giao dịch VIP.</span>
-          </div>
-          <div class="item-g">
-            <b>MinIO (S3 Object Storage)</b>
-            <span>Lưu <code>firmwares/*.bin</code>, <code>themes/*.bin</code>, bản sao lưu DB; cấp Presigned URL tải thẳng không qua Node.js.</span>
-          </div>
-          <div class="item-g">
-            <b>Redis (Cache &amp; Pub/Sub)</b>
-            <span>TTL mã 6 số (10p), Rate-Limit phân tán, Session, Pub/Sub SSE &amp; hàng đợi gửi mail SMTP.</span>
-          </div>
-          <div class="item-g">
-            <b>Dự phòng &amp; Giám sát</b>
-            <span><code>Whisper :8001</code> &amp; <code>Piper :8002</code> (offline fallback), sao lưu lên MinIO, healthcheck &amp; alert.</span>
-          </div>
-        </div>
+      <div class="box g">
+        <strong>1B. Cổng Web Portal (React + Vite)</strong>
+        <span>Web Flasher USB (<code>esptool-js</code>) · Nạp Theme <code>0x800000</code> · Serial &amp; HWTEST · Dashboard SSE · Console · Tài khoản &amp; Admin.</span>
+        <span class="call-hint">Gọi xuống Tầng 2 qua HTTPS REST &amp; SSE</span>
       </div>
     </div>
-
-    <!-- CENTER: INTEGRATION PROTOCOLS -->
-    <div class="bridge">
-      <div class="bridge-pill">Base URL<br>+ API Key<br>──▶</div>
-      <div class="bridge-pill">Audio/Text<br>Cloud API<br>──▶</div>
-      <div class="bridge-pill">WSS<br>JSON-RPC<br>◀──▶</div>
-      <div class="bridge-pill">Webhook<br>Chữ ký<br>◀──</div>
-      <div class="bridge-pill">OAuth / SMTP<br>/ CDN<br>◀──▶</div>
-    </div>
-
-    <!-- RIGHT: RED EXTERNAL INTEGRATIONS -->
-    <div class="panel-red">
-      <div class="panel-title">
-        <span>Tích Hợp Bên Ngoài (External)</span>
-        <span>3rd-Party</span>
-      </div>
-
-      <div class="group-r">
-        <div class="group-r-head">
-          <strong>1. LLM Cloud</strong>
-          <span class="badge-r">Base URL + Key</span>
-        </div>
-        <p>Groq, Gemini, Claude, OpenRouter hoặc AI Router chuẩn OpenAI. Hỗ trợ dùng key hệ thống hoặc key riêng của khách hàng.</p>
-      </div>
-
-      <div class="group-r">
-        <div class="group-r-head">
-          <strong>2. Giọng Nói Cloud (Nhẹ Server)</strong>
-          <span class="badge-r">Cloud ASR/TTS</span>
-        </div>
-        <p>Đẩy xử lý nhận dạng (Groq Whisper) &amp; đọc văn bản (Edge-TTS, ElevenLabs, FPT.AI) lên cloud để tiết kiệm CPU/RAM máy chủ.</p>
-      </div>
-
-      <div class="group-r">
-        <div class="group-r-head">
-          <strong>3. MCP Endpoint Ngoài của User</strong>
-          <span class="badge-r">WSS + Token</span>
-        </div>
-        <p>Khách hàng tự gắn URL WebSocket hệ thống riêng (Home Assistant, CRM, Lịch...) để LLM tự gọi công cụ khi hội thoại.</p>
-      </div>
-
-      <div class="group-r">
-        <div class="group-r-head">
-          <strong>4. Thanh Toán Tự Động</strong>
-          <span class="badge-r">Webhook</span>
-        </div>
-        <p>VietQR / PayOS gửi Webhook xác nhận giao dịch về server để tự động nâng cấp gói VIP không cần duyệt tay.</p>
-      </div>
-
-      <div class="group-r">
-        <div class="group-r-head">
-          <strong>5. Xác Thực, Mail &amp; CDN</strong>
-          <span class="badge-r">OAuth / SMTP / S3</span>
-        </div>
-        <p>Google OAuth 2.0 (đăng nhập), SMTP (email quên mật khẩu), và Object Storage S3/R2 + CDN phân phối file <code>.bin</code> khi mở rộng.</p>
-      </div>
-    </div>
-
   </div>
 
-  <!-- VISUAL PIPELINES -->
-  <div class="sec-h">Các Luồng Phối Hợp Giữa Khối Xanh (Tự Chủ) &amp; Khối Đỏ (Bên Ngoài)</div>
+  <div class="flow-arrow">
+    <span class="arrow-pill">▼ ① HTTPS POST /xiaozhi/ota/</span>
+    <span class="arrow-pill">⇅ ② WSS /xiaozhi/v1/ (Opus + MCP)</span>
+    <span class="arrow-pill">⇅ ③ HTTPS /api/* &amp; SSE /api/fleet/events</span>
+  </div>
+
+  <!-- TẦNG 2 -->
+  <div class="tier tier-g">
+    <div class="tier-head">
+      <span class="tier-title">Tầng 2 · Cổng Proxy &amp; Bảo Mật Biên (Caddy)</span>
+      <span class="tier-tag">:80 / :443 HTTPS &amp; WSS</span>
+    </div>
+    <div class="grid-3">
+      <div class="box g">
+        <strong>2A. Chứng chỉ SSL &amp; Web Tĩnh</strong>
+        <span>Tự cấp HTTPS/WSS (Let's Encrypt / nội bộ) và trả giao diện Web SPA cho trình duyệt.</span>
+      </div>
+      <div class="box g">
+        <strong>2B. Định tuyến Backend</strong>
+        <span>Chuyển tiếp <code>/api/*</code>, <code>/xiaozhi/*</code>, <code>/ws</code> vào máy chủ nghiệp vụ ở Tầng 3.</span>
+      </div>
+      <div class="box g">
+        <strong>2C. Lớp Bảo vệ Biên</strong>
+        <span>Rate-Limit (Auth / Flash / OTA), kiểm tra CSRF <code>x-requested-with</code>, ẩn thông tin Server.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-arrow">
+    <span class="arrow-pill">⇅ ④ Internal Proxy → Node.js :3001</span>
+  </div>
+
+  <!-- TẦNG 3 -->
+  <div class="tier tier-g">
+    <div class="tier-head">
+      <span class="tier-title">Tầng 3 · Máy Chủ Điều Phối Nghiệp Vụ (Node.js / TS :3001)</span>
+      <span class="tier-tag">Trung tâm xử lý &amp; điều hướng</span>
+    </div>
+    <div class="grid-4">
+      <div class="box g">
+        <strong>3A. OTA &amp; Kích hoạt</strong>
+        <span>Cấp mã 6 số, gắn thiết bị vào user, cấp token SHA-256, kiểm tra bản cập nhật <code>.bin</code>.</span>
+        <span class="call-hint">Đọc/Ghi DB + Redis + MinIO</span>
+      </div>
+      <div class="box g">
+        <strong>3B. WS Gateway &amp; Audio</strong>
+        <span>Giữ kết nối <code>/xiaozhi/v1/</code>, giải mã Opus ⇄ PCM, VAD ngắt câu, phát TTS nhịp 60 ms.</span>
+        <span class="call-hint">Gọi ASR/TTS Cloud hoặc Local</span>
+      </div>
+      <div class="box g">
+        <strong>3C. AI &amp; MCP Router</strong>
+        <span>Chuỗi fallback LLM, stream từng câu, gộp MCP (Robot + Server + Ngoài), chặn SSRF.</span>
+        <span class="call-hint">Gọi LLM Cloud &amp; MCP Ngoài</span>
+      </div>
+      <div class="box g">
+        <strong>3D. Tài khoản &amp; Gói VIP</strong>
+        <span>Cookie <code>HttpOnly</code>, mã hóa Key <code>AES-256-GCM</code>, kiểm soát quota Free/VIP, nhận Webhook.</span>
+        <span class="call-hint">Nhận VietQR/PayOS · Gọi OAuth/SMTP</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-arrow">
+    <span class="arrow-pill">⇅ ⑤ Lưu trữ bền vững, Cache &amp; Dự phòng nội bộ (Tầng 4)</span>
+    <span class="arrow-pill ext">⇄ ⑥ Gọi API / Webhook / WSS ra dịch vụ bên ngoài (Tầng 5)</span>
+  </div>
+
+  <!-- TẦNG 4 -->
+  <div class="tier tier-g">
+    <div class="tier-head">
+      <span class="tier-title">Tầng 4 · Lưu Trữ Dữ Liệu, Kho Tệp MinIO, Cache &amp; Dự Phòng Nội Bộ</span>
+      <span class="tier-tag">PostgreSQL · MinIO · Redis · Local Fallback</span>
+    </div>
+    <div class="grid-4">
+      <div class="box g">
+        <strong>4A. Database (PostgreSQL / SQLite)</strong>
+        <span>Lưu tài khoản, thiết bị, hội thoại, metadata firmware, bảng giá &amp; giao dịch VIP.</span>
+      </div>
+      <div class="box g">
+        <strong>4B. MinIO (S3 Object Storage)</strong>
+        <span>Lưu file <code>firmwares/*.bin</code>, <code>themes/*.bin</code>, bản sao lưu DB; cấp Presigned URL cho tải thẳng.</span>
+      </div>
+      <div class="box g">
+        <strong>4C. Redis (Cache &amp; Pub/Sub)</strong>
+        <span>TTL mã 6 số (10p), Rate-Limit phân tán, Session, Pub/Sub SSE &amp; hàng đợi gửi mail SMTP.</span>
+      </div>
+      <div class="box g">
+        <strong>4D. ASR/TTS Local &amp; Giám sát</strong>
+        <span><code>Whisper :8001</code> &amp; <code>Piper :8002</code> (dự phòng offline), sao lưu định kỳ lên MinIO, healthcheck.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-arrow">
+    <span class="arrow-pill ext">▼ 3C ──▶ LLM Cloud (Base URL + Key)</span>
+    <span class="arrow-pill ext">▼ 3B ──▶ ASR / TTS Cloud</span>
+    <span class="arrow-pill ext">⇅ 3C ◀──▶ MCP Ngoài (WSS)</span>
+    <span class="arrow-pill ext">▲ 3D ◀── VietQR / PayOS Webhook</span>
+    <span class="arrow-pill ext">⇅ 3D/4B ◀──▶ OAuth · SMTP · CDN</span>
+  </div>
+
+  <!-- TẦNG 5 -->
+  <div class="tier tier-r">
+    <div class="tier-head">
+      <span class="tier-title">Tầng 5 · Các Dịch Vụ Tích Hợp Bên Ngoài (External / 3rd-Party)</span>
+      <span class="tier-tag">Gọi ra ngoài qua Internet</span>
+    </div>
+    <div class="grid-5">
+      <div class="box r">
+        <strong>5A. LLM Cloud</strong>
+        <span>Groq, Gemini, Claude, OpenRouter gọi qua <code>Base URL</code> + <code>API Key</code> (key hệ thống hoặc key riêng).</span>
+        <span class="call-hint">3C gọi → trả stream text</span>
+      </div>
+      <div class="box r">
+        <strong>5B. Giọng Nói Cloud</strong>
+        <span>Groq Whisper (ASR) &amp; Edge-TTS / ElevenLabs (TTS) giúp giảm tải CPU/RAM máy chủ.</span>
+        <span class="call-hint">3B gọi → nhận text / audio</span>
+      </div>
+      <div class="box r">
+        <strong>5C. MCP Endpoint Ngoài</strong>
+        <span>User tự gắn URL WebSocket (Home Assistant, CRM, Lịch...) để LLM tự gọi công cụ.</span>
+        <span class="call-hint">3C gọi WSS JSON-RPC</span>
+      </div>
+      <div class="box r">
+        <strong>5D. Thanh Toán Tự Động</strong>
+        <span>VietQR / PayOS xử lý giao dịch và bắn Webhook có chữ ký xác thực về server.</span>
+        <span class="call-hint">Gọi vào 3D mở gói VIP</span>
+      </div>
+      <div class="box r">
+        <strong>5E. OAuth · SMTP · CDN</strong>
+        <span>Google OAuth 2.0 (đăng nhập), SMTP (quên mật khẩu), Cloudflare CDN (cache <code>.bin</code> từ MinIO).</span>
+        <span class="call-hint">Kết nối với 3D &amp; 4B</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOW STRIPS -->
+  <div class="sec-h">Tóm Tắt Hướng Gọi Theo 3 Luồng Chính</div>
 
   <div class="pipe-card">
-    <div class="pipe-title">Luồng A · Hội thoại Giọng nói &amp; Điều khiển MCP (Xanh ⇄ Đỏ)</div>
+    <div class="pipe-title">Luồng 1 · Hội thoại Giọng nói &amp; Điều khiển (Tầng 1 → 2 → 3 → Tầng 5 → Ngược lên Tầng 1)</div>
     <div class="pipe-row">
-      <div class="p-node g"><b>1. ROBOT (XANH)</b>Thu âm I2S, nén Opus 16 kHz gửi qua WSS.</div>
-      <div class="p-node g"><b>2. GATEWAY (XANH)</b>Giải mã PCM &amp; VAD phát hiện ngắt câu.</div>
-      <div class="p-node r"><b>3. ASR CLOUD (ĐỎ)</b>Nhận dạng chữ (hoặc Whisper Local dự phòng).</div>
-      <div class="p-node r"><b>4. LLM + MCP (ĐỎ)</b>Gọi LLM Cloud; nếu cần gọi sang MCP Ngoài.</div>
-      <div class="p-node g"><b>5. TTS &amp; PHÁT (XANH)</b>TTS Cloud/Piper → nén Opus 60ms phát loa &amp; SSE.</div>
+      <div class="p-node g"><b>1. ROBOT (1A)</b>Gửi Opus 16kHz xuống Caddy (2B).</div>
+      <div class="p-node g"><b>2. GATEWAY (3B)</b>Giải mã PCM, VAD ngắt câu.</div>
+      <div class="p-node r"><b>3. ASR/LLM CLOUD (5A,5B)</b>Nhận dạng chữ &amp; suy luận AI.</div>
+      <div class="p-node r"><b>4. MCP NGOÀI (5C)</b>Nếu cần, gọi Home Assistant/CRM.</div>
+      <div class="p-node g"><b>5. PHÁT LOA (3B → 1A)</b>TTS → Opus 60ms lên Robot &amp; SSE Web.</div>
     </div>
   </div>
 
   <div class="pipe-card">
-    <div class="pipe-title">Luồng B · Lưu trữ MinIO, Nạp Firmware &amp; Cập nhật OTA (Không qua Node.js)</div>
+    <div class="pipe-title">Luồng 2 · Lưu trữ MinIO, Nạp Firmware &amp; OTA (Không đi qua Node.js khi tải tệp)</div>
     <div class="pipe-row">
-      <div class="p-node g"><b>1. TẢI LÊN (XANH)</b>Admin tải file .bin qua Web Portal.</div>
-      <div class="p-node g"><b>2. MINIO S3 (XANH)</b>Lưu tệp vào bucket MinIO + SHA-256 vào DB.</div>
-      <div class="p-node g"><b>3. PRESIGNED URL (XANH)</b>Server cấp link tải trực tiếp từ MinIO.</div>
-      <div class="p-node g"><b>4. NẠP / OTA (XANH)</b>Web Flasher hoặc Robot tải thẳng .bin từ MinIO.</div>
-      <div class="p-node r"><b>5. CDN ĐỆM (ĐỎ)</b>Cloudflare CDN cache file .bin khi lưu lượng lớn.</div>
+      <div class="p-node g"><b>1. ADMIN (1B)</b>Tải file .bin qua Caddy (2B) vào 3A.</div>
+      <div class="p-node g"><b>2. MINIO + DB (4A,4B)</b>Lưu .bin vào MinIO, SHA-256 vào DB.</div>
+      <div class="p-node g"><b>3. PRESIGNED URL (3A)</b>Server trả link tải trực tiếp từ MinIO.</div>
+      <div class="p-node g"><b>4. ROBOT / WEB (1A,1B)</b>Tải thẳng .bin từ MinIO (hoặc CDN 5E).</div>
+      <div class="p-node g"><b>5. KÍCH HOẠT (3A,4C)</b>Cấp mã 6 số lưu Redis (TTL 10p).</div>
     </div>
   </div>
 
   <div class="pipe-card">
-    <div class="pipe-title">Luồng C · Thương mại hóa Gói VIP &amp; Khôi phục Tài khoản</div>
+    <div class="pipe-title">Luồng 3 · Thanh toán VIP &amp; Quên mật khẩu SMTP</div>
     <div class="pipe-row">
-      <div class="p-node g"><b>1. YÊU CẦU (XANH)</b>Khách bấm nâng cấp VIP hoặc Quên mật khẩu.</div>
-      <div class="p-node g"><b>2. TẠO PHIÊN (XANH)</b>Server sinh mã đơn VietQR hoặc token đặt lại MK.</div>
-      <div class="p-node r"><b>3. DỊCH VỤ NGOÀI (ĐỎ)</b>VietQR/PayOS xử lý tiền hoặc SMTP gửi email.</div>
-      <div class="p-node g"><b>4. XÁC THỰC (XANH)</b>Server kiểm tra chữ ký Webhook / token email.</div>
-      <div class="p-node g"><b>5. CẬP NHẬT (XANH)</b>Mở khóa hạn mức VIP trong DB &amp; đẩy SSE lên Web.</div>
+      <div class="p-node g"><b>1. KHÁCH HÀNG (1B)</b>Bấm nâng VIP hoặc Quên mật khẩu.</div>
+      <div class="p-node g"><b>2. SERVER (3D,4C)</b>Tạo mã đơn VietQR hoặc token vào Redis.</div>
+      <div class="p-node r"><b>3. BÊN NGOÀI (5D,5E)</b>VietQR thu tiền hoặc SMTP gửi mail.</div>
+      <div class="p-node g"><b>4. XÁC THỰC (3D)</b>Server kiểm tra Webhook / token email.</div>
+      <div class="p-node g"><b>5. CẬP NHẬT (4A,1B)</b>Ghi DB &amp; đẩy thông báo SSE lên Web.</div>
     </div>
   </div>
 
