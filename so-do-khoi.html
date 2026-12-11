@@ -178,29 +178,16 @@
     .box.g .call-hint { background: var(--g-soft); color: var(--g-mid); }
     .box.r .call-hint { background: var(--r-soft); color: var(--r-mid); }
 
-    /* Vertical Flow Arrows between Tiers */
-    .flow-arrow {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 18px;
-      padding: 8px 0;
-      flex-wrap: wrap;
+    /* SVG Flow Connectors between Tiers */
+    .svg-conn {
+      width: 100%;
+      margin: 2px 0;
+      display: block;
     }
-    .arrow-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--navy);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .arrow-pill.ext {
-      color: var(--r-dark);
-      border-color: #fca5a5;
-      background: #fff5f5;
+    .svg-conn svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     /* Flow Summary */
@@ -272,10 +259,24 @@
     </div>
   </div>
 
-  <div class="flow-arrow">
-    <span class="arrow-pill">▼ ① Robot hỏi kích hoạt &amp; cập nhật phần mềm</span>
-    <span class="arrow-pill">⇅ ② Truyền giọng nói &amp; lệnh điều khiển hai chiều</span>
-    <span class="arrow-pill">⇅ ③ Thao tác trên Web &amp; cập nhật trạng thái tức thời</span>
+  <div class="svg-conn">
+    <svg viewBox="0 0 1200 52" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ag-down" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M1,1 L7,4 L1,7" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+        </marker>
+        <marker id="ag-up" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto">
+          <path d="M7,1 L1,4 L7,7" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+        </marker>
+      </defs>
+      <line x1="300" y1="2" x2="300" y2="48" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
+      <rect x="195" y="14" width="210" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
+      <text x="300" y="29" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Kích hoạt OTA &amp; Giọng nói</text>
+
+      <line x1="900" y1="2" x2="900" y2="48" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
+      <rect x="795" y="14" width="210" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
+      <text x="900" y="29" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Thao tác Web &amp; Trạng thái</text>
+    </svg>
   </div>
 
   <!-- TẦNG 2 -->
@@ -300,8 +301,12 @@
     </div>
   </div>
 
-  <div class="flow-arrow">
-    <span class="arrow-pill">⇅ ④ Chuyển yêu cầu hợp lệ vào Bộ xử lý trung tâm</span>
+  <div class="svg-conn">
+    <svg viewBox="0 0 1200 46" xmlns="http://www.w3.org/2000/svg">
+      <line x1="600" y1="2" x2="600" y2="42" stroke="#16a34a" stroke-width="2.2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
+      <rect x="440" y="11" width="320" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
+      <text x="600" y="26" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Chuyển yêu cầu hợp lệ vào Bộ xử lý trung tâm</text>
+    </svg>
   </div>
 
   <!-- TẦNG 3 -->
@@ -334,9 +339,24 @@
     </div>
   </div>
 
-  <div class="flow-arrow">
-    <span class="arrow-pill">⇅ ⑤ Lưu trữ dữ liệu, tệp tin &amp; chạy dự phòng nội bộ (Tầng 4)</span>
-    <span class="arrow-pill ext">⇄ ⑥ Kết nối tới các dịch vụ bên ngoài (Tầng 5)</span>
+  <div class="svg-conn">
+    <svg viewBox="0 0 1200 48" xmlns="http://www.w3.org/2000/svg">
+      <line x1="150" y1="2" x2="150" y2="44" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
+      <rect x="85" y="12" width="130" height="21" rx="10" fill="#ffffff" stroke="#86efac"/>
+      <text x="150" y="26" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#14532d">Lưu DB &amp; MinIO</text>
+
+      <line x1="450" y1="2" x2="450" y2="44" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
+      <rect x="370" y="12" width="160" height="21" rx="10" fill="#ffffff" stroke="#86efac"/>
+      <text x="450" y="26" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#14532d">Tệp .bin &amp; Giọng dự phòng</text>
+
+      <line x1="750" y1="2" x2="750" y2="44" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
+      <rect x="680" y="12" width="140" height="21" rx="10" fill="#ffffff" stroke="#86efac"/>
+      <text x="750" y="26" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#14532d">Cache &amp; Đồng bộ</text>
+
+      <line x1="1050" y1="2" x2="1050" y2="44" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
+      <rect x="975" y="12" width="150" height="21" rx="10" fill="#ffffff" stroke="#86efac"/>
+      <text x="1050" y="26" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#14532d">Sao lưu &amp; Hàng đợi</text>
+    </svg>
   </div>
 
   <!-- TẦNG 4 -->
@@ -365,12 +385,36 @@
     </div>
   </div>
 
-  <div class="flow-arrow">
-    <span class="arrow-pill ext">▼ 3C ──▶ Gọi AI thông minh (qua link &amp; khóa API)</span>
-    <span class="arrow-pill ext">▼ 3B ──▶ Gọi dịch vụ Nghe / Đọc trên Cloud</span>
-    <span class="arrow-pill ext">⇅ 3C ◀──▶ Kết nối thiết bị / phần mềm riêng của khách</span>
-    <span class="arrow-pill ext">▲ 3D ◀── Cổng thanh toán báo đã nhận tiền</span>
-    <span class="arrow-pill ext">⇅ 3D/4B ◀──▶ Google · Email · Mạng phân phối tệp</span>
+  <div class="svg-conn">
+    <svg viewBox="0 0 1200 52" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar-down" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M1,1 L7,4 L1,7" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+        </marker>
+        <marker id="ar-up" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto">
+          <path d="M7,1 L1,4 L7,7" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+        </marker>
+      </defs>
+      <line x1="120" y1="2" x2="120" y2="48" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-up)" marker-end="url(#ar-down)"/>
+      <rect x="55" y="14" width="130" height="21" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
+      <text x="120" y="28" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">3C → LLM API</text>
+
+      <line x1="360" y1="2" x2="360" y2="48" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-up)" marker-end="url(#ar-down)"/>
+      <rect x="290" y="14" width="140" height="21" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
+      <text x="360" y="28" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">3B → Giọng Cloud</text>
+
+      <line x1="600" y1="2" x2="600" y2="48" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-up)" marker-end="url(#ar-down)"/>
+      <rect x="530" y="14" width="140" height="21" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
+      <text x="600" y="28" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">3C ⇄ MCP Khách</text>
+
+      <line x1="840" y1="48" x2="840" y2="4" stroke="#dc2626" stroke-width="2" marker-end="url(#ar-down)"/>
+      <rect x="770" y="14" width="140" height="21" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
+      <text x="840" y="28" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">5D → 3D Báo tiền</text>
+
+      <line x1="1080" y1="2" x2="1080" y2="48" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-up)" marker-end="url(#ar-down)"/>
+      <rect x="1005" y="14" width="150" height="21" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
+      <text x="1080" y="28" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">Google · Mail · CDN</text>
+    </svg>
   </div>
 
   <!-- TẦNG 5 -->
