@@ -6,14 +6,13 @@
   <title>Sơ Đồ Khối Trực Quan Theo Tầng — Robotics Mini</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
       --border: #cbd5e1;
       --text: #0f172a;
-      --muted: #475569;
       --navy: #1e3a5f;
     }
 
@@ -24,7 +23,7 @@
       font-family: 'Be Vietnam Pro', system-ui, sans-serif;
       font-size: 13px;
       padding: 20px 24px 40px;
-      max-width: 1380px;
+      max-width: 1360px;
       margin: 0 auto;
     }
 
@@ -61,11 +60,7 @@
       flex-wrap: wrap;
     }
 
-    .legend {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .legend { display: flex; gap: 10px; flex-wrap: wrap; }
     .leg-pill {
       display: inline-flex;
       align-items: center;
@@ -81,11 +76,7 @@
     .sw-g { background: #16a34a; }
     .sw-r { background: #dc2626; }
 
-    .flow-filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .flow-filters { display: flex; gap: 6px; flex-wrap: wrap; }
     .f-btn {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -98,11 +89,7 @@
       cursor: pointer;
     }
     .f-btn:hover { background: #e2e8f0; }
-    .f-btn.active {
-      background: var(--navy);
-      color: #ffffff;
-      border-color: var(--navy);
-    }
+    .f-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
 
     .canvas-card {
       background: var(--surface);
@@ -112,15 +99,9 @@
       overflow-x: auto;
     }
 
-    svg {
-      display: block;
-      width: 100%;
-      min-width: 1000px;
-      height: auto;
-    }
-
+    svg { display: block; width: 100%; min-width: 980px; height: auto; }
     .node, .edge { transition: opacity 0.2s ease; }
-    .dimmed { opacity: 0.16; }
+    .dimmed { opacity: 0.15; }
 
     @media print {
       body { background: #fff; padding: 0; }
@@ -131,7 +112,7 @@
 <body>
 
   <div class="topbar">
-    <h1>Sơ Đồ Khối Trực Quan Theo Tầng (Từ Trên Xuống Dưới)</h1>
+    <h1>Sơ Đồ Khối Theo Tầng (Từ Trên Xuống Dưới)</h1>
     <div class="nav-links">
       <a class="nav-a" href="index.html">← Mô Hình &amp; Luồng</a>
       <a class="nav-a" href="prototype.html">Prototype User →</a>
@@ -153,7 +134,7 @@
   </div>
 
   <div class="canvas-card">
-    <svg viewBox="0 0 1280 860" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 1240 760" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <marker id="ag-end" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
           <path d="M1,1 L8,4.5 L1,8 Z" fill="#16a34a"/>
@@ -170,209 +151,175 @@
       </defs>
 
       <!-- ================= TẦNG 1: THIẾT BỊ & WEB ================= -->
-      <rect x="30" y="16" width="1220" height="114" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-      <text x="48" y="38" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#15803d">TẦNG 1 · THIẾT BỊ &amp; GIAO DIỆN NGƯỜI DÙNG</text>
+      <rect x="20" y="14" width="1200" height="110" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="38" y="36" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#15803d">TẦNG 1 · THIẾT BỊ &amp; GIAO DIỆN NGƯỜI DÙNG</text>
 
       <g class="node" data-flows="voice ota">
-        <rect x="50" y="48" width="560" height="68" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="70" y="72" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="700" fill="#14532d">1A. Thiết bị Robot (ESP32-S3)</text>
-        <text x="70" y="94" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#475569">Cài Wi-Fi · Thu âm &amp; phát loa · Màn hình · Thực hiện lệnh điều khiển</text>
+        <rect x="40" y="46" width="560" height="64" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="60" y="69" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="700" fill="#14532d">1A. Thiết bị Robot (ESP32-S3)</text>
+        <text x="60" y="91" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#475569">Cài Wi-Fi · Thu âm &amp; phát loa · Màn hình · Thực hiện lệnh điều khiển</text>
       </g>
 
       <g class="node" data-flows="voice ota pay">
-        <rect x="650" y="48" width="580" height="68" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="670" y="72" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="700" fill="#14532d">1B. Cổng Web (Trình duyệt)</text>
-        <text x="670" y="94" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#475569">Nạp firmware USB · Kiểm tra mạch · Quản lý robot · Chat thử · Nâng cấp VIP</text>
+        <rect x="640" y="46" width="560" height="64" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="660" y="69" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="700" fill="#14532d">1B. Cổng Web (Trình duyệt)</text>
+        <text x="660" y="91" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#475569">Nạp firmware USB · Kiểm tra mạch · Quản lý robot · Chat thử · Nâng cấp VIP</text>
       </g>
 
-      <!-- Arrows T1 -> T2 -->
+      <!-- T1 -> T2 -->
       <g class="edge" data-flows="voice ota">
-        <line x1="330" y1="116" x2="330" y2="176" stroke="#16a34a" stroke-width="2.2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
-        <rect x="215" y="135" width="230" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
-        <text x="330" y="150" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Kích hoạt &amp; Nói chuyện (HTTPS / WSS)</text>
+        <line x1="320" y1="110" x2="320" y2="170" stroke="#16a34a" stroke-width="2.2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+        <rect x="200" y="129" width="240" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
+        <text x="320" y="144" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Kích hoạt &amp; Nói chuyện (HTTPS / WSS)</text>
       </g>
       <g class="edge" data-flows="voice ota pay">
-        <line x1="940" y1="116" x2="940" y2="176" stroke="#16a34a" stroke-width="2.2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
-        <rect x="835" y="135" width="210" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
-        <text x="940" y="150" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Thao tác Web &amp; Cập nhật tức thời</text>
+        <line x1="920" y1="110" x2="920" y2="170" stroke="#16a34a" stroke-width="2.2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+        <rect x="810" y="129" width="220" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
+        <text x="920" y="144" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Thao tác Web &amp; Trạng thái tức thời</text>
       </g>
 
       <!-- ================= TẦNG 2: CỔNG TIẾP NHẬN ================= -->
-      <rect x="30" y="176" width="1220" height="92" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-      <text x="48" y="198" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#15803d">TẦNG 2 · CỔNG TIẾP NHẬN &amp; BẢO VỆ TRUY CẬP</text>
+      <rect x="20" y="170" width="1200" height="84" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="38" y="191" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#15803d">TẦNG 2 · CỔNG TIẾP NHẬN &amp; BẢO VỆ TRUY CẬP</text>
 
       <g class="node" data-flows="voice ota pay">
-        <rect x="50" y="208" width="1180" height="48" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="640" y="229" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="13.5" font-weight="700" fill="#14532d">Bảo mật đường truyền HTTPS · Chặn spam / tấn công biên · Điều hướng đúng bộ phận xử lý</text>
-        <text x="640" y="247" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Mọi kết nối từ Robot và Trình duyệt đều đi qua cửa ngõ này trước khi vào hệ thống</text>
+        <rect x="40" y="200" width="1160" height="42" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="620" y="226" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="13.5" font-weight="700" fill="#14532d">Mã hóa đường truyền HTTPS · Chặn spam / tấn công biên · Điều hướng đúng bộ phận xử lý</text>
       </g>
 
-      <!-- Arrows T2 -> T3 -->
+      <!-- T2 -> T3 -->
       <g class="edge" data-flows="ota">
-        <line x1="175" y1="256" x2="175" y2="322" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+        <line x1="180" y1="242" x2="180" y2="306" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
       </g>
       <g class="edge" data-flows="voice">
-        <line x1="435" y1="256" x2="435" y2="322" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+        <line x1="470" y1="242" x2="470" y2="306" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
       </g>
       <g class="edge" data-flows="voice">
-        <line x1="695" y1="256" x2="695" y2="322" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+        <line x1="765" y1="242" x2="765" y2="306" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
       </g>
       <g class="edge" data-flows="pay ota">
-        <line x1="955" y1="256" x2="955" y2="322" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+        <line x1="1060" y1="242" x2="1060" y2="306" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
       </g>
 
       <!-- ================= TẦNG 3: BỘ XỬ LÝ TRUNG TÂM ================= -->
-      <rect x="30" y="310" width="1070" height="122" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-      <text x="48" y="332" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#15803d">TẦNG 3 · BỘ XỬ LÝ NGHIỆP VỤ TRUNG TÂM (SERVER)</text>
+      <rect x="20" y="294" width="1200" height="120" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="38" y="316" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#15803d">TẦNG 3 · BỘ XỬ LÝ NGHIỆP VỤ TRUNG TÂM (SERVER)</text>
 
       <g class="node" data-flows="ota">
-        <rect x="50" y="344" width="245" height="76" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="64" y="366" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3A. Kích hoạt &amp; Cập nhật</text>
-        <text x="64" y="385" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Cấp mã 6 số gắn robot</text>
-        <text x="64" y="402" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Cấp link tải .bin từ MinIO</text>
+        <rect x="40" y="328" width="275" height="72" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="54" y="350" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3A. Kích hoạt &amp; Cập nhật</text>
+        <text x="54" y="369" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Cấp mã 6 số gắn robot</text>
+        <text x="54" y="386" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Cấp link tải .bin từ MinIO</text>
       </g>
 
       <g class="node" data-flows="voice">
-        <rect x="310" y="344" width="245" height="76" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="324" y="366" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3B. Âm thanh &amp; Hội thoại</text>
-        <text x="324" y="385" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Nhận biết người nói dứt câu</text>
-        <text x="324" y="402" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Phát giọng trả lời mượt mà</text>
+        <rect x="335" y="328" width="275" height="72" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="349" y="350" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3B. Âm thanh &amp; Hội thoại</text>
+        <text x="349" y="369" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Nhận biết người nói dứt câu</text>
+        <text x="349" y="386" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Phát giọng trả lời mượt mà</text>
       </g>
 
       <g class="node" data-flows="voice">
-        <rect x="570" y="344" width="245" height="76" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="584" y="366" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3C. Điều phối AI &amp; Công cụ</text>
-        <text x="584" y="385" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Gửi câu hỏi sang LLM Cloud</text>
-        <text x="584" y="402" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Gọi công cụ Robot &amp; Khách</text>
+        <rect x="630" y="328" width="275" height="72" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="644" y="350" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3C. Điều phối AI &amp; Công cụ</text>
+        <text x="644" y="369" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Gửi câu hỏi sang LLM Cloud</text>
+        <text x="644" y="386" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Gọi công cụ Robot &amp; Khách</text>
       </g>
 
       <g class="node" data-flows="pay">
-        <rect x="830" y="344" width="250" height="76" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="844" y="366" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3D. Tài khoản &amp; Gói VIP</text>
-        <text x="844" y="385" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Mã hóa khóa API an toàn</text>
-        <text x="844" y="402" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Kiểm soát Free/VIP &amp; Webhook</text>
+        <rect x="925" y="328" width="275" height="72" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="939" y="350" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3D. Tài khoản &amp; Gói VIP</text>
+        <text x="939" y="369" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Mã hóa khóa API an toàn</text>
+        <text x="939" y="386" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Kiểm soát Free/VIP &amp; Webhook</text>
       </g>
 
-      <!-- ================= TẦNG 4: LƯU TRỮ & DỰ PHÒNG (XANH) ================= -->
-      <rect x="30" y="492" width="840" height="126" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-      <text x="48" y="514" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#15803d">TẦNG 4 · LƯU TRỮ DỮ LIỆU, KHO TỆP MINIO &amp; DỰ PHÒNG NỘI BỘ</text>
+      <!-- ================= CLEAN STRAIGHT ARROWS T3 -> T4 (LEFT: GREEN, RIGHT: RED) ================= -->
+      <!-- Left side straight green arrows -->
+      <g class="edge" data-flows="ota pay voice">
+        <line x1="175" y1="400" x2="175" y2="486" stroke="#16a34a" stroke-width="2.2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+        <rect x="90" y="432" width="170" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
+        <text x="175" y="447" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Lưu DB · MinIO · Redis</text>
+      </g>
+      <g class="edge" data-flows="voice">
+        <line x1="455" y1="400" x2="455" y2="486" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,4" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+        <rect x="365" y="432" width="180" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
+        <text x="455" y="447" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Giọng dự phòng khi mất mạng</text>
+      </g>
+
+      <!-- Right side straight red arrows -->
+      <g class="edge" data-flows="voice">
+        <line x1="765" y1="400" x2="765" y2="486" stroke="#dc2626" stroke-width="2.2" marker-start="url(#ar-start)" marker-end="url(#ar-end)"/>
+        <rect x="665" y="432" width="200" height="22" rx="11" fill="#fff5f5" stroke="#fca5a5"/>
+        <text x="765" y="447" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">Gọi AI · Giọng Cloud · MCP</text>
+      </g>
+      <g class="edge" data-flows="pay ota">
+        <line x1="1065" y1="400" x2="1065" y2="486" stroke="#dc2626" stroke-width="2.2" marker-start="url(#ar-start)" marker-end="url(#ar-end)"/>
+        <rect x="965" y="432" width="200" height="22" rx="11" fill="#fff5f5" stroke="#fca5a5"/>
+        <text x="1065" y="447" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">VietQR · Google · Mail · CDN</text>
+      </g>
+
+      <!-- ================= TẦNG 4 TRÁI: LƯU TRỮ & DỰ PHÒNG (XANH) ================= -->
+      <rect x="20" y="486" width="590" height="252" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="38" y="509" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#15803d">TẦNG 4A · LƯU TRỮ &amp; DỰ PHÒNG NỘI BỘ (TỰ QUẢN LÝ)</text>
 
       <g class="node" data-flows="ota voice pay">
-        <rect x="50" y="526" width="185" height="78" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="62" y="548" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#14532d">4A. Cơ sở dữ liệu</text>
-        <text x="62" y="567" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">PostgreSQL: tài khoản,</text>
-        <text x="62" y="584" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">robot, lịch sử chat, VIP</text>
+        <rect x="38" y="524" width="270" height="92" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="52" y="547" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">Cơ sở dữ liệu (PostgreSQL)</text>
+        <text x="52" y="567" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Lưu tài khoản, danh sách robot,</text>
+        <text x="52" y="584" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">lịch sử chat, thông số firmware &amp; VIP</text>
       </g>
 
       <g class="node" data-flows="ota">
-        <rect x="250" y="526" width="195" height="78" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="262" y="548" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#14532d">4B. Kho tệp MinIO</text>
-        <text x="262" y="567" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Lưu file .bin, giao diện</text>
-        <text x="262" y="584" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">màn hình &amp; bản sao lưu</text>
+        <rect x="322" y="524" width="270" height="92" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="336" y="547" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">Kho lưu trữ tệp (MinIO)</text>
+        <text x="336" y="567" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Chứa file .bin, giao diện màn hình,</text>
+        <text x="336" y="584" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">bản sao lưu; cho phép tải thẳng</text>
       </g>
 
       <g class="node" data-flows="ota pay voice">
-        <rect x="460" y="526" width="190" height="78" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="472" y="548" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#14532d">4C. Bộ nhớ đệm Redis</text>
-        <text x="472" y="567" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Mã 6 số (hạn 10 phút),</text>
-        <text x="472" y="584" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">trạng thái online, mail</text>
+        <rect x="38" y="628" width="270" height="92" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="52" y="651" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">Bộ nhớ đệm nhanh (Redis)</text>
+        <text x="52" y="671" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Giữ mã 6 số (tự hủy sau 10 phút),</text>
+        <text x="52" y="688" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">trạng thái online &amp; hàng đợi email</text>
       </g>
 
       <g class="node" data-flows="voice">
-        <rect x="665" y="526" width="188" height="78" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="677" y="548" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#14532d">4D. Giọng nói dự phòng</text>
-        <text x="677" y="567" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Nghe / đọc chạy sẵn</text>
-        <text x="677" y="584" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">dùng khi mất mạng</text>
+        <rect x="322" y="628" width="270" height="92" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="336" y="651" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">Giọng nói dự phòng nội bộ</text>
+        <text x="336" y="671" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Bộ nghe/đọc tiếng Việt chạy sẵn</text>
+        <text x="336" y="688" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">trên server khi mất mạng</text>
       </g>
 
-      <!-- Green arrows T3 -> T4 -->
-      <g class="edge" data-flows="ota">
-        <path d="M 142 420 L 142 526" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ag-end)"/>
-        <path d="M 220 420 L 220 462 L 347 462 L 347 526" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ag-end)"/>
-        <path d="M 260 420 L 260 450 L 555 450 L 555 526" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ag-end)"/>
-      </g>
-      <g class="edge" data-flows="voice">
-        <path d="M 432 420 L 432 474 L 759 474 L 759 526" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#ag-end)"/>
-        <text x="605" y="470" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#15803d">Dự phòng khi mất mạng</text>
-      </g>
-      <g class="edge" data-flows="pay">
-        <path d="M 885 420 L 885 480 L 180 480 L 180 526" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#ag-end)"/>
-      </g>
-
-      <!-- ================= TẦNG 5: TÍCH HỢP BÊN NGOÀI (ĐỎ) ================= -->
-      <rect x="30" y="695" width="1220" height="142" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
-      <text x="48" y="718" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#b91c1c">TẦNG 5 · CÁC DỊCH VỤ TÍCH HỢP TỪ BÊN NGOÀI (KẾT NỐI QUA INTERNET)</text>
+      <!-- ================= TẦNG 4 PHẢI: TÍCH HỢP BÊN NGOÀI (ĐỎ) ================= -->
+      <rect x="630" y="486" width="590" height="252" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+      <text x="648" y="509" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#b91c1c">TẦNG 4B · DỊCH VỤ TÍCH HỢP TỪ BÊN NGOÀI (INTERNET)</text>
 
       <g class="node" data-flows="voice">
-        <rect x="50" y="732" width="224" height="88" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
-        <text x="64" y="754" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">5A. AI Thông Minh (LLM)</text>
-        <text x="64" y="773" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Groq, Gemini, Claude...</text>
-        <text x="64" y="790" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Gọi qua Base URL + API Key</text>
+        <rect x="648" y="524" width="270" height="92" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="662" y="547" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">AI Thông Minh (LLM Cloud)</text>
+        <text x="662" y="567" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Groq, Gemini, Claude, OpenRouter</text>
+        <text x="662" y="584" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Gọi qua Base URL + API Key</text>
       </g>
 
       <g class="node" data-flows="voice">
-        <rect x="290" y="732" width="224" height="88" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
-        <text x="304" y="754" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">5B. Giọng Nói Cloud</text>
-        <text x="304" y="773" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Nghe &amp; Đọc trên Cloud</text>
-        <text x="304" y="790" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Giúp giảm tải cho Server</text>
-      </g>
-
-      <g class="node" data-flows="voice">
-        <rect x="530" y="732" width="224" height="88" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
-        <text x="544" y="754" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">5C. Công Cụ Riêng (MCP)</text>
-        <text x="544" y="773" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Khách tự gắn hệ thống ngoài</text>
-        <text x="544" y="790" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">(Nhà thông minh, CRM...)</text>
+        <rect x="932" y="524" width="270" height="92" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="946" y="547" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">Giọng Nói Cloud &amp; MCP Khách</text>
+        <text x="946" y="567" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Nghe/Đọc trên Cloud (nhẹ server)</text>
+        <text x="946" y="584" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">&amp; Nhà thông minh / CRM của khách</text>
       </g>
 
       <g class="node" data-flows="pay">
-        <rect x="770" y="732" width="224" height="88" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
-        <text x="784" y="754" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">5D. Thanh Toán Tự Động</text>
-        <text x="784" y="773" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">VietQR / PayOS nhận tiền</text>
-        <text x="784" y="790" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Báo tự động mở gói VIP</text>
+        <rect x="648" y="628" width="270" height="92" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="662" y="651" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">Thanh Toán Tự Động</text>
+        <text x="662" y="671" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">VietQR / PayOS nhận chuyển khoản</text>
+        <text x="662" y="688" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Báo tự động mở khóa gói VIP</text>
       </g>
 
       <g class="node" data-flows="pay ota">
-        <rect x="1010" y="732" width="220" height="88" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
-        <text x="1024" y="754" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">5E. Google · Mail · CDN</text>
-        <text x="1024" y="773" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Đăng nhập Google · Quên MK</text>
-        <text x="1024" y="790" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Tải file .bin nhanh qua CDN</text>
-      </g>
-
-      <!-- ================= DIRECT RED ARROWS: TẦNG 3 & 4 -> TẦNG 5 (ROUTED ON RIGHT CORRIDOR) ================= -->
-      <!-- 3C -> 5A (LLM Cloud) -->
-      <g class="edge" data-flows="voice">
-        <path d="M 760 420 L 760 442 L 1135 442 L 1135 648 L 162 648 L 162 732" fill="none" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-start)" marker-end="url(#ar-end)"/>
-        <rect x="92" y="637" width="140" height="20" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
-        <text x="162" y="651" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">3C ⇄ LLM Cloud</text>
-      </g>
-
-      <!-- 3B -> 5B (Voice Cloud) -->
-      <g class="edge" data-flows="voice">
-        <path d="M 505 420 L 505 456 L 1155 456 L 1155 662 L 402 662 L 402 732" fill="none" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-start)" marker-end="url(#ar-end)"/>
-        <rect x="332" y="651" width="140" height="20" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
-        <text x="402" y="665" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">3B ⇄ Giọng Cloud</text>
-      </g>
-
-      <!-- 3C -> 5C (MCP Khách) -->
-      <g class="edge" data-flows="voice">
-        <path d="M 795 420 L 795 470 L 1175 470 L 1175 676 L 642 676 L 642 732" fill="none" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-start)" marker-end="url(#ar-end)"/>
-        <rect x="572" y="665" width="140" height="20" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
-        <text x="642" y="679" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">3C ⇄ MCP Khách</text>
-      </g>
-
-      <!-- 5D -> 3D (VietQR báo về 3D) -->
-      <g class="edge" data-flows="pay">
-        <path d="M 882 732 L 882 652 L 1195 652 L 1195 382 L 1080 382" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ar-end)"/>
-        <rect x="812" y="641" width="140" height="20" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
-        <text x="882" y="655" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">5D → 3D Báo nhận tiền</text>
-      </g>
-
-      <!-- 3D / 4B <-> 5E (Google, Mail, CDN) -->
-      <g class="edge" data-flows="pay ota">
-        <path d="M 1040 420 L 1040 432 L 1215 432 L 1215 732" fill="none" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-start)" marker-end="url(#ar-end)"/>
-        <path d="M 347 604 L 347 628 L 1120 628 L 1120 732" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#ar-end)"/>
-        <rect x="1055" y="617" width="130" height="20" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
-        <text x="1120" y="631" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">MinIO → CDN</text>
+        <rect x="932" y="628" width="270" height="92" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="946" y="651" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">Google · Mail · Tải Nhanh CDN</text>
+        <text x="946" y="671" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Đăng nhập Google · Quên mật khẩu</text>
+        <text x="946" y="688" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Tải file .bin từ MinIO qua CDN</text>
       </g>
 
     </svg>
