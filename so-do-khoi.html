@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sơ Đồ Khối Theo Tầng — Robotics Mini</title>
+  <title>Sơ Đồ Khối Trực Quan Theo Tầng — Robotics Mini</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -15,20 +15,6 @@
       --text: #0f172a;
       --muted: #475569;
       --navy: #1e3a5f;
-
-      /* Green: In-house */
-      --g-bg: #f0fdf4;
-      --g-bd: #16a34a;
-      --g-soft: #dcfce7;
-      --g-dark: #14532d;
-      --g-mid: #166534;
-
-      /* Red: External */
-      --r-bg: #fef2f2;
-      --r-bd: #dc2626;
-      --r-soft: #fee2e2;
-      --r-dark: #7f1d1d;
-      --r-mid: #991b1b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,21 +23,11 @@
       color: var(--text);
       font-family: 'Be Vietnam Pro', system-ui, sans-serif;
       font-size: 13px;
-      line-height: 1.45;
-      padding: 22px 26px 48px;
-      max-width: 1280px;
+      padding: 20px 24px 40px;
+      max-width: 1380px;
       margin: 0 auto;
     }
 
-    code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85em;
-      background: rgba(15, 23, 42, 0.06);
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
-
-    /* Header */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -76,417 +52,347 @@
     }
     .nav-a:hover { background: #e2e8f0; }
 
-    /* Legend */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
     .legend {
       display: flex;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .leg-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 5px 11px;
+      border-radius: 7px;
       font-weight: 700;
-      font-size: 12.5px;
-    }
-    .swatch { width: 13px; height: 13px; border-radius: 3px; display: inline-block; }
-    .sw-g { background: var(--g-bd); }
-    .sw-r { background: var(--r-bd); }
-
-    /* Top-to-Bottom Layers */
-    .tier {
-      border-radius: 12px;
-      padding: 14px 16px;
-      border: 2px solid var(--border);
-    }
-    .tier-g { background: var(--g-bg); border-color: var(--g-bd); }
-    .tier-r { background: var(--r-bg); border-color: var(--r-bd); }
-
-    .tier-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .tier-g .tier-head { border-bottom: 1.5px dashed #86efac; }
-    .tier-r .tier-head { border-bottom: 1.5px dashed #fca5a5; }
-
-    .tier-title {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .tier-g .tier-title { color: var(--g-dark); }
-    .tier-r .tier-title { color: var(--r-dark); }
-
-    .tier-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-    .tier-g .tier-tag { background: var(--g-soft); color: var(--g-mid); }
-    .tier-r .tier-tag { background: var(--r-soft); color: var(--r-mid); }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-
-    .box {
-      background: var(--surface);
-      border-radius: 9px;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-    }
-    .box.g { border-color: var(--g-bd); }
-    .box.r { border-color: var(--r-bd); }
-
-    .box strong {
-      display: block;
-      font-size: 13px;
-      margin-bottom: 4px;
-    }
-    .box.g strong { color: var(--g-dark); }
-    .box.r strong { color: var(--r-dark); }
-
-    .box span {
-      display: block;
       font-size: 12px;
-      color: var(--muted);
     }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .sw-g { background: #16a34a; }
+    .sw-r { background: #dc2626; }
 
-    .call-hint {
-      margin-top: 6px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 6px;
-      border-radius: 5px;
-      display: inline-block;
+    .flow-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .box.g .call-hint { background: var(--g-soft); color: var(--g-mid); }
-    .box.r .call-hint { background: var(--r-soft); color: var(--r-mid); }
-
-    /* SVG Flow Connectors between Tiers */
-    .svg-conn {
-      width: 100%;
-      margin: 2px 0;
-      display: block;
-    }
-    .svg-conn svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Flow Summary */
-    .sec-h {
-      font-size: 15px;
-      font-weight: 800;
+    .f-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--navy);
-      margin: 24px 0 10px;
-      padding-bottom: 5px;
-      border-bottom: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .f-btn:hover { background: #e2e8f0; }
+    .f-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
     }
 
-    .pipe-card {
+    .canvas-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      border-radius: 14px;
+      padding: 14px;
+      overflow-x: auto;
     }
-    .pipe-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
-    .pipe-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-    .p-node { border-radius: 8px; padding: 8px 10px; font-size: 12px; }
-    .p-node.g { background: var(--g-bg); border: 1px solid #86efac; color: var(--g-dark); }
-    .p-node.r { background: var(--r-bg); border: 1px solid #fca5a5; color: var(--r-dark); }
-    .p-node b { display: block; font-size: 11px; margin-bottom: 2px; font-family: 'JetBrains Mono', monospace; }
 
-    @media (max-width: 1050px) {
-      .grid-2, .grid-3, .grid-4, .grid-5, .pipe-row { grid-template-columns: 1fr; }
+    svg {
+      display: block;
+      width: 100%;
+      min-width: 1000px;
+      height: auto;
     }
+
+    .node, .edge { transition: opacity 0.2s ease; }
+    .dimmed { opacity: 0.16; }
+
     @media print {
       body { background: #fff; padding: 0; }
-      .nav-links { display: none; }
-      .tier, .pipe-card { break-inside: avoid; }
+      .nav-links, .flow-filters { display: none; }
     }
   </style>
 </head>
 <body>
 
   <div class="topbar">
-    <h1>Sơ Đồ Khối Theo Tầng (Từ Trên Xuống Dưới) — Robotics Mini</h1>
+    <h1>Sơ Đồ Khối Trực Quan Theo Tầng (Từ Trên Xuống Dưới)</h1>
     <div class="nav-links">
       <a class="nav-a" href="index.html">← Mô Hình &amp; Luồng</a>
       <a class="nav-a" href="prototype.html">Prototype User →</a>
     </div>
   </div>
 
-  <div class="legend">
-    <div class="leg-pill"><span class="swatch sw-g"></span> Khối Xanh Lá: Hệ thống mình làm, lưu trữ &amp; trực tiếp quản lý</div>
-    <div class="leg-pill"><span class="swatch sw-r"></span> Khối Đỏ: Dịch vụ bên ngoài gọi qua API / Base URL / Webhook / WSS</div>
-  </div>
-
-  <!-- TẦNG 1 -->
-  <div class="tier tier-g">
-    <div class="tier-head">
-      <span class="tier-title">Tầng 1 · Thiết Bị &amp; Giao Diện Người Dùng</span>
-      <span class="tier-tag">Nơi người dùng &amp; robot gửi yêu cầu</span>
+  <div class="toolbar">
+    <div class="legend">
+      <div class="leg-pill"><span class="swatch sw-g"></span> Phần mình làm &amp; quản lý</div>
+      <div class="leg-pill"><span class="swatch sw-r"></span> Dịch vụ gọi / tích hợp bên ngoài</div>
     </div>
-    <div class="grid-2">
-      <div class="box g">
-        <strong>1A. Thiết bị Robot (ESP32-S3)</strong>
-        <span>Cài đặt Wi-Fi qua điện thoại · Thu âm &amp; phát loa · Gọi bằng từ khóa · Hiển thị màn hình &amp; thực hiện lệnh điều khiển.</span>
-        <span class="call-hint">Gửi yêu cầu kích hoạt &amp; âm thanh xuống Tầng 2</span>
-      </div>
-      <div class="box g">
-        <strong>1B. Cổng Web (Trình duyệt)</strong>
-        <span>Nạp phần mềm cho mạch qua USB · Xem nhật ký &amp; kiểm tra linh kiện · Quản lý robot trực tuyến · Nhắn tin thử nghiệm · Trang quản trị.</span>
-        <span class="call-hint">Gửi thao tác quản lý xuống Tầng 2</span>
-      </div>
+
+    <div class="flow-filters">
+      <button class="f-btn active" onclick="filterFlow('all', this)">Xem toàn bộ</button>
+      <button class="f-btn" onclick="filterFlow('voice', this)">Luồng 1: Nói chuyện &amp; AI</button>
+      <button class="f-btn" onclick="filterFlow('ota', this)">Luồng 2: Lưu MinIO &amp; Nạp mạch</button>
+      <button class="f-btn" onclick="filterFlow('pay', this)">Luồng 3: Thanh toán VIP &amp; Quên MK</button>
     </div>
   </div>
 
-  <div class="svg-conn">
-    <svg viewBox="0 0 1200 52" xmlns="http://www.w3.org/2000/svg">
+  <div class="canvas-card">
+    <svg viewBox="0 0 1280 860" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <marker id="ag-down" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-          <path d="M1,1 L7,4 L1,7" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+        <marker id="ag-end" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M1,1 L8,4.5 L1,8 Z" fill="#16a34a"/>
         </marker>
-        <marker id="ag-up" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto">
-          <path d="M7,1 L1,4 L7,7" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+        <marker id="ag-start" markerWidth="9" markerHeight="9" refX="2" refY="4.5" orient="auto">
+          <path d="M8,1 L1,4.5 L8,8 Z" fill="#16a34a"/>
+        </marker>
+        <marker id="ar-end" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M1,1 L8,4.5 L1,8 Z" fill="#dc2626"/>
+        </marker>
+        <marker id="ar-start" markerWidth="9" markerHeight="9" refX="2" refY="4.5" orient="auto">
+          <path d="M8,1 L1,4.5 L8,8 Z" fill="#dc2626"/>
         </marker>
       </defs>
-      <line x1="300" y1="2" x2="300" y2="48" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
-      <rect x="195" y="14" width="210" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
-      <text x="300" y="29" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Kích hoạt OTA &amp; Giọng nói</text>
 
-      <line x1="900" y1="2" x2="900" y2="48" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
-      <rect x="795" y="14" width="210" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
-      <text x="900" y="29" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Thao tác Web &amp; Trạng thái</text>
+      <!-- ================= TẦNG 1: THIẾT BỊ & WEB ================= -->
+      <rect x="30" y="16" width="1220" height="114" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="48" y="38" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#15803d">TẦNG 1 · THIẾT BỊ &amp; GIAO DIỆN NGƯỜI DÙNG</text>
+
+      <g class="node" data-flows="voice ota">
+        <rect x="50" y="48" width="560" height="68" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="70" y="72" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="700" fill="#14532d">1A. Thiết bị Robot (ESP32-S3)</text>
+        <text x="70" y="94" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#475569">Cài Wi-Fi · Thu âm &amp; phát loa · Màn hình · Thực hiện lệnh điều khiển</text>
+      </g>
+
+      <g class="node" data-flows="voice ota pay">
+        <rect x="650" y="48" width="580" height="68" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="670" y="72" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="700" fill="#14532d">1B. Cổng Web (Trình duyệt)</text>
+        <text x="670" y="94" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#475569">Nạp firmware USB · Kiểm tra mạch · Quản lý robot · Chat thử · Nâng cấp VIP</text>
+      </g>
+
+      <!-- Arrows T1 -> T2 -->
+      <g class="edge" data-flows="voice ota">
+        <line x1="330" y1="116" x2="330" y2="176" stroke="#16a34a" stroke-width="2.2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+        <rect x="215" y="135" width="230" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
+        <text x="330" y="150" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Kích hoạt &amp; Nói chuyện (HTTPS / WSS)</text>
+      </g>
+      <g class="edge" data-flows="voice ota pay">
+        <line x1="940" y1="116" x2="940" y2="176" stroke="#16a34a" stroke-width="2.2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+        <rect x="835" y="135" width="210" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
+        <text x="940" y="150" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Thao tác Web &amp; Cập nhật tức thời</text>
+      </g>
+
+      <!-- ================= TẦNG 2: CỔNG TIẾP NHẬN ================= -->
+      <rect x="30" y="176" width="1220" height="92" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="48" y="198" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#15803d">TẦNG 2 · CỔNG TIẾP NHẬN &amp; BẢO VỆ TRUY CẬP</text>
+
+      <g class="node" data-flows="voice ota pay">
+        <rect x="50" y="208" width="1180" height="48" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="640" y="229" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="13.5" font-weight="700" fill="#14532d">Bảo mật đường truyền HTTPS · Chặn spam / tấn công biên · Điều hướng đúng bộ phận xử lý</text>
+        <text x="640" y="247" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Mọi kết nối từ Robot và Trình duyệt đều đi qua cửa ngõ này trước khi vào hệ thống</text>
+      </g>
+
+      <!-- Arrows T2 -> T3 -->
+      <g class="edge" data-flows="ota">
+        <line x1="175" y1="256" x2="175" y2="322" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+      </g>
+      <g class="edge" data-flows="voice">
+        <line x1="435" y1="256" x2="435" y2="322" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+      </g>
+      <g class="edge" data-flows="voice">
+        <line x1="695" y1="256" x2="695" y2="322" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+      </g>
+      <g class="edge" data-flows="pay ota">
+        <line x1="955" y1="256" x2="955" y2="322" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-start)" marker-end="url(#ag-end)"/>
+      </g>
+
+      <!-- ================= TẦNG 3: BỘ XỬ LÝ TRUNG TÂM ================= -->
+      <rect x="30" y="310" width="1070" height="122" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="48" y="332" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#15803d">TẦNG 3 · BỘ XỬ LÝ NGHIỆP VỤ TRUNG TÂM (SERVER)</text>
+
+      <g class="node" data-flows="ota">
+        <rect x="50" y="344" width="245" height="76" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="64" y="366" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3A. Kích hoạt &amp; Cập nhật</text>
+        <text x="64" y="385" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Cấp mã 6 số gắn robot</text>
+        <text x="64" y="402" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Cấp link tải .bin từ MinIO</text>
+      </g>
+
+      <g class="node" data-flows="voice">
+        <rect x="310" y="344" width="245" height="76" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="324" y="366" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3B. Âm thanh &amp; Hội thoại</text>
+        <text x="324" y="385" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Nhận biết người nói dứt câu</text>
+        <text x="324" y="402" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Phát giọng trả lời mượt mà</text>
+      </g>
+
+      <g class="node" data-flows="voice">
+        <rect x="570" y="344" width="245" height="76" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="584" y="366" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3C. Điều phối AI &amp; Công cụ</text>
+        <text x="584" y="385" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Gửi câu hỏi sang LLM Cloud</text>
+        <text x="584" y="402" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Gọi công cụ Robot &amp; Khách</text>
+      </g>
+
+      <g class="node" data-flows="pay">
+        <rect x="830" y="344" width="250" height="76" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="844" y="366" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3D. Tài khoản &amp; Gói VIP</text>
+        <text x="844" y="385" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Mã hóa khóa API an toàn</text>
+        <text x="844" y="402" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Kiểm soát Free/VIP &amp; Webhook</text>
+      </g>
+
+      <!-- ================= TẦNG 4: LƯU TRỮ & DỰ PHÒNG (XANH) ================= -->
+      <rect x="30" y="492" width="840" height="126" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="48" y="514" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#15803d">TẦNG 4 · LƯU TRỮ DỮ LIỆU, KHO TỆP MINIO &amp; DỰ PHÒNG NỘI BỘ</text>
+
+      <g class="node" data-flows="ota voice pay">
+        <rect x="50" y="526" width="185" height="78" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="62" y="548" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#14532d">4A. Cơ sở dữ liệu</text>
+        <text x="62" y="567" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">PostgreSQL: tài khoản,</text>
+        <text x="62" y="584" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">robot, lịch sử chat, VIP</text>
+      </g>
+
+      <g class="node" data-flows="ota">
+        <rect x="250" y="526" width="195" height="78" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="262" y="548" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#14532d">4B. Kho tệp MinIO</text>
+        <text x="262" y="567" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Lưu file .bin, giao diện</text>
+        <text x="262" y="584" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">màn hình &amp; bản sao lưu</text>
+      </g>
+
+      <g class="node" data-flows="ota pay voice">
+        <rect x="460" y="526" width="190" height="78" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="472" y="548" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#14532d">4C. Bộ nhớ đệm Redis</text>
+        <text x="472" y="567" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Mã 6 số (hạn 10 phút),</text>
+        <text x="472" y="584" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">trạng thái online, mail</text>
+      </g>
+
+      <g class="node" data-flows="voice">
+        <rect x="665" y="526" width="188" height="78" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="677" y="548" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#14532d">4D. Giọng nói dự phòng</text>
+        <text x="677" y="567" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Nghe / đọc chạy sẵn</text>
+        <text x="677" y="584" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">dùng khi mất mạng</text>
+      </g>
+
+      <!-- Green arrows T3 -> T4 -->
+      <g class="edge" data-flows="ota">
+        <path d="M 142 420 L 142 526" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ag-end)"/>
+        <path d="M 220 420 L 220 462 L 347 462 L 347 526" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ag-end)"/>
+        <path d="M 260 420 L 260 450 L 555 450 L 555 526" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ag-end)"/>
+      </g>
+      <g class="edge" data-flows="voice">
+        <path d="M 432 420 L 432 474 L 759 474 L 759 526" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#ag-end)"/>
+        <text x="605" y="470" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#15803d">Dự phòng khi mất mạng</text>
+      </g>
+      <g class="edge" data-flows="pay">
+        <path d="M 885 420 L 885 480 L 180 480 L 180 526" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#ag-end)"/>
+      </g>
+
+      <!-- ================= TẦNG 5: TÍCH HỢP BÊN NGOÀI (ĐỎ) ================= -->
+      <rect x="30" y="695" width="1220" height="142" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+      <text x="48" y="718" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800" fill="#b91c1c">TẦNG 5 · CÁC DỊCH VỤ TÍCH HỢP TỪ BÊN NGOÀI (KẾT NỐI QUA INTERNET)</text>
+
+      <g class="node" data-flows="voice">
+        <rect x="50" y="732" width="224" height="88" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="64" y="754" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">5A. AI Thông Minh (LLM)</text>
+        <text x="64" y="773" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Groq, Gemini, Claude...</text>
+        <text x="64" y="790" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Gọi qua Base URL + API Key</text>
+      </g>
+
+      <g class="node" data-flows="voice">
+        <rect x="290" y="732" width="224" height="88" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="304" y="754" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">5B. Giọng Nói Cloud</text>
+        <text x="304" y="773" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Nghe &amp; Đọc trên Cloud</text>
+        <text x="304" y="790" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Giúp giảm tải cho Server</text>
+      </g>
+
+      <g class="node" data-flows="voice">
+        <rect x="530" y="732" width="224" height="88" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="544" y="754" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">5C. Công Cụ Riêng (MCP)</text>
+        <text x="544" y="773" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Khách tự gắn hệ thống ngoài</text>
+        <text x="544" y="790" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">(Nhà thông minh, CRM...)</text>
+      </g>
+
+      <g class="node" data-flows="pay">
+        <rect x="770" y="732" width="224" height="88" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="784" y="754" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">5D. Thanh Toán Tự Động</text>
+        <text x="784" y="773" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">VietQR / PayOS nhận tiền</text>
+        <text x="784" y="790" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Báo tự động mở gói VIP</text>
+      </g>
+
+      <g class="node" data-flows="pay ota">
+        <rect x="1010" y="732" width="220" height="88" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="1024" y="754" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">5E. Google · Mail · CDN</text>
+        <text x="1024" y="773" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Đăng nhập Google · Quên MK</text>
+        <text x="1024" y="790" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Tải file .bin nhanh qua CDN</text>
+      </g>
+
+      <!-- ================= DIRECT RED ARROWS: TẦNG 3 & 4 -> TẦNG 5 (ROUTED ON RIGHT CORRIDOR) ================= -->
+      <!-- 3C -> 5A (LLM Cloud) -->
+      <g class="edge" data-flows="voice">
+        <path d="M 760 420 L 760 442 L 1135 442 L 1135 648 L 162 648 L 162 732" fill="none" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-start)" marker-end="url(#ar-end)"/>
+        <rect x="92" y="637" width="140" height="20" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
+        <text x="162" y="651" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">3C ⇄ LLM Cloud</text>
+      </g>
+
+      <!-- 3B -> 5B (Voice Cloud) -->
+      <g class="edge" data-flows="voice">
+        <path d="M 505 420 L 505 456 L 1155 456 L 1155 662 L 402 662 L 402 732" fill="none" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-start)" marker-end="url(#ar-end)"/>
+        <rect x="332" y="651" width="140" height="20" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
+        <text x="402" y="665" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">3B ⇄ Giọng Cloud</text>
+      </g>
+
+      <!-- 3C -> 5C (MCP Khách) -->
+      <g class="edge" data-flows="voice">
+        <path d="M 795 420 L 795 470 L 1175 470 L 1175 676 L 642 676 L 642 732" fill="none" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-start)" marker-end="url(#ar-end)"/>
+        <rect x="572" y="665" width="140" height="20" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
+        <text x="642" y="679" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">3C ⇄ MCP Khách</text>
+      </g>
+
+      <!-- 5D -> 3D (VietQR báo về 3D) -->
+      <g class="edge" data-flows="pay">
+        <path d="M 882 732 L 882 652 L 1195 652 L 1195 382 L 1080 382" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ar-end)"/>
+        <rect x="812" y="641" width="140" height="20" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
+        <text x="882" y="655" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">5D → 3D Báo nhận tiền</text>
+      </g>
+
+      <!-- 3D / 4B <-> 5E (Google, Mail, CDN) -->
+      <g class="edge" data-flows="pay ota">
+        <path d="M 1040 420 L 1040 432 L 1215 432 L 1215 732" fill="none" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-start)" marker-end="url(#ar-end)"/>
+        <path d="M 347 604 L 347 628 L 1120 628 L 1120 732" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#ar-end)"/>
+        <rect x="1055" y="617" width="130" height="20" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
+        <text x="1120" y="631" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">MinIO → CDN</text>
+      </g>
+
     </svg>
   </div>
 
-  <!-- TẦNG 2 -->
-  <div class="tier tier-g">
-    <div class="tier-head">
-      <span class="tier-title">Tầng 2 · Cổng Tiếp Nhận &amp; Bảo Vệ Truy Cập</span>
-      <span class="tier-tag">Cửa ngõ an toàn của toàn hệ thống</span>
-    </div>
-    <div class="grid-3">
-      <div class="box g">
-        <strong>2A. Mã Hóa Đường Truyền &amp; Mở Web</strong>
-        <span>Tự động cấp chứng chỉ bảo mật (HTTPS) và gửi giao diện Web về trình duyệt người dùng.</span>
-      </div>
-      <div class="box g">
-        <strong>2B. Điều Hướng Yêu Cầu</strong>
-        <span>Phân loại và chuyển đúng từng loại yêu cầu (kích hoạt robot, hội thoại, quản lý web) vào bộ xử lý bên trong.</span>
-      </div>
-      <div class="box g">
-        <strong>2C. Chặn Tấn Công &amp; Spam</strong>
-        <span>Giới hạn số lần gửi yêu cầu liên tục, ngăn giả mạo thao tác và kiểm tra tính hợp lệ trước khi cho vào hệ thống.</span>
-      </div>
-    </div>
-  </div>
+  <script>
+    function filterFlow(flow, btn) {
+      document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
 
-  <div class="svg-conn">
-    <svg viewBox="0 0 1200 46" xmlns="http://www.w3.org/2000/svg">
-      <line x1="600" y1="2" x2="600" y2="42" stroke="#16a34a" stroke-width="2.2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
-      <rect x="440" y="11" width="320" height="22" rx="11" fill="#ffffff" stroke="#86efac"/>
-      <text x="600" y="26" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Chuyển yêu cầu hợp lệ vào Bộ xử lý trung tâm</text>
-    </svg>
-  </div>
-
-  <!-- TẦNG 3 -->
-  <div class="tier tier-g">
-    <div class="tier-head">
-      <span class="tier-title">Tầng 3 · Bộ Xử Lý Nghiệp Vụ Trung Tâm</span>
-      <span class="tier-tag">Điều phối toàn bộ hoạt động</span>
-    </div>
-    <div class="grid-4">
-      <div class="box g">
-        <strong>3A. Kích Hoạt &amp; Cập Nhật Từ Xa</strong>
-        <span>Cấp mã 6 số để gắn robot vào tài khoản, cấp khóa kết nối riêng và kiểm tra bản phần mềm mới.</span>
-        <span class="call-hint">Lưu thông tin vào Tầng 4</span>
-      </div>
-      <div class="box g">
-        <strong>3B. Xử Lý Âm Thanh &amp; Hội Thoại</strong>
-        <span>Giữ kết nối nói chuyện hai chiều với robot, nhận biết khi người nói dứt câu và phát giọng trả lời mượt mà.</span>
-        <span class="call-hint">Gọi dịch vụ Giọng nói (Tầng 4 / Tầng 5)</span>
-      </div>
-      <div class="box g">
-        <strong>3C. Điều Phối AI &amp; Công Cụ</strong>
-        <span>Gửi câu hỏi tới mô hình AI, tự chuyển phương án dự phòng khi lỗi và gọi công cụ trên robot hoặc dịch vụ ngoài.</span>
-        <span class="call-hint">Gọi AI &amp; Công cụ ngoài (Tầng 5)</span>
-      </div>
-      <div class="box g">
-        <strong>3D. Tài Khoản &amp; Gói Dịch Vụ</strong>
-        <span>Quản lý đăng nhập, mã hóa an toàn khóa API của khách, kiểm soát hạn mức Free/VIP và nhận báo cáo thanh toán.</span>
-        <span class="call-hint">Nhận VietQR/PayOS · Gọi OAuth/Email</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="svg-conn">
-    <svg viewBox="0 0 1200 48" xmlns="http://www.w3.org/2000/svg">
-      <line x1="150" y1="2" x2="150" y2="44" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
-      <rect x="85" y="12" width="130" height="21" rx="10" fill="#ffffff" stroke="#86efac"/>
-      <text x="150" y="26" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#14532d">Lưu DB &amp; MinIO</text>
-
-      <line x1="450" y1="2" x2="450" y2="44" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
-      <rect x="370" y="12" width="160" height="21" rx="10" fill="#ffffff" stroke="#86efac"/>
-      <text x="450" y="26" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#14532d">Tệp .bin &amp; Giọng dự phòng</text>
-
-      <line x1="750" y1="2" x2="750" y2="44" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
-      <rect x="680" y="12" width="140" height="21" rx="10" fill="#ffffff" stroke="#86efac"/>
-      <text x="750" y="26" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#14532d">Cache &amp; Đồng bộ</text>
-
-      <line x1="1050" y1="2" x2="1050" y2="44" stroke="#16a34a" stroke-width="2" marker-start="url(#ag-up)" marker-end="url(#ag-down)"/>
-      <rect x="975" y="12" width="150" height="21" rx="10" fill="#ffffff" stroke="#86efac"/>
-      <text x="1050" y="26" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#14532d">Sao lưu &amp; Hàng đợi</text>
-    </svg>
-  </div>
-
-  <!-- TẦNG 4 -->
-  <div class="tier tier-g">
-    <div class="tier-head">
-      <span class="tier-title">Tầng 4 · Lưu Trữ Dữ Liệu, Kho Tệp &amp; Dự Phòng Nội Bộ</span>
-      <span class="tier-tag">PostgreSQL · MinIO · Redis · Giọng nói dự phòng</span>
-    </div>
-    <div class="grid-4">
-      <div class="box g">
-        <strong>4A. Cơ Sở Dữ Liệu (PostgreSQL)</strong>
-        <span>Lưu trữ bền vững thông tin tài khoản, danh sách robot, lịch sử trò chuyện, thông số firmware và giao dịch VIP.</span>
-      </div>
-      <div class="box g">
-        <strong>4B. Kho Lưu Trữ Tệp (MinIO)</strong>
-        <span>Chứa toàn bộ file cài đặt robot (<code>.bin</code>), giao diện màn hình và bản sao lưu; cho phép tải thẳng không làm nặng máy chủ chính.</span>
-      </div>
-      <div class="box g">
-        <strong>4C. Bộ Nhớ Đệm Nhanh (Redis)</strong>
-        <span>Giữ mã kích hoạt 6 số (tự hủy sau 10 phút), đồng bộ trạng thái online tức thời và xếp hàng gửi email.</span>
-      </div>
-      <div class="box g">
-        <strong>4D. Giọng Nói Dự Phòng &amp; Sao Lưu</strong>
-        <span>Bộ nghe/đọc tiếng Việt chạy sẵn trên máy chủ (dùng khi mất mạng hoặc dịch vụ ngoài lỗi), kèm sao lưu tự động lên MinIO.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="svg-conn">
-    <svg viewBox="0 0 1200 52" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <marker id="ar-down" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-          <path d="M1,1 L7,4 L1,7" fill="none" stroke="#dc2626" stroke-width="1.8"/>
-        </marker>
-        <marker id="ar-up" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto">
-          <path d="M7,1 L1,4 L7,7" fill="none" stroke="#dc2626" stroke-width="1.8"/>
-        </marker>
-      </defs>
-      <line x1="120" y1="2" x2="120" y2="48" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-up)" marker-end="url(#ar-down)"/>
-      <rect x="55" y="14" width="130" height="21" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
-      <text x="120" y="28" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">3C → LLM API</text>
-
-      <line x1="360" y1="2" x2="360" y2="48" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-up)" marker-end="url(#ar-down)"/>
-      <rect x="290" y="14" width="140" height="21" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
-      <text x="360" y="28" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">3B → Giọng Cloud</text>
-
-      <line x1="600" y1="2" x2="600" y2="48" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-up)" marker-end="url(#ar-down)"/>
-      <rect x="530" y="14" width="140" height="21" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
-      <text x="600" y="28" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">3C ⇄ MCP Khách</text>
-
-      <line x1="840" y1="48" x2="840" y2="4" stroke="#dc2626" stroke-width="2" marker-end="url(#ar-down)"/>
-      <rect x="770" y="14" width="140" height="21" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
-      <text x="840" y="28" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">5D → 3D Báo tiền</text>
-
-      <line x1="1080" y1="2" x2="1080" y2="48" stroke="#dc2626" stroke-width="2" marker-start="url(#ar-up)" marker-end="url(#ar-down)"/>
-      <rect x="1005" y="14" width="150" height="21" rx="10" fill="#fff5f5" stroke="#fca5a5"/>
-      <text x="1080" y="28" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#991b1b">Google · Mail · CDN</text>
-    </svg>
-  </div>
-
-  <!-- TẦNG 5 -->
-  <div class="tier tier-r">
-    <div class="tier-head">
-      <span class="tier-title">Tầng 5 · Các Dịch Vụ Tích Hợp Bên Ngoài</span>
-      <span class="tier-tag">Kết nối qua Internet</span>
-    </div>
-    <div class="grid-5">
-      <div class="box r">
-        <strong>5A. Trí Tuệ Nhân Tạo (LLM Cloud)</strong>
-        <span>Groq, Gemini, Claude, OpenRouter gọi qua đường dẫn (Base URL) và khóa API của hệ thống hoặc của riêng khách hàng.</span>
-        <span class="call-hint">3C gửi câu hỏi → nhận câu trả lời</span>
-      </div>
-      <div class="box r">
-        <strong>5B. Giọng Nói Trên Cloud</strong>
-        <span>Dịch vụ chuyển giọng nói thành chữ và đọc văn bản trên Cloud để giảm tải tối đa cho máy chủ của mình.</span>
-        <span class="call-hint">3B gửi âm thanh / chữ → nhận kết quả</span>
-      </div>
-      <div class="box r">
-        <strong>5C. Công Cụ Riêng Của Khách (MCP)</strong>
-        <span>Khách tự gắn hệ thống bên ngoài của họ (Nhà thông minh, phần mềm bán hàng, lịch...) để robot tự động điều khiển.</span>
-        <span class="call-hint">3C gửi lệnh thực thi theo yêu cầu AI</span>
-      </div>
-      <div class="box r">
-        <strong>5D. Thanh Toán Tự Động</strong>
-        <span>VietQR / PayOS tiếp nhận chuyển khoản và tự động gửi thông báo về máy chủ để mở khóa gói VIP ngay lập tức.</span>
-        <span class="call-hint">Báo về 3D khi khách chuyển khoản xong</span>
-      </div>
-      <div class="box r">
-        <strong>5E. Đăng Nhập · Email · Tải Nhanh</strong>
-        <span>Đăng nhập nhanh bằng Google, gửi email khôi phục mật khẩu, và mạng phân phối (CDN) giúp tải file cập nhật từ MinIO nhanh hơn.</span>
-        <span class="call-hint">Hỗ trợ 3D và 4B</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- FLOW STRIPS -->
-  <div class="sec-h">Tóm Tắt Hướng Đi Của 3 Luồng Chính</div>
-
-  <div class="pipe-card">
-    <div class="pipe-title">Luồng 1 · Nói chuyện &amp; Điều khiển (Tầng 1 → 2 → 3 → Tầng 5 → Quay lại Tầng 1)</div>
-    <div class="pipe-row">
-      <div class="p-node g"><b>1. ROBOT (1A)</b>Thu giọng nói gửi qua Cổng tiếp nhận (2B).</div>
-      <div class="p-node g"><b>2. XỬ LÝ ÂM (3B)</b>Nhận biết dứt câu, gửi đi đổi thành chữ.</div>
-      <div class="p-node r"><b>3. AI CLOUD (5A,5B)</b>Hiểu ý người nói và tạo câu trả lời.</div>
-      <div class="p-node r"><b>4. CÔNG CỤ NGOÀI (5C)</b>Nếu là lệnh, gọi sang Nhà thông minh/CRM.</div>
-      <div class="p-node g"><b>5. PHÁT LOA (3B → 1A)</b>Đọc thành tiếng phát ra robot &amp; hiện lên Web.</div>
-    </div>
-  </div>
-
-  <div class="pipe-card">
-    <div class="pipe-title">Luồng 2 · Lưu trữ trên MinIO, Nạp phần mềm &amp; Cập nhật từ xa</div>
-    <div class="pipe-row">
-      <div class="p-node g"><b>1. QUẢN TRỊ (1B)</b>Tải bản cập nhật lên qua Web.</div>
-      <div class="p-node g"><b>2. MINIO + DB (4A,4B)</b>Lưu file vào MinIO, lưu thông số vào DB.</div>
-      <div class="p-node g"><b>3. CẤP LINK TẢI (3A)</b>Máy chủ cấp đường dẫn tải trực tiếp từ MinIO.</div>
-      <div class="p-node g"><b>4. ROBOT / WEB (1A,1B)</b>Tải thẳng file từ MinIO (không qua 3A).</div>
-      <div class="p-node g"><b>5. KÍCH HOẠT (3A,4C)</b>Cấp mã 6 số lưu ở Redis (hết hạn sau 10 phút).</div>
-    </div>
-  </div>
-
-  <div class="pipe-card">
-    <div class="pipe-title">Luồng 3 · Thanh toán gói VIP &amp; Quên mật khẩu</div>
-    <div class="pipe-row">
-      <div class="p-node g"><b>1. KHÁCH HÀNG (1B)</b>Bấm nâng cấp VIP hoặc Quên mật khẩu.</div>
-      <div class="p-node g"><b>2. MÁY CHỦ (3D,4C)</b>Tạo mã QR thanh toán hoặc mã đặt lại mật khẩu.</div>
-      <div class="p-node r"><b>3. BÊN NGOÀI (5D,5E)</b>VietQR thu tiền hoặc hệ thống Email gửi thư.</div>
-      <div class="p-node g"><b>4. XÁC NHẬN (3D)</b>Máy chủ kiểm tra tính hợp lệ của thông báo.</div>
-      <div class="p-node g"><b>5. HOÀN TẤT (4A,1B)</b>Mở khóa quyền lợi VIP &amp; cập nhật lên Web.</div>
-    </div>
-  </div>
-
+      const all = document.querySelectorAll('.node, .edge');
+      all.forEach(el => {
+        if (flow === 'all') {
+          el.classList.remove('dimmed');
+        } else {
+          const list = (el.getAttribute('data-flows') || '').split(' ');
+          el.classList.toggle('dimmed', !list.includes(flow));
+        }
+      });
+    }
+  </script>
 </body>
 </html>
