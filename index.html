@@ -199,12 +199,12 @@
 
     <!-- PHẦN 1: KIẾN TRÚC TỔNG THỂ -->
     <section>
-      <h2>1. Sơ Đồ Kiến Trúc &amp; Phân Tách Ranh Giới Tự Chủ vs Tích Hợp Ngoài</h2>
+      <h2>1. Sơ Đồ Kiến Trúc Tổng Thể Hệ Thống</h2>
       <div class="diagram-block">
-        <div class="diagram-caption">Hình 1.1 · Kiến trúc tổng thể: Ranh giới phần tự chủ quản lý và các dịch vụ tích hợp từ bên ngoài</div>
+        <div class="diagram-caption">Hình 1.1 · Kiến trúc kết nối các thành phần hệ thống và dịch vụ bên ngoài</div>
         <div class="mermaid">
 flowchart LR
-  subgraph IN["PHẠM VI TỰ CHỦ &amp; QUẢN LÝ (IN-HOUSE)"]
+  subgraph IN["HỆ THỐNG NỘI BỘ (MÌNH XÂY DỰNG &amp; VẬN HÀNH)"]
     direction LR
     subgraph T1["1. Thiết bị &amp; Web"]
       ESP["Robot ESP32-S3\n(I2S · Opus · OLED · Motor)"]
