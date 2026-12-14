@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robotics Mini — Đặc Tả Luồng Dữ Liệu &amp; Ma Trận Bảo Mật</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f5f5f5;
+      --paper-2: #ececec;
+      --ink: #2d3142;
+      --muted: #4f5d75;
+      --soft: #5a6580;
+      --rule: rgba(45, 49, 66, 0.14);
+      --accent: #bf4520;
+      --accent-tint: rgba(191, 69, 32, 0.08);
+      --link: #2e5aa8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      padding: 28px 30px 56px;
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 22px; font-weight: 700; color: var(--ink); }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: #ffffff;
+    }
+    .nav-a:hover { background: var(--paper-2); }
+
+    section { margin-bottom: 28px; }
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .lead { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+    .diagram-frame {
+      background: #ffffff;
+      border: 1px solid var(--rule);
+      padding: 18px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+    svg { display: block; width: 100%; min-width: 960px; height: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 12.8px;
+    }
+    th, td {
+      border: 1px solid var(--rule);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--paper-2);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    td { color: var(--muted); }
+    td strong { color: var(--ink); }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: var(--paper-2);
+      padding: 1px 5px;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .nav-links { display: none; }
+      .diagram-frame, table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div>
+      <div class="kicker">DIAGRAM DESIGN · TECHNICAL DEEP DIVE</div>
+      <h1>Đặc Tả Chuyên Sâu: Luồng Dữ Liệu Độ Trễ Thấp &amp; Ranh Giới Bảo Mật</h1>
+      <p class="sub">Tài liệu kỹ thuật bổ trợ cho mô hình sản phẩm Robotics Mini (giao thức âm thanh thời gian thực, kiểm soát độ trễ và lớp bảo vệ đa tầng).</p>
+    </div>
+    <div class="nav-links">
+      <a class="nav-a" href="archify-system.html">Xem Archify System</a>
+      <a class="nav-a" href="prototype.html">Xem Prototype</a>
+    </div>
+  </header>
+
+  <!-- SECTION 1: DATAFLOW & LATENCY -->
+  <section>
+    <h2>1. Chuỗi Xử Lý Dữ Liệu Giọng Nói &amp; Ngân Sách Độ Trễ (Target &lt; 1.8s)</h2>
+    <p class="lead">Tách rõ từng bước chuyển đổi định dạng dữ liệu (Opus ⇄ PCM 16/24 kHz) và điểm xử lý song song theo từng câu để giữ độ trễ phản hồi thấp.</p>
+
+    <div class="diagram-frame">
+      <svg viewBox="0 0 1160 310" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="m-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M1,1 L7,4 L1,7 Z" fill="#4f5d75"/>
+          </marker>
+          <marker id="m-acc" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M1,1 L7,4 L1,7 Z" fill="#bf4520"/>
+          </marker>
+          <marker id="m-link" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M1,1 L7,4 L1,7 Z" fill="#2e5aa8"/>
+          </marker>
+        </defs>
+
+        <!-- Stage 1 -->
+        <rect x="20" y="40" width="170" height="84" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.5"/>
+        <text x="34" y="64" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#2d3142">1. ESP32-S3 Mic</text>
+        <text x="34" y="84" font-family="JetBrains Mono, monospace" font-size="11" fill="#4f5d75">I2S → Opus 16 kHz</text>
+        <text x="34" y="102" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#5a6580">Frame nhị phân 60 ms</text>
+
+        <!-- Stage 2 -->
+        <rect x="245" y="40" width="185" height="84" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.8"/>
+        <text x="259" y="64" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#bf4520">2. WS Gateway + VAD</text>
+        <text x="259" y="84" font-family="JetBrains Mono, monospace" font-size="11" fill="#2d3142">Opus → PCM 16 kHz</text>
+        <text x="259" y="102" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#4f5d75">Ngắt câu (~500–800 ms)</text>
+
+        <!-- Stage 3 -->
+        <rect x="485" y="40" width="185" height="84" fill="#f5f5f5" stroke="#2e5aa8" stroke-width="1.5"/>
+        <text x="499" y="64" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#2e5aa8">3. ASR (Cloud / Local)</text>
+        <text x="499" y="84" font-family="JetBrains Mono, monospace" font-size="11" fill="#2d3142">PCM → Văn bản STT</text>
+        <text x="499" y="102" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#5a6580">Groq ~250 ms | Local ~700 ms</text>
+
+        <!-- Stage 4 -->
+        <rect x="725" y="40" width="190" height="84" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.8"/>
+        <text x="739" y="64" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#bf4520">4. LLM Stream + MCP</text>
+        <text x="739" y="84" font-family="JetBrains Mono, monospace" font-size="11" fill="#2d3142">STT → Stream từng câu</text>
+        <text x="739" y="102" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#4f5d75">TTFT ~350 ms · Tool JSON-RPC</text>
+
+        <!-- Stage 5 -->
+        <rect x="970" y="40" width="170" height="84" fill="#f5f5f5" stroke="#2e5aa8" stroke-width="1.5"/>
+        <text x="984" y="64" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#2e5aa8">5. TTS → Opus 60 ms</text>
+        <text x="984" y="84" font-family="JetBrains Mono, monospace" font-size="11" fill="#2d3142">PCM 24 kHz → Opus</text>
+        <text x="984" y="102" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#5a6580">Edge ~400 ms · Prefetch câu</text>
+
+        <!-- Forward arrows -->
+        <line x1="190" y1="82" x2="242" y2="82" stroke="#4f5d75" stroke-width="1.6" marker-end="url(#m-ink)"/>
+        <line x1="430" y1="82" x2="482" y2="82" stroke="#bf4520" stroke-width="1.8" marker-end="url(#m-acc)"/>
+        <line x1="670" y1="82" x2="722" y2="82" stroke="#2e5aa8" stroke-width="1.6" marker-end="url(#m-link)"/>
+        <line x1="915" y1="82" x2="967" y2="82" stroke="#bf4520" stroke-width="1.8" marker-end="url(#m-acc)"/>
+
+        <!-- Return & Side branches -->
+        <rect x="725" y="185" width="190" height="68" fill="#ececec" stroke="#4f5d75" stroke-width="1.3"/>
+        <text x="739" y="209" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#2d3142">MCP 3 Nguồn Công Cụ</text>
+        <text x="739" y="229" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4f5d75">self.* · server.* · ext.*</text>
+        <line x1="820" y1="124" x2="820" y2="182" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#m-ink)"/>
+
+        <rect x="485" y="185" width="185" height="68" fill="#ececec" stroke="#4f5d75" stroke-width="1.3"/>
+        <text x="499" y="209" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#2d3142">Dự Phòng Offline</text>
+        <text x="499" y="229" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4f5d75">Whisper Local · Piper TTS</text>
+        <line x1="577" y1="124" x2="577" y2="182" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#m-ink)"/>
+
+        <!-- Playback return -->
+        <path d="M 1055 124 L 1055 278 L 105 278 L 105 128" fill="none" stroke="#2e5aa8" stroke-width="1.8" marker-end="url(#m-link)"/>
+        <rect x="440" y="266" width="290" height="22" fill="#f5f5f5" stroke="#2e5aa8"/>
+        <text x="585" y="281" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#2e5aa8">Phát luồng Opus 60 ms về loa + Ngắt lời (abort)</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SECURITY & TRUST BOUNDARIES -->
+  <section>
+    <h2>2. Ma Trận Ranh Giới Tin Cậy &amp; Lớp Kiểm Soát Bảo Mật</h2>
+    <p class="lead">Phân định rõ vị trí thực thi từng biện pháp bảo vệ từ vùng công khai bên ngoài tới vùng lưu trữ khóa bí mật.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Ranh giới / Lớp</th>
+          <th>Mối đe dọa cần chặn</th>
+          <th>Cơ chế kiểm soát áp dụng</th>
+          <th>Điểm thực thi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Vùng Biên (Internet → Caddy)</strong></td>
+          <td>Nghe lén lưu lượng, dò quét mật khẩu, spam OTA/Flash</td>
+          <td>Bắt buộc <code>HTTPS/WSS</code>, <code>TRUST_PROXY=1</code> đọc đúng IP thật, Rate-Limit theo cửa sổ 60s (Auth 20, Flash 10, OTA 30).</td>
+          <td>Caddy + Middleware Express</td>
+        </tr>
+        <tr>
+          <td><strong>2. Phiên Người Dùng (Web → API)</strong></td>
+          <td>XSS đánh cắp token, CSRF giả mạo lệnh từ tab khác</td>
+          <td>Cookie <code>HttpOnly</code> + <code>SameSite</code>, bắt buộc header <code>x-requested-with</code> cho API, mật khẩu băm <code>scrypt</code> + <code>timingSafeEqual</code>.</td>
+          <td>Auth &amp; CSRF Middleware</td>
+        </tr>
+        <tr>
+          <td><strong>3. Cô Lập Dữ Liệu (Multi-tenant)</strong></td>
+          <td>Người dùng A xem hoặc điều khiển robot của người dùng B</td>
+          <td>Kiểm tra <code>owner_user_id</code> trên mọi truy vấn thiết bị/MCP/hội thoại; trả HTTP 404 khi không đúng chủ sở hữu.</td>
+          <td>Routes &amp; SSE Fleet Filter</td>
+        </tr>
+        <tr>
+          <td><strong>4. Khóa Bí Mật &amp; Token Thiết Bị</strong></td>
+          <td>Lộ database làm lộ API Key LLM hoặc chiếm quyền robot</td>
+          <td>API Key &amp; MCP Token mã hóa <code>AES-256-GCM</code> bằng <code>SECRET_KEY</code> (32 byte); token thiết bị &amp; phiên lưu dạng băm <code>SHA-256</code>.</td>
+          <td>Crypto Helper + PostgreSQL/SQLite</td>
+        </tr>
+        <tr>
+          <td><strong>5. Kết Nối Ra Ngoài &amp; Webhook</strong></td>
+          <td>Tấn công SSRF quét mạng nội bộ qua MCP; giả mạo Webhook thanh toán</td>
+          <td>Chặn IP loopback/LAN trên MCP Endpoint ngoài (<code>ALLOW_PRIVATE_MCP=false</code>); xác thực chữ ký <code>HMAC</code> cho Webhook VietQR/PayOS &amp; OTA.</td>
+          <td>MCP Client &amp; Billing Webhook</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</body>
+</html>
