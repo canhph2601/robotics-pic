@@ -501,8 +501,8 @@ sequenceDiagram
             <td>Phần cứng ESP32-S3<br>Firmware Xiaozhi<br>Simulator</td>
             <td>
               <ul>
-                <li>Chốt sơ đồ chân I2S (mic/loa), I2C (OLED), LED, nút BOOT.</li>
-                <li>Fork/build firmware hỗ trợ Wi-Fi AP, OTA client, WebSocket Opus, wake-word.</li>
+                <li>Chốt sơ đồ chân I2S (mic/loa), Hardware AEC (chống vang), I2C (OLED), LED, nút BOOT.</li>
+                <li>Fork/build firmware hỗ trợ BLE cài Wi-Fi, Dual-OTA Rollback, Signed <code>.bin</code>, WebSocket Opus, wake-word.</li>
                 <li>Dựng bộ giả lập Python để test OTA và WS tự động.</li>
               </ul>
             </td>
@@ -518,8 +518,8 @@ sequenceDiagram
             <td>Node.js Server<br>ASR Python<br>TTS Python</td>
             <td>
               <ul>
-                <li>Dựng OTA API (<code>/xiaozhi/ota/*</code>) và Gateway WS giải mã Opus/VAD.</li>
-                <li>Cài đặt LLM Router đa nhà cung cấp, stream theo câu.</li>
+                <li>Dựng OTA API (Canary Rollout 5%→100%), Device Shadow (<code>desired</code>/<code>reported</code>) &amp; Telemetry (Pin, RSSI, Heap).</li>
+                <li>Cài đặt Gateway WS (hỗ trợ Barge-in ngắt lời), LLM Router đa nguồn stream theo câu &amp; Metering Token/Audio.</li>
                 <li>Gộp 3 nguồn MCP (robot <code>self.*</code>, server tools, MCP ngoài).</li>
               </ul>
             </td>
@@ -559,7 +559,7 @@ sequenceDiagram
               <ul>
                 <li>Thêm MCP motor/servo, task cảm biến chống va chạm/rơi ưu tiên tại chỗ.</li>
                 <li>Bổ sung trang tay cầm điều khiển LAN (<code>:8080</code> + QR) khi mất mạng.</li>
-                <li>Tích hợp thanh toán tự động (VietQR/Webhook) mở khóa gói VIP.</li>
+                <li>Tích hợp thanh toán tự động (VietQR/PayOS Webhook) mở khóa gói dịch vụ &amp; cảnh báo Telegram khi lỗi.</li>
               </ul>
             </td>
             <td>

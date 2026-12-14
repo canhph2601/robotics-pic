@@ -156,14 +156,16 @@
 
       <g class="node" data-flows="voice ota">
         <rect x="40" y="46" width="265" height="64" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="54" y="69" font-family="Be Vietnam Pro, sans-serif" font-size="13.5" font-weight="700" fill="#14532d">1A. Phần cứng ESP32-S3</text>
-        <text x="54" y="90" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Mạch, mic, loa, màn hình, motor</text>
+        <text x="54" y="67" font-family="Be Vietnam Pro, sans-serif" font-size="13.5" font-weight="700" fill="#14532d">1A. Phần cứng ESP32-S3</text>
+        <text x="54" y="85" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#475569">BLE cài Wi-Fi · Hardware AEC (chống vang)</text>
+        <text x="54" y="101" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#475569">Dual-OTA Rollback · Pin · Cảm biến</text>
       </g>
 
       <g class="node" data-flows="voice ota">
         <rect x="320" y="46" width="295" height="64" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
-        <text x="334" y="69" font-family="Be Vietnam Pro, sans-serif" font-size="13.5" font-weight="700" fill="#7f1d1d">1B. Firmware Xiaozhi (Tách riêng)</text>
-        <text x="334" y="90" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#991b1b">Mã nguồn mở MIT · Build .bin lên MinIO</text>
+        <text x="334" y="67" font-family="Be Vietnam Pro, sans-serif" font-size="13.5" font-weight="700" fill="#7f1d1d">1B. Firmware Xiaozhi (Tách riêng)</text>
+        <text x="334" y="85" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#991b1b">Mã nguồn mở MIT · Ký số Signed .bin</text>
+        <text x="334" y="101" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#991b1b">Đẩy lên MinIO để nạp USB / OTA</text>
       </g>
 
       <g class="node" data-flows="voice ota pay">
@@ -213,30 +215,30 @@
 
       <g class="node" data-flows="ota">
         <rect x="40" y="328" width="275" height="72" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="54" y="350" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3A. Kết nối &amp; OTA (Adapter)</text>
-        <text x="54" y="369" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Tách lớp giao thức Xiaozhi riêng</text>
-        <text x="54" y="386" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Cấp mã 6 số &amp; link .bin từ MinIO</text>
+        <text x="54" y="349" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3A. OTA, Shadow &amp; Telemetry</text>
+        <text x="54" y="368" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Mã 6 số · Canary Rollout (5%→100%)</text>
+        <text x="54" y="385" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Device Shadow · Pin, RSSI, Heap</text>
       </g>
 
       <g class="node" data-flows="voice">
         <rect x="335" y="328" width="275" height="72" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="349" y="350" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3B. Âm thanh &amp; Hội thoại</text>
-        <text x="349" y="369" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Nhận biết người nói dứt câu</text>
-        <text x="349" y="386" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Phát giọng trả lời mượt mà</text>
+        <text x="349" y="349" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3B. Âm thanh (WS / WebRTC)</text>
+        <text x="349" y="368" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">VAD ngắt câu · Barge-in ngắt lời</text>
+        <text x="349" y="385" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Phát Opus 60 ms mượt mà</text>
       </g>
 
       <g class="node" data-flows="voice">
         <rect x="630" y="328" width="275" height="72" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="644" y="350" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3C. Điều phối AI &amp; Công cụ</text>
-        <text x="644" y="369" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Gửi câu hỏi sang LLM Cloud</text>
-        <text x="644" y="386" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Gọi công cụ Robot &amp; Khách</text>
+        <text x="644" y="349" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3C. Điều phối AI &amp; Công cụ</text>
+        <text x="644" y="368" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">LLM Router + Fallback chuỗi</text>
+        <text x="644" y="385" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">MCP 3 nguồn (Robot · Server · Ngoài)</text>
       </g>
 
       <g class="node" data-flows="pay">
         <rect x="925" y="328" width="275" height="72" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="939" y="350" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3D. Tài khoản &amp; Gói dịch vụ</text>
-        <text x="939" y="369" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Mã hóa khóa API an toàn</text>
-        <text x="939" y="386" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Quản lý hạn mức &amp; Thanh toán</text>
+        <text x="939" y="349" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">3D. Tài khoản &amp; Metering</text>
+        <text x="939" y="368" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Mã hóa Key AES-256-GCM</text>
+        <text x="939" y="385" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Đo Token/ASR/TTS · Webhook</text>
       </g>
 
       <!-- ================= CLEAN STRAIGHT ARROWS T3 -> T4 (LEFT: GREEN, RIGHT: RED) ================= -->
@@ -291,9 +293,9 @@
 
       <g class="node" data-flows="voice">
         <rect x="322" y="628" width="270" height="92" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
-        <text x="336" y="651" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">Giọng nói dự phòng nội bộ</text>
-        <text x="336" y="671" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Bộ nghe/đọc chạy sẵn trên server</text>
-        <text x="336" y="688" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">dùng khi dịch vụ Cloud lỗi/chậm</text>
+        <text x="336" y="651" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#14532d">Dự phòng &amp; Giám sát (Alerting)</text>
+        <text x="336" y="671" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Whisper/Piper dự phòng Cloud</text>
+        <text x="336" y="688" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#475569">Cảnh báo Telegram khi dịch vụ lỗi</text>
       </g>
 
       <!-- ================= TẦNG 4 PHẢI: TÍCH HỢP BÊN NGOÀI (ĐỎ) ================= -->
